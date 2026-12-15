@@ -1,0 +1,489 @@
+/* =====================================================================
+   Design 4: PIXEL (html.style-pixel). The zine page (/25thsale/) redrawn as 8-bit pixel art:
+   a dithered sunset sky with drifting pixel clouds, square snow, chunky pixel lettering (px-type.js),
+   cream "dialog boxes" with a dark pixel outline and notched corners, and buttons that press down.
+   Loaded after ../25thsale/set3.css; only html.style-pixel rules here, so the other designs are untouched.
+   ===================================================================== */
+html.style-pixel {
+  --px: 4px;                       /* one art pixel on screen */
+  --pk-ink: #1b0b3a;                  /* outlines and dark text */
+  --pk-night: #160a33;
+  --pk-cream: #fff4d6;
+  --pk-cream-2: #ffe2a6;
+  --pk-violet: #8f2fb3;
+  --pk-lilac: #c6a2ff;
+  --pk-red: #d9283a;
+  --pk-red-dark: #8e1426;
+  --pk-gold: #ffcf4a;
+  --pk-green: #2f9e5b;
+  --pk-green-dark: #1d6b3c;
+  --pk-shade: rgba(27, 11, 58, 0.55);
+  --pk-px-font: 'Press Start 2P', 'Noto Sans Devanagari', system-ui, sans-serif;   /* arcade face: every digit is unmistakable (₹ falls back) */
+  --pk-hi-font: 'Noto Sans Devanagari', 'Google Sans Flex', sans-serif;
+  /* pixel outline with notched corners (four offset shadows) and a hard drop shadow */
+  --px-outline: 0 calc(-1 * var(--px)) 0 0 var(--pk-ink), 0 var(--px) 0 0 var(--pk-ink),
+                calc(-1 * var(--px)) 0 0 0 var(--pk-ink), var(--px) 0 0 0 var(--pk-ink);
+  --px-drop: calc(2 * var(--px)) calc(2 * var(--px)) 0 0 var(--pk-shade);
+  --px-bevel: inset 0 var(--px) 0 0 rgba(255, 255, 255, 0.55), inset 0 calc(-1 * var(--px)) 0 0 rgba(27, 11, 58, 0.18);
+}
+@media (max-width: 767px) { html.style-pixel { --px: 3px; } }
+
+html.style-pixel #themeToggle { display: none; }
+html.style-pixel[data-theme] { background: var(--pk-night); }
+
+/* ---- sky: dithered sunset bands (sky.png is 240 art pixels tall, stretched to the window), clouds, stars ---- */
+html.style-pixel .px-sky {
+  position: fixed; inset: 0; z-index: -3; overflow: hidden; pointer-events: none;
+  background: var(--pk-night) url("assets/px/sky.png?v=1") 0 0 / auto 100% repeat-x;
+  image-rendering: pixelated;
+}
+html.style-pixel .px-cloud {
+  position: absolute; left: 0; display: block; max-width: none; image-rendering: pixelated;
+  animation-name: pxDrift; animation-iteration-count: infinite; animation-timing-function: steps(420);
+}
+@keyframes pxDrift { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+html.style-pixel .px-twinkle {
+  position: absolute; color: var(--pk-cream); fill: currentColor;
+  animation: pxBlink 2.4s steps(1, end) infinite;
+}
+@keyframes pxBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.2; } }
+html.style-pixel .bg-snow { z-index: -2; }
+
+/* ---- pixel lettering (px-type.js): the canvas shows; the real text stays for screen readers ---- */
+html.style-pixel [data-px] { --px-glyph: 20; --px-depth: 2; }
+html.style-pixel [data-px].px-on .px-type__text {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+html.style-pixel .px-type__art { display: block; height: auto; max-width: 100%; image-rendering: pixelated; }
+
+/* ---- navbar: a solid status bar, like the score bar of an old game ----
+   Solid night-blue in both states (it never sits on the busy picture), a violet + dark pixel edge underneath,
+   square search box and icon "inventory slots", cream links with a hard shadow and a gold underline on hover.
+   The navbar only exists from 768px up (phones use the bottom tab bar). */
+@media (min-width: 768px) {
+  html.style-pixel .site-header,
+  html.style-pixel .site-header.scrolled {
+    background: var(--pk-night); border-bottom: 0;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: 0 var(--px) 0 0 var(--pk-violet), 0 calc(2 * var(--px)) 0 0 var(--pk-ink);
+    transition: background-color 0.3s steps(3);
+  }
+  html.style-pixel .site-header.scrolled { background: #10072a; }
+  html.style-pixel .site-header .header-top::before { display: none; }   /* no floating pill: the whole bar is the surface */
+
+  /* links */
+  html.style-pixel .site-header .header-nav-main a,
+  html.style-pixel .site-header .chev { color: var(--pk-cream); }
+  html.style-pixel .site-header .header-nav-main a {
+    text-shadow: 2px 2px 0 var(--pk-ink);
+    text-decoration: underline 3px transparent; text-underline-offset: 7px;
+    transition: color 0.15s steps(1), text-decoration-color 0.15s steps(1);
+  }
+  html.style-pixel .site-header .header-nav-main a:hover,
+  html.style-pixel .site-header .header-nav-main a:focus-visible { color: var(--pk-gold); text-decoration-color: var(--pk-gold); }
+  html.style-pixel .site-header .header-nav-main a:hover .chev { color: var(--pk-gold); }
+  html.style-pixel .site-header .chev { stroke-width: 2.8; }
+
+  /* search: a square field with a violet pixel frame */
+  html.style-pixel .site-header .header-search {
+    border: 0; border-radius: 0; background: #2a1458;
+    box-shadow: inset 0 0 0 2px var(--pk-violet), 0 0 0 2px var(--pk-ink);
+  }
+  html.style-pixel .site-header .header-search input { color: var(--pk-cream); }
+  html.style-pixel .site-header .header-search .search-icon,
+  html.style-pixel .site-header .search-scroll-text { color: rgba(255, 244, 214, 0.8); }
+  html.style-pixel .site-header .header-search .search-icon { stroke-width: 2.6; }
+  html.style-pixel .site-header .mic-btn { border-radius: 0; color: var(--pk-cream); opacity: 0.8; border-width: 2px; }
+  html.style-pixel .site-header .search-submit {
+    border-radius: 0; background: var(--pk-red);
+    box-shadow: inset 0 -2px 0 0 var(--pk-red-dark), 0 0 0 2px var(--pk-ink);
+  }
+
+  /* account, WhatsApp, wishlist, cart: solid inventory slots */
+  html.style-pixel .site-header .pill-btn {
+    border: 0; border-radius: 0; color: var(--pk-cream); background: #2a1458;
+    box-shadow: inset 0 0 0 2px var(--pk-violet), inset 0 -4px 0 0 rgba(0, 0, 0, 0.25), 0 0 0 2px var(--pk-ink);
+    transition: background-color 0.15s steps(1), transform 0.1s steps(1);
+  }
+  html.style-pixel .site-header .pill-btn svg { stroke-width: 2.4; }
+  html.style-pixel .site-header .pill-btn:hover { background: var(--pk-violet); transform: translateY(-2px); }
+  html.style-pixel .site-header .pill-btn:active { transform: translateY(1px); }
+  html.style-pixel .site-header .pill-btn:focus-visible,
+  html.style-pixel .site-header .search-submit:focus-visible { outline: 3px solid var(--pk-gold); outline-offset: 3px; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  html.style-pixel .site-header .pill-btn:hover { transform: none; }
+}
+
+/* =====================================================================
+   Hero: the zine bookshop scene as pixel art. Its top and bottom are dithered into the sky (in the PNG).
+   It starts under the solid navbar, so the navbar never sits on the picture.
+   ===================================================================== */
+html.style-pixel .kt3-top .hero { background: none; }
+/* the hero art is now at its full source resolution: smooth when the screen shrinks it, hard pixels when a sharp screen enlarges it */
+html.style-pixel .kt3-top .hero .hero-img { image-rendering: auto; }
+@media (min-resolution: 1.5dppx) { html.style-pixel .kt3-top .hero .hero-img { image-rendering: pixelated; } }
+html.style-pixel .glow-frame__glow { display: none; }   /* the soft cursor glow from ../kt/glow.js does not suit hard pixels */
+html.style-pixel .xm-hero-copy { display: grid; }
+html.style-pixel .xm-hero-copy > * { margin: 0; }
+
+/* title: big pixel letters, lilac face, violet 3D side (like an arcade title screen) */
+html.style-pixel .xm-hero-copy__title {
+  --px-glyph: 20; --px-depth: 3;
+  --px-face: #f6edff; --px-face2: var(--pk-lilac); --px-hi: #ffffff; --px-side: #6a3fb5; --px-ink: var(--pk-ink);
+  font-family: var(--pk-hi-font); font-weight: 800; line-height: 1.15; color: #f6edff;
+  text-shadow: 3px 3px 0 var(--pk-ink);
+}
+/* offer and dates: cream dialog boxes */
+html.style-pixel .xm-hero-copy__offer,
+html.style-pixel .xm-hero-copy__dates {
+  background: var(--pk-cream); color: var(--pk-ink); text-align: center;
+  font-family: var(--pk-hi-font); font-weight: 800; line-height: 1.25;
+  box-shadow: var(--px-bevel), var(--px-outline), var(--px-drop);
+}
+html.style-pixel .xm-hero-copy__offer b {
+  display: block; font-family: var(--pk-px-font); font-weight: 400; color: var(--pk-red); line-height: 1;
+  text-shadow: var(--px) var(--px) 0 var(--pk-cream-2);
+}
+html.style-pixel .xm-hero-copy__dates { background: var(--pk-red); color: var(--pk-cream); box-shadow: inset 0 var(--px) 0 0 rgba(255, 255, 255, 0.3), inset 0 calc(-1 * var(--px)) 0 0 rgba(0, 0, 0, 0.25), var(--px-outline), var(--px-drop); }
+
+/* button: an 8-bit button that presses down */
+html.style-pixel .xm-cta {
+  font-family: var(--pk-hi-font); font-weight: 800; color: var(--pk-cream);
+  background: var(--pk-red); border: 0; border-radius: 0; transform: none;
+  box-shadow: inset 0 var(--px) 0 0 rgba(255, 255, 255, 0.35), inset 0 calc(-1 * var(--px)) 0 0 var(--pk-red-dark), var(--px-outline), var(--px-drop);
+  transition: transform 0.08s steps(1), box-shadow 0.08s steps(1);
+}
+html.style-pixel .xm-cta:hover { transform: translate(calc(-0.5 * var(--px)), calc(-0.5 * var(--px))); filter: brightness(1.08); }
+html.style-pixel .xm-cta:active {
+  transform: translate(var(--px), var(--px));
+  box-shadow: inset 0 var(--px) 0 0 rgba(0, 0, 0, 0.2), var(--px-outline), 0 0 0 0 var(--pk-shade);
+}
+html.style-pixel .xm-cta:focus-visible { outline: var(--px) solid var(--pk-gold); outline-offset: calc(2 * var(--px)); }
+html.style-pixel .xm-cta__arrow { font-family: var(--pk-px-font); }
+
+@media (min-width: 981px) {
+  /* the scene starts under the status bar (no longer behind it); its dithered top edge meets the bar's pixel edge */
+  html.style-pixel .kt3-top .hero-wrap { margin-top: calc(2 * var(--px)); }
+  /* title on the left over the snowy window; offer and dates stacked on the right over the shelves */
+  html.style-pixel .xm-hero-copy {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    grid-template-columns: auto 1fr 20%; grid-template-rows: auto auto 1fr;
+    align-items: start; column-gap: 2cqw; row-gap: 2.2cqw;
+    padding: 24% 3.5% 0;
+  }
+  html.style-pixel .xm-hero-copy > * { pointer-events: auto; }
+  html.style-pixel .xm-hero-copy__title { grid-column: 1; grid-row: 1 / span 2; font-size: 4.6cqw; }
+  html.style-pixel .xm-hero-copy__offer { grid-column: 3; grid-row: 1; font-size: 1.9cqw; padding: 1.4cqw 1.2cqw 1.6cqw; }
+  html.style-pixel .xm-hero-copy__offer b { font-size: 2.8em; margin: 0.12em 0; }
+  html.style-pixel .xm-hero-copy__dates { grid-column: 3; grid-row: 2; font-size: 1.5cqw; padding: 0.9cqw 1cqw 1.1cqw; }
+  html.style-pixel .xm-cta { --cx: 16%; --cy: 76%; --cw: 19%; --ch: 7.5%; font-size: 1.9cqw; }   /* under the title, clear of the sleigh */
+}
+
+/* tablets and phones: the square scene on top, then the title, offer, dates and button centred under it */
+@media (max-width: 980px) {
+  html.style-pixel .xm-hero-copy {
+    position: static; justify-items: center; row-gap: 4cqw; padding: 2cqw 5cqw 0; text-align: center;
+  }
+  html.style-pixel .xm-hero-copy__title { font-size: 11cqw; }
+  html.style-pixel .xm-hero-copy__offer { font-size: 4.8cqw; padding: 2.6cqw 6cqw 3cqw; }
+  html.style-pixel .xm-hero-copy__offer b { display: inline; font-size: 1.7em; margin: 0 0.12em; }
+  html.style-pixel .xm-hero-copy__dates { font-size: 4.2cqw; padding: 2cqw 5cqw 2.3cqw; }
+  html.style-pixel .xm-cta {
+    position: relative; left: auto; top: auto; width: auto; height: auto; max-width: max-content;
+    margin: 6cqw auto 4cqw; padding: 3cqw 8cqw; font-size: 5.4cqw;
+  }
+  html.style-pixel .xm-cta:active { transform: translate(var(--px), var(--px)); }
+}
+
+/* =====================================================================
+   Offers: four cream dialog boxes with pixel outlines. Numbers in a pixel face.
+   ===================================================================== */
+html.style-pixel .xm-offers {
+  --box-bg: var(--pk-cream); --box-border: 0; --box-radius: 0;
+  --box-shadow: var(--px-bevel), var(--px-outline), var(--px-drop);
+  --box-text: var(--pk-ink); --box-muted: #4b2a6a; --box-accent: var(--pk-red);
+  --pill-bg: var(--pk-red); --pill-text: var(--pk-cream); --pill-border: 0;
+  --main-bg: var(--pk-cream); --main-border: 0; --main-text: var(--pk-ink); --main-accent: var(--pk-red);
+  gap: calc(6 * var(--px));
+}
+html.style-pixel .xm-box { -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+html.style-pixel .xm-main__num,
+html.style-pixel .xm-main__pct small,
+html.style-pixel .xm-tier__amount { font-family: var(--pk-px-font); font-weight: 400; letter-spacing: 0; }
+html.style-pixel .xm-main__pct { text-shadow: var(--px) var(--px) 0 var(--pk-cream-2); }
+html.style-pixel .xm-main__label,
+html.style-pixel .xm-main__sub { font-weight: 600; }
+html.style-pixel .xm-main__dates {
+  border-top: 0; color: var(--pk-ink);
+  background: repeating-linear-gradient(90deg, var(--pk-ink) 0 calc(2 * var(--px)), transparent 0 calc(4 * var(--px))) top / 100% var(--px) no-repeat;
+}
+html.style-pixel .xm-main__left {
+  border: 0; border-radius: 0; opacity: 1; color: var(--pk-cream); background: var(--pk-violet);
+  font-family: var(--pk-px-font); font-weight: 400;
+  box-shadow: 0 calc(-0.5 * var(--px)) 0 0 var(--pk-ink), 0 calc(0.5 * var(--px)) 0 0 var(--pk-ink), calc(-0.5 * var(--px)) 0 0 0 var(--pk-ink), calc(0.5 * var(--px)) 0 0 0 var(--pk-ink);
+}
+html.style-pixel .xm-main__left i { border-radius: 0; background: var(--pk-gold); animation: pxBlink 1.2s steps(1, end) infinite; }
+
+/* pixel star in box 1: gold with a dark pixel outline (each drop-shadow is one star cell wide) */
+html.style-pixel .px-star {
+  --c: 3px; color: var(--pk-gold);
+  filter: drop-shadow(var(--c) 0 0 var(--pk-ink)) drop-shadow(calc(-1 * var(--c)) 0 0 var(--pk-ink)) drop-shadow(0 var(--c) 0 var(--pk-ink)) drop-shadow(0 calc(-1 * var(--c)) 0 var(--pk-ink));
+}
+@media (min-width: 981px) { html.style-pixel .px-star { --c: 1cqw; } }   /* the star is 11 cells across 11cqw */
+
+/* spend tiers */
+html.style-pixel .xm-tier__pill {
+  border-radius: 0; font-family: var(--pk-px-font); font-weight: 400;
+  box-shadow: inset 0 calc(-0.5 * var(--px)) 0 0 var(--pk-red-dark), 0 calc(-0.5 * var(--px)) 0 0 var(--pk-ink), 0 calc(0.5 * var(--px)) 0 0 var(--pk-ink), calc(-0.5 * var(--px)) 0 0 0 var(--pk-ink), calc(0.5 * var(--px)) 0 0 0 var(--pk-ink);
+}
+html.style-pixel .xm-tier__perks li::before {
+  content: ""; top: 0.45em; width: 0.5em; height: 0.5em; background: var(--pk-red);
+  box-shadow: 0.12em 0.12em 0 0 var(--pk-ink);
+}
+html.style-pixel .xm-tier.is-unlocked { outline: 0; box-shadow: var(--px-bevel), 0 0 0 var(--px) var(--pk-ink), 0 0 0 calc(2 * var(--px)) var(--pk-gold), var(--px-drop); }
+html.style-pixel .xm-tier .offer-note {
+  border: 0; border-radius: 0; color: var(--pk-ink); background: var(--pk-cream-2);
+  box-shadow: inset 0 0 0 calc(0.5 * var(--px)) var(--pk-ink);
+}
+html.style-pixel .xm-tier .offer-note b { color: var(--pk-red-dark); font-weight: 600; }
+html.style-pixel .xm-tier .offer-note.is-on { background: var(--pk-gold); box-shadow: inset 0 0 0 calc(0.5 * var(--px)) var(--pk-ink); }
+html.style-pixel .xm-tier .offer-note__btn {
+  border-radius: 0; color: var(--pk-cream); background: var(--pk-red); font-family: var(--pk-px-font); font-weight: 400;
+  box-shadow: inset 0 calc(-0.5 * var(--px)) 0 0 var(--pk-red-dark), 0 0 0 calc(0.5 * var(--px)) var(--pk-ink);
+}
+html.style-pixel .xm-tier .offer-note__btn:hover { background: #ea3a4b; }
+html.style-pixel .xm-tier .offer-note__btn:active { transform: translateY(calc(0.5 * var(--px))); }
+
+/* pixel trees (tiers and cards): green, gold star, blinking lights */
+html.style-pixel .px-tree .pt-leaf { fill: var(--pk-green); }
+html.style-pixel .px-tree .pt-star { fill: var(--pk-gold); }
+html.style-pixel .px-tree .pt-trunk { fill: #7a4a2a; }
+html.style-pixel .px-tree .pt-light { fill: var(--pk-gold); animation: pxBlink 1.6s steps(1, end) infinite; }
+html.style-pixel .px-tree .pt-light-2 { fill: var(--pk-red); animation-delay: -0.4s; }
+html.style-pixel .px-tree .pt-light-3 { fill: #7fd0ff; animation-delay: -0.8s; }
+html.style-pixel .px-tree .pt-light-4 { fill: var(--pk-red); animation-delay: -1.2s; }
+html.style-pixel .px-tree .pt-light-5 { fill: #ffffff; animation-delay: -0.6s; }
+@media (max-width: 980px) { html.style-pixel .xm-tier__icon { width: 26px; } }
+
+/* =====================================================================
+   Divider: a dashed pixel line, bobbing pixel snowflakes, pixel lettering in the middle
+   ===================================================================== */
+html.style-pixel .xm-divider { color: var(--pk-cream); }
+html.style-pixel .xm-divider__line {
+  height: var(--px); opacity: 1;
+  background: repeating-linear-gradient(90deg, currentColor 0 calc(2 * var(--px)), transparent 0 calc(4 * var(--px)));
+  filter: drop-shadow(var(--px) var(--px) 0 var(--pk-shade));
+}
+html.style-pixel .xm-flake {
+  width: calc(9 * var(--px)); height: calc(9 * var(--px)); fill: currentColor;
+  filter: drop-shadow(var(--px) var(--px) 0 var(--pk-shade));
+  animation: pxBob 1.4s steps(1, end) infinite;
+}
+html.style-pixel .xm-flake--sm { width: calc(9 * var(--px) * 2 / 3); height: calc(9 * var(--px) * 2 / 3); opacity: 1; animation-delay: -0.7s; }
+@keyframes pxBob { 0%, 49% { transform: translateY(0); } 50%, 100% { transform: translateY(calc(-1 * var(--px))); } }
+html.style-pixel .xm-divider__text {
+  --px-glyph: 18; --px-depth: 2;
+  --px-face: var(--pk-cream); --px-face2: var(--pk-gold); --px-hi: #ffffff; --px-side: var(--pk-red); --px-ink: var(--pk-ink);
+  margin: 0; font-family: var(--pk-hi-font); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.6rem); color: var(--pk-cream);
+  text-shadow: 3px 3px 0 var(--pk-ink);
+}
+
+/* =====================================================================
+   Collection cards: game cartridges. Cream box, pixel outline, pixel art picture in a dark frame,
+   a red price button, a blinking pixel tree.
+   ===================================================================== */
+html.style-pixel .card-grid { gap: calc(8 * var(--px)); }
+html.style-pixel .book-card {
+  background: var(--pk-cream); border: 0; border-radius: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: var(--px-outline), var(--px-drop);
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+html.style-pixel .book-card::before { display: none; }
+html.style-pixel .book-card:hover,
+html.style-pixel .book-card.is-active {
+  transform: translate(calc(-1 * var(--px)), calc(-1 * var(--px)));
+  box-shadow: var(--px-outline), calc(3 * var(--px)) calc(3 * var(--px)) 0 0 var(--pk-shade);
+}
+html.style-pixel .book-card:focus-visible { outline: var(--px) solid var(--pk-gold); outline-offset: calc(2 * var(--px)); }
+html.style-pixel .card-art {
+  padding: calc(2 * var(--px)); border: 0; border-radius: 0; background: var(--pk-ink);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.style-pixel .card-art::after { display: none; }
+html.style-pixel .card-art img,
+html.style-pixel .book-card:hover .card-art img,
+html.style-pixel .book-card.is-active .card-art img {
+  border-radius: 0; image-rendering: pixelated; transform: none; filter: none;
+}
+html.style-pixel .book-card:hover .card-art img { filter: brightness(1.08) saturate(1.1); }
+html.style-pixel .card-body {
+  border-top: 0; border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--pk-ink) 0 calc(2 * var(--px)), transparent 0 calc(4 * var(--px))) top / 100% calc(0.5 * var(--px)) no-repeat;
+}
+html.style-pixel .card-body::before,
+html.style-pixel .card-body::after { display: none; }
+html.style-pixel .card-body h3,
+html.style-pixel body .card-body h3 { color: var(--pk-ink); font-family: var(--pk-hi-font); font-weight: 800; }
+html.style-pixel .book-card .card-cat { color: #4b2a6a; opacity: 1; }
+html.style-pixel .badge,
+html.style-pixel .book-card:hover .badge,
+html.style-pixel .book-card.is-active .badge {
+  align-self: flex-start; gap: calc(2 * var(--px)); padding: var(--px) var(--px) var(--px) calc(3 * var(--px));
+  font-family: var(--pk-px-font); font-weight: 400; color: var(--pk-cream); background: var(--pk-red);
+  box-shadow: inset 0 calc(-0.5 * var(--px)) 0 0 var(--pk-red-dark), 0 calc(-0.5 * var(--px)) 0 0 var(--pk-ink), 0 calc(0.5 * var(--px)) 0 0 var(--pk-ink), calc(-0.5 * var(--px)) 0 0 0 var(--pk-ink), calc(0.5 * var(--px)) 0 0 0 var(--pk-ink);
+}
+html.style-pixel .badge .arrow,
+html.style-pixel .book-card:hover .badge .arrow,
+html.style-pixel .book-card.is-active .badge .arrow { border-radius: 0; background: var(--pk-gold); color: var(--pk-ink); transform: none; }
+html.style-pixel .book-card:hover .badge .arrow i,
+html.style-pixel .book-card.is-active .badge .arrow i { transform: rotate(-45deg) translate(1px, -1px); }
+html.style-pixel .diya-wrap .px-tree { width: 39px; height: 48px; }
+html.style-pixel .corner-sparkle { color: var(--pk-gold); fill: currentColor; text-shadow: none; animation: pxBlink 1.8s steps(1, end) infinite; }
+html.style-pixel .corner-sparkle--sm { width: 10px; height: 10px; }
+html.style-pixel .corner-sparkle--md { width: 15px; height: 15px; }
+html.style-pixel .corner-sparkle--lg { width: 20px; height: 20px; }
+@media (max-width: 980px) {
+  html.style-pixel .card-grid { gap: calc(6 * var(--px)); }
+  html.style-pixel .card-art img { transform: none; }   /* no zoom on phones: keeps every art pixel the same size */
+  html.style-pixel .diya-wrap .px-tree { width: 26px; height: 32px; }
+}
+
+/* =====================================================================
+   Footer and phone tab bar: deep night, with a dithered edge where the footer meets the sky
+   ===================================================================== */
+html.style-pixel .site-footer::before {
+  background:
+    conic-gradient(var(--pk-night) 25%, transparent 0 50%, var(--pk-night) 0 75%, transparent 0) 0 0 / calc(2 * var(--px)) calc(2 * var(--px)) repeat-x,
+    linear-gradient(var(--pk-night), var(--pk-night)) 0 calc(2 * var(--px)) / 100% 100% no-repeat;
+}
+@media (max-width: 767px) {
+  html.style-pixel .mobile-tabbar,
+  html.style-pixel[data-theme="dark"] .mobile-tabbar {
+    background: var(--pk-night); border-top: 0;
+    box-shadow: 0 calc(-1 * var(--px)) 0 0 var(--pk-violet), 0 calc(-2 * var(--px)) 0 0 var(--pk-ink);
+  }
+  html.style-pixel .mobile-tab.is-on,
+  html.style-pixel[data-theme="dark"] .mobile-tab.is-on { color: var(--pk-gold); }
+}
+
+/* calm motion when asked: no drifting clouds, no blinking */
+@media (prefers-reduced-motion: reduce) {
+  html.style-pixel .px-cloud,
+  html.style-pixel .px-twinkle,
+  html.style-pixel .xm-flake,
+  html.style-pixel .px-tree .pt-light,
+  html.style-pixel .corner-sparkle,
+  html.style-pixel .xm-main__left i { animation: none; }
+}
+
+/* =====================================================================
+   Number sizes for the arcade face (Press Start 2P is wide: about 1em per character, so it runs smaller)
+   ===================================================================== */
+html.style-pixel .xm-hero-copy__offer b { font-size: 2.2em; margin: 0.22em 0 0.16em; }
+html.style-pixel .xm-main__pct { align-items: baseline; }
+html.style-pixel .xm-main__num { min-width: 0; }
+html.style-pixel .xm-main__pct small { margin: 0 0 0 0.1em; }
+html.style-pixel .badge { font-size: 0.72rem; line-height: 1.4; }
+html.style-pixel .xm-tier .offer-note__btn { line-height: 1.5; }
+@media (min-width: 981px) {
+  html.style-pixel .xm-main__num { font-size: 24cqw; }
+  html.style-pixel .xm-main__pct small { font-size: 9cqw; }
+  html.style-pixel .xm-main__left { font-size: 3.6cqw; line-height: 1.6; }
+  html.style-pixel .xm-tier__amount { font-size: 9.5cqw; }
+  html.style-pixel .xm-tier__pill { font-size: 4.2cqw; line-height: 1.6; }
+  html.style-pixel .xm-tier .offer-note__btn { font-size: 3.6cqw; }
+}
+@media (max-width: 980px) {
+  html.style-pixel .xm-hero-copy__offer b { display: inline-block; font-size: 1.5em; margin: 0 0.15em; }
+  html.style-pixel .xm-main__num { font-size: 2.6rem; }
+  html.style-pixel .xm-main__pct small { font-size: 1rem; }
+  html.style-pixel .xm-main__left { font-size: 0.6rem; line-height: 1.6; }
+  html.style-pixel .xm-tier__amount { font-size: 0.95rem; }
+  html.style-pixel .xm-tier__pill { font-size: 0.6rem; line-height: 1.6; }
+  html.style-pixel .xm-tier .offer-note__btn { font-size: 0.62rem; }
+  html.style-pixel .badge { font-size: 0.62rem; }
+}
+
+/* amounts (₹2,000+): the arcade face has no ₹, so the fallback ₹ is enlarged to the digits' height and sits on
+   their baseline; the comma (a full-width cell in a monospaced pixel face) is pulled in so the number reads as one */
+html.style-pixel .xm-tier__amount { display: flex; align-items: baseline; white-space: nowrap; }
+html.style-pixel .xm-tier__amount .px-rs {
+  font-family: var(--pk-hi-font); font-weight: 800; font-size: 1.3em; line-height: 0.8; margin-right: 0.12em;
+  transform: translateY(0.04em);
+}
+html.style-pixel .xm-tier__amount .px-comma { margin: 0 -0.3em 0 -0.15em; }
+
+/* =====================================================================
+   Offers, desktop: a game "level select" instead of four equal cream squares.
+   Box 1 is a dark arcade marquee (gold frame, gold 40% with a red 3D side, blinking countdown).
+   The three spend tiers are LEVEL 1 / 2 / 3 climbing like a staircase (each a step higher and taller),
+   each with a coloured level banner, linked by gold pixel arrows. Boxes take their natural height (no dead space).
+   ===================================================================== */
+@media (min-width: 981px) {
+  html.style-pixel .xm-offers {
+    grid-template-columns: 1.1fr 1fr 1fr 1fr; grid-auto-rows: auto; align-items: end;
+    gap: calc(8 * var(--px));
+  }
+  html.style-pixel .xm-box { aspect-ratio: auto; }
+
+  /* box 1: arcade marquee */
+  html.style-pixel .xm-box--main {
+    align-self: stretch; justify-content: center; padding: 7% 7% 8%;
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 var(--px), transparent 0 calc(2 * var(--px))),
+      linear-gradient(180deg, #2d1263, #1b0b3a);
+    color: var(--pk-cream);
+    box-shadow: inset 0 0 0 var(--px) var(--pk-gold), inset 0 0 0 calc(2 * var(--px)) #b8860b,
+                var(--px-outline), var(--px-drop);
+  }
+  html.style-pixel .xm-box--main .xm-main__label,
+  html.style-pixel .xm-box--main .xm-main__sub { color: var(--pk-cream); }
+  html.style-pixel .xm-box--main .xm-main__pct { color: var(--pk-gold); text-shadow: var(--px) var(--px) 0 var(--pk-red), calc(2 * var(--px)) calc(2 * var(--px)) 0 var(--pk-red-dark); }
+  html.style-pixel .xm-box--main .xm-main__dates {
+    color: var(--pk-gold);
+    background: repeating-linear-gradient(90deg, var(--pk-gold) 0 calc(2 * var(--px)), transparent 0 calc(4 * var(--px))) top / 100% calc(0.5 * var(--px)) no-repeat;
+  }
+  html.style-pixel .xm-box--main .xm-main__left { color: var(--pk-ink); background: var(--pk-gold); animation: pxBlink 1.6s steps(1, end) infinite; }
+  html.style-pixel .xm-box--main .xm-main__left i { background: var(--pk-red); animation: none; }
+
+  /* tiers: staircase, level banners */
+  html.style-pixel .xm-tier { --lv: var(--pk-green); --lv-text: var(--pk-cream); padding: 64px 8% 8%; align-self: end; }
+  html.style-pixel .xm-offers > .xm-tier:nth-child(2) { margin-top: calc(24 * var(--px)); }
+  html.style-pixel .xm-offers > .xm-tier:nth-child(3) { --lv: #3b6fd8; margin-top: calc(12 * var(--px)); }
+  html.style-pixel .xm-offers > .xm-tier--top { --lv: var(--pk-gold); --lv-text: var(--pk-ink); margin-top: 0; }
+  html.style-pixel .xm-offers > .xm-tier:nth-child(2),
+  html.style-pixel .xm-offers > .xm-tier:nth-child(3),
+  html.style-pixel .xm-offers > .xm-tier--top { align-self: stretch; }
+  html.style-pixel .xm-tier::before {
+    position: absolute; left: 0; right: 0; top: 0; height: 40px;
+    display: flex; align-items: center; padding: 0 8%;
+    font: 400 12px/1 var(--pk-px-font); letter-spacing: 0.04em; color: var(--lv-text); background: var(--lv);
+    box-shadow: inset 0 calc(-1 * var(--px)) 0 0 rgba(0, 0, 0, 0.22), inset 0 var(--px) 0 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  }
+  html.style-pixel .xm-offers > .xm-tier:nth-child(2)::before { content: "LEVEL 1"; }
+  html.style-pixel .xm-offers > .xm-tier:nth-child(3)::before { content: "LEVEL 2"; }
+  html.style-pixel .xm-offers > .xm-tier--top::before { content: "LEVEL 3 \2605  MAX"; text-shadow: none; }
+  /* the top tier glows a little: gold frame */
+  html.style-pixel .xm-offers > .xm-tier--top:not(.is-unlocked) {
+    box-shadow: var(--px-bevel), inset 0 0 0 calc(0.5 * var(--px)) var(--pk-gold), var(--px-outline), 0 0 0 calc(2 * var(--px)) var(--pk-gold), var(--px-drop);
+  }
+  /* gold pixel arrows from one level to the next */
+  html.style-pixel .xm-offers > .xm-tier:not(.xm-tier--top)::after {
+    content: ""; position: absolute; top: 20px; right: calc(-6 * var(--px)); width: calc(4 * var(--px)); height: calc(6 * var(--px));
+    transform: translateY(-50%);
+    background: var(--pk-gold);
+    clip-path: polygon(0 0, 25% 0, 25% 16.6%, 50% 16.6%, 50% 33.3%, 75% 33.3%, 75% 50%, 100% 50%, 100% 50%,
+                       75% 50%, 75% 66.6%, 50% 66.6%, 50% 83.3%, 25% 83.3%, 25% 100%, 0 100%);
+    filter: drop-shadow(2px 2px 0 var(--pk-ink));
+    animation: pxNudge 1s steps(1, end) infinite;
+  }
+  @keyframes pxNudge { 0%, 49% { translate: 0 0; } 50%, 100% { translate: calc(0.5 * var(--px)) 0; } }
+  html.style-pixel .xm-tier .xm-tier__perks { margin-top: 4cqw; }
+}
+@media (min-width: 981px) and (prefers-reduced-motion: reduce) {
+  html.style-pixel .xm-box--main .xm-main__left,
+  html.style-pixel .xm-offers > .xm-tier::after { animation: none; }
+}

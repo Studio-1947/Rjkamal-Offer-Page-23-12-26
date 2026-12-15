@@ -34,7 +34,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kt/styles.css?v=b25"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=81"><link rel="stylesheet" href="sections.css?v=4">
+<link rel="stylesheet" href="../kt/styles.css?v=b26"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=82"><link rel="stylesheet" href="sections.css?v=5"><link rel="stylesheet" href="phone.css?v=1">
 <style>
   /* variant 3, desktop: the sleigh video fills the whole hero; the text sits only where the animation never goes.
      hero-sleigh.mp4 is re-rendered from book-sleigh-source/render.py with the scene lowered and 0.84x smaller:
@@ -64,7 +64,7 @@
   /* variant 3, phones: the tall video (hero-sleigh-mobile.mp4, 9:16) is the whole hero, text laid over its open sky.
      Across the loop the moon sits around 12-22% of the height and the sleigh + reindeer between ~50% and ~73%,
      so the headline goes in the clear band between them and the button in the clear band under the sleigh. */
-  @media (max-width: 720px) {
+  @media (max-width: 767px) {
     /* the hero is exactly the first screen: full height above the bottom tab bar (--tabbar-h is measured by script),
        so nothing of the next section shows until you scroll. The video covers it, cropping a little sky top/bottom
        on short phones or a few px at the sides on very tall ones.
@@ -73,12 +73,16 @@
     html.style-storybook .kt3-top .hero {
       background: none;
       height: calc(100vh - var(--tabbar-h, 64px)); height: calc(100svh - var(--tabbar-h, 64px));
+      /* never wider than 10:11: on phones held sideways the hero grows taller than the screen instead, so the 9:16
+         picture keeps its open bands (from 1.1x the width up, the headline clears the brand and the button clears the
+         sleigh; taller phones and wide ones up to 767px are already taller than that, so they keep the exact first screen) */
+      min-height: 110vw;
       --v: max(100%, 177.78cqw); --vy: 0.55;   /* --vy = vertical object-position below */
     }
     html.style-storybook .kt3-top .hero picture { height: 100%; }
     html.style-storybook .kt3-top .hero .hero-img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 47% 55%; }
     html.style-storybook .xm-hero-copy {
-      position: absolute; z-index: 2; inset: calc((100% - var(--v)) * var(--vy) + 0.25 * var(--v)) 5% auto 5%;
+      position: absolute; z-index: 2; inset: max(calc((100% - var(--v)) * var(--vy) + 0.25 * var(--v)), calc(74px + env(safe-area-inset-top))) 5% auto 5%;  /* never under the brand */
       width: auto; padding: 0; background: none;
       align-items: center; text-align: center;
     }
@@ -86,23 +90,12 @@
     html.style-storybook .xm-hero-copy__offer { margin-top: 3.5cqw; }
     html.style-storybook .xm-hero-copy__dates { margin-top: 3cqw; font-weight: 600; color: #fff; text-shadow: 0 1px 10px rgba(4, 10, 26, 0.9); }
     html.style-storybook .xm-cta {
-      position: absolute; z-index: 3; left: 0; right: 0; top: calc((100% - var(--v)) * var(--vy) + 0.82 * var(--v)); width: max-content; height: auto;
+      /* the button is 11cqw tall (3cqw padding top and bottom + 5cqw text): keep it at least 20px above the bottom edge */
+      position: absolute; z-index: 3; left: 0; right: 0; top: min(calc((100% - var(--v)) * var(--vy) + 0.82 * var(--v)), calc(100% - 11cqw - 20px)); width: max-content; height: auto;
       margin: 0 auto; padding: 3cqw 9cqw; font-size: 5cqw;
     }
-    /* brand lockup, top left: emblem in a white disc (its own red-on-white colours), then the wordmark in white */
-    .v3-brand {
-      display: flex; position: absolute; z-index: 4; top: calc(16px + env(safe-area-inset-top)); left: 16px;
-      align-items: center; gap: 10px; text-decoration: none;
-      filter: drop-shadow(0 2px 8px rgba(4, 10, 26, 0.6));
-    }
-    .v3-brand__mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; flex: none; }
-    .v3-brand__mark img { display: block; width: 34px; height: auto; }
-    .v3-brand__word { display: block; height: 17px; width: auto; }
-    .v3-brand:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 999px; }
-    /* bottom bar: 4 tabs, the logo/Home tab is dropped (the brand now sits in the hero) */
-    .mobile-tab--home { display: none !important; }
+    /* brand lockup and the 4-tab bottom bar: phone.css (shared with the other designs) */
   }
-  @media (min-width: 721px) { .v3-brand { display: none; } }  /* tablets/desktop keep the header logo */
 </style>
 </head>
 <body>
@@ -190,7 +183,7 @@
     <script>
       /* phones get the tall 810x1440 cut of the same animation, everything else the wide 1440x810 one; only the chosen file loads */
       (function () {
-        var v = document.getElementById("heroImg"), mq = window.matchMedia("(max-width: 720px)");
+        var v = document.getElementById("heroImg"), mq = window.matchMedia("(max-width: 767px)");
         function pick() {
           var phone = mq.matches, src = phone ? "assets/hero-sleigh-mobile.mp4?v=1" : "assets/hero-sleigh.mp4?v=3";
           if (v.getAttribute("src") === src) return;
@@ -527,7 +520,7 @@
 <script>
   (function () {
     var btn = document.querySelector(".scroll-top");
-    var phone = window.matchMedia("(max-width: 720px)");
+    var phone = window.matchMedia("(max-width: 767px)");
     var toggle = function () {
       /* laptops: after the first scroll. Phones: only once you reach the very end of the footer */
       var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
@@ -623,7 +616,7 @@
     io.observe(num);
   })();
 </script>
-<script src="../kt/mobile-nav.js?v=23"></script>
+<script src="../kt/mobile-nav.js?v=24"></script>
 <script>
   /* the side arrows belong to the hero: they stay while the hero is on screen and fade away once you scroll past it */
   (function () {
@@ -644,6 +637,6 @@
   })();
 </script>
 <script src="../books/books-data.js?v=2"></script>
-<script src="sections.js?v=3"></script>
+<script src="sections.js?v=4"></script>
 </body>
 </html>

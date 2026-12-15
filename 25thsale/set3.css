@@ -1160,7 +1160,7 @@ html.style-zine .xm-hero-copy > *::before {
    logo/cart sit on the pill's border). */
 html.style-zine .site-header { --xm-pill-bg: rgba(34, 4, 10, 0.94); --xm-pill-line: rgba(243, 230, 200, 0.25); }
 html.style-storybook .site-header { --xm-pill-bg: rgba(8, 18, 42, 0.94); --xm-pill-line: rgba(255, 210, 122, 0.3); }
-@media (min-width: 721px) {  /* the navbar is hidden on phones (max 720px) */
+@media (min-width: 768px) {  /* the navbar is hidden on phones (max 767px) */
   html[class*="style-"] .site-header .header-top,
   html[class*="style-"] .site-header.scrolled .header-top {
     position: relative; isolation: isolate; padding: 10px 20px;  /* the idle navbar's own padding, kept in both states */
@@ -1176,7 +1176,7 @@ html.style-storybook .site-header { --xm-pill-bg: rgba(8, 18, 42, 0.94); --xm-pi
   }
   html[class*="style-"] .site-header.scrolled .header-top::before { opacity: 1; }
 }
-@media (min-width: 721px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
   html[class*="style-"] .site-header .header-top::before { transition: none; }
 }
 

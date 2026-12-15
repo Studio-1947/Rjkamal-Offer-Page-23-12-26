@@ -102,12 +102,12 @@ a { text-decoration: none; color: inherit; }
 /* home page: the page's own background runs continuously from the very top — no separate
    navbar background/blur layer or shadow behind it, in idle or scrolled state */
 body.home-page .site-header { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .site-header.nav-hidden { transform: translateY(-100%); }
 }
 /* mobile, every page: no top navbar at all — the page starts directly at its own content,
    with the bottom tab bar available from the very start instead */
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .site-header { display: none; }
   .mobile-tabbar { transform: translateY(0) !important; }
 }
@@ -1294,7 +1294,7 @@ body.home-page .site-header { background: none; backdrop-filter: none; -webkit-b
   .header-nav-main { display: none; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .offer-tiers { grid-template-columns: 1fr; gap: 0; margin: 16px 16px 32px; padding: 6px 18px; border-radius: 20px; }
   .offer-tier {
     padding: 16px 0;
@@ -1451,7 +1451,7 @@ body.home-page .site-header { background: none; backdrop-filter: none; -webkit-b
 }
 
 /* Navbar on small screens: emblem-only logo, search fills the remaining width */
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .site-header, .site-header.scrolled { padding: 8px 10px; }
   .site-header .header-top, .site-header.scrolled .header-top { padding: 8px 12px; gap: 10px; }
   .site-header .logo { width: 38px; }
@@ -1712,7 +1712,7 @@ html[data-theme="light"] .scroll-top { color: #7a3a1d; background: linear-gradie
 
 /* ---------- Phone navbar: compact search that expands on tap + burger menu ---------- */
 .pill-btn--burger, .mobile-menu { display: none; }
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .site-header .header-top, .site-header.scrolled .header-top { gap: 8px; }
   /* collapsed search = a round icon button, pushed to the right */
   .site-header .header-search,
@@ -1874,7 +1874,7 @@ html[data-theme="light"] .scroll-top { color: #7a3a1d; background: linear-gradie
 }
 
 /* Phones: calmer background video behind the cards (dark theme) */
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   html[data-theme="dark"] .bg-video { filter: brightness(0.5) saturate(0.7); }
   html[data-theme="dark"] .bg-overlay,
   html[data-theme="dark"] body.theme-sand .bg-overlay { background: rgba(38, 24, 15, 0.8) !important; display: block !important; }
@@ -1934,7 +1934,7 @@ html[data-theme="light"] .pill-badge { box-shadow: 0 0 0 2px #fff; }
 
 /* ---------- mobile bottom tab bar: docked below the viewport, slides up once the page is scrolled ---------- */
 .mobile-tabbar { display: none; }
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .mobile-tabbar {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
@@ -1969,7 +1969,7 @@ html[data-theme="light"] .pill-badge { box-shadow: 0 0 0 2px #fff; }
 
 /* ---- bottom sheets: the profile sheet + the search sheet share the exact same look ---- */
 .mobile-profile, .mobile-search-sheet { display: none; }
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .mobile-profile, .mobile-search-sheet { display: block; }
   .mobile-profile[hidden], .mobile-search-sheet[hidden] { display: none; }
   .mobile-profile__scrim, .mobile-search-sheet__scrim { position: fixed; inset: 0; z-index: 70; background: rgba(20, 8, 4, 0.5); opacity: 0; transition: opacity 0.25s ease; }
@@ -2022,7 +2022,7 @@ html[data-theme="light"] .pill-badge { box-shadow: 0 0 0 2px #fff; }
   .mobile-profile__switch.is-dark .mobile-profile__knob { transform: translateX(46px); }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .site-header .header-icons .pill-btn--wish,
   .site-header .header-icons .pill-btn--cart { display: inline-flex; }
   .site-header.search-open .header-icons { display: none; }
@@ -2041,7 +2041,7 @@ body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .site-footer { padding-bottom: env(safe-area-inset-bottom); }
 .scroll-top { bottom: calc(24px + env(safe-area-inset-bottom)); right: calc(24px + env(safe-area-inset-right)); }
 .rk-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
-@media (max-width: 720px) { .site-header:not(.scrolled) { padding-top: calc(8px + env(safe-area-inset-top)); } }
+@media (max-width: 767px) { .site-header:not(.scrolled) { padding-top: calc(8px + env(safe-area-inset-top)); } }
 
 /* heaviest weight anywhere is semibold (600); one font family: Google Sans Flex (Devanagari falls back to Noto Sans Devanagari) */
 html, body, button, input, select, textarea { font-family: 'Google Sans Flex', 'Noto Sans Devanagari', system-ui, sans-serif; }
