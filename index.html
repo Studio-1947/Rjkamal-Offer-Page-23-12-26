@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081228">
+<title>किताबों वाले सांता | Christmas Book Sale · Designs</title>
+<link rel="icon" href="kt/assets/logo/rkp-favicon-dark.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; background: #081228; color: #f4efe6; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         display: grid; place-items: center; padding: 32px 20px; }
+  main { width: 100%; max-width: 880px; display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 600; }
+  p { color: #b9b4c9; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  a.card { display: block; color: inherit; text-decoration: none; border-radius: 18px; overflow: hidden;
+           border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); transition: transform .2s, border-color .2s; }
+  a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: rgba(255,255,255,.5); outline: none; }
+  a.card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .label { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .label b { font-weight: 600; }
+  .label span { color: #b9b4c9; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>किताबों वाले सांता · Kitabon Wale Santa</h1>
+    <p>Christmas book sale, 24 Dec to 4 Jan. Two designs of the same page:</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="25thsale/">
+      <img src="25thsale/assets/hero/zine-desktop.jpg" alt="Zine design preview">
+      <div class="label"><b>Design 1 · Zine</b><span>/25thsale/ →</span></div>
+    </a>
+    <a class="card" href="25thsale2/">
+      <img src="25thsale/assets/hero/storybook-desktop.jpg" alt="Storybook design preview">
+      <div class="label"><b>Design 2 · Storybook</b><span>/25thsale2/ →</span></div>
+    </a>
+  </div>
+</main>
+</body>
+</html>

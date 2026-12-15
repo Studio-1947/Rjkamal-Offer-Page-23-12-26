@@ -1,0 +1,1195 @@
+/* Set 3: on wide screens the offer tiers sit to the right of the banner, stacked vertically */
+picture { display: block; }
+@media (min-width: 981px) {
+  .kt3-top {
+    max-width: 1280px;
+    margin: 72px auto 48px;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+  }
+  .kt3-top .hero-wrap { grid-column: 1; grid-row: 1 / span 2; }
+  .kt3-top .kt3-info { grid-column: 2; grid-row: 1; }
+  .kt3-top .offer-tiers { grid-column: 2; grid-row: 2; }
+  .kt3-top .hero-wrap { max-width: none; margin: 0; padding: 0; min-height: 0; }
+  /* banner stretches to the full height of the right-hand column, so both columns share one top and one bottom edge */
+  .kt3-top .hero-wrap { display: flex; }
+  .kt3-top .hero,
+  .kt3-top .glow-frame,
+  .kt3-top .glow-frame__clip,
+  .kt3-top picture { height: 100%; }
+  .kt3-top .hero { flex: 1 1 auto; }
+  .kt3-top .hero-img { aspect-ratio: auto; height: 100%; width: 100%; object-fit: cover; object-position: center 40%; }
+
+  /* five separate red boxes: date + offer on top, then one wide box per spend tier */
+  html[data-theme] .kt3-top .offer-tiers {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    align-content: stretch;
+    gap: 14px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  html[data-theme] .kt3-top .offer-info,
+  html[data-theme] .kt3-top .offer-tier {
+    border-radius: 20px;
+    background: linear-gradient(155deg, #de4b31 0%, #bb3520 100%);
+    border: 1px solid rgba(255, 226, 190, 0.38);
+    box-shadow: 0 10px 24px rgba(95, 20, 8, 0.32), inset 0 1px 0 rgba(255, 235, 205, 0.35);
+    color: #fff5e6;
+  }
+  .kt3-top .offer-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 18px;
+    gap: 2px;
+  }
+  /* tier boxes: full width, amount + pill on the left, perks on the right */
+  html[data-theme] .kt3-top .offer-tier {
+    grid-column: 1 / -1;
+    padding: 16px 24px 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    align-content: center;
+    column-gap: 16px;
+    row-gap: 10px;
+  }
+  .kt3-top .offer-head { grid-column: 1; grid-row: 1; }
+  .kt3-top .offer-discount-pill { grid-column: 2; grid-row: 1; justify-self: end; margin-top: 0; white-space: nowrap; }
+  .kt3-top .offer-perk-list { grid-column: 1 / -1; grid-row: 2; margin-top: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 20px; }
+  .kt3-top .offer-tier::before,
+  .kt3-top .offer-tier:not(:first-child)::before { display: none; }
+  html[data-theme] .kt3-top .offer-amount,
+  html[data-theme] .kt3-top .offer-amount span { color: #FFE174; text-shadow: 0 2px 6px rgba(80, 15, 5, 0.35); }
+  html[data-theme] .kt3-top .offer-discount-pill { color: #fff5e6; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 240, 210, 0.6); }
+  html[data-theme] .kt3-top .offer-discount-pill--highlight { color: #4a1a0a; background: #FFE174; border-color: transparent; }
+  html[data-theme] .kt3-top .offer-perk-list li { color: #fff5e6; opacity: 1; }
+  html[data-theme] .kt3-top .offer-perk-list li::before { background: #FFE174; color: #4a1a0a; }
+  .kt3-top .offer-amount { font-size: 2.3rem; font-weight: 600; }
+  .kt3-top .offer-tier .diya-icon { width: 38px; height: 45px; }
+  .kt3-top .offer-tier .offer-discount-pill { padding: 6px 16px; font-size: 0.85rem; }
+  .kt3-top .offer-tier .offer-perk-list { gap: 4px 20px; }
+  .kt3-top .offer-tier .offer-perk-list li { font-size: 0.82rem; line-height: 1.4; padding-left: 22px; }
+  .kt3-top .offer-tier .offer-perk-list li::before { width: 14px; height: 14px; font-size: 0.6rem; }
+}
+
+/* Set 3: arrows pinned to the extreme left/right edge of the page, centred vertically in the window */
+.hero-nav { position: fixed; top: 50%; z-index: 30; transition: opacity 0.3s ease, transform 0.3s ease; }
+.hero-nav.is-away { opacity: 0; pointer-events: none; }
+.hero-nav--prev { left: clamp(14px, 2.6vw, 44px); right: auto; }
+.hero-nav--next { right: clamp(14px, 2.6vw, 44px); left: auto; }
+
+@media (min-width: 981px) { .kt3-top .offer-info { display: flex; } }
+
+/* the three spend-tier boxes are frosted glass cards (the date/offer boxes stay solid red) */
+@media (min-width: 981px) {
+  html[data-theme] .kt3-top .offer-tier {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.07));
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+  html[data-theme="light"] .kt3-top .offer-tier {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 244, 232, 0.5));
+    border-color: rgba(230, 205, 174, 0.9);
+    box-shadow: 0 10px 26px rgba(122, 58, 29, 0.16), inset 0 1px 0 #fff;
+  }
+  html[data-theme="light"] .kt3-top .offer-tier .offer-amount,
+  html[data-theme="light"] .kt3-top .offer-tier .offer-amount span { color: #a0361f; text-shadow: none; }
+  html[data-theme="light"] .kt3-top .offer-tier .offer-perk-list li { color: #4a1a0a; }
+  html[data-theme="light"] .kt3-top .offer-tier .offer-perk-list li::before { background: #c1442a; color: #fff; }
+  html[data-theme="light"] .kt3-top .offer-tier .offer-discount-pill { color: #7a2412; background: rgba(255, 255, 255, 0.6); border-color: rgba(193, 68, 42, 0.5); }
+  html[data-theme="light"] .kt3-top .offer-tier .offer-discount-pill--highlight { color: #4a1a0a; background: #FFE174; }
+}
+
+/* date + offer cards: slow fluid, grungy red gradient instead of a flat fill (all widths) */
+@media all {
+  html[data-theme] .kt3-top .offer-info {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #b83220;
+  }
+  .kt3-top .offer-info > * { position: relative; z-index: 2; }
+  /* drifting colour blobs */
+  .kt3-top .offer-info::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    z-index: 0;
+    background:
+      radial-gradient(38% 34% at 22% 28%, #ff8a3d 0%, rgba(255, 138, 61, 0) 70%),
+      radial-gradient(34% 38% at 78% 24%, #ffc247 0%, rgba(255, 194, 71, 0) 68%),
+      radial-gradient(40% 36% at 70% 78%, #8f1d14 0%, rgba(143, 29, 20, 0) 72%),
+      radial-gradient(36% 34% at 26% 76%, #e0432b 0%, rgba(224, 67, 43, 0) 70%),
+      radial-gradient(30% 30% at 50% 50%, #ff6a3a 0%, rgba(255, 106, 58, 0) 70%);
+    filter: blur(18px) saturate(1.15);
+    animation: kt3Fluid 14s ease-in-out infinite alternate;
+  }
+  .kt3-top .offer-info--offer::before { animation-duration: 17s; animation-direction: alternate-reverse; }
+  /* grunge grain + scratches */
+  .kt3-top .offer-info::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 1.6 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='turbulence' baseFrequency='0.012 0.09' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.6  0 0 0 2.4 -0.9'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+    background-size: 220px 220px, 300px 300px;
+  }
+}
+@keyframes kt3Fluid {
+  0%   { transform: translate(-6%, -4%) rotate(0deg) scale(1); }
+  33%  { transform: translate(7%, 5%) rotate(28deg) scale(1.12); }
+  66%  { transform: translate(-4%, 8%) rotate(-18deg) scale(1.05); }
+  100% { transform: translate(6%, -7%) rotate(40deg) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) { .kt3-top .offer-info::before { animation: none; } }
+
+/* date + offer card typography: sized in card-width units so web and phone look identical */
+.kt3-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-self: start; }
+.kt3-top .offer-info {
+  container-type: inline-size;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 3cqw; gap: 0; min-height: 0; aspect-ratio: 10 / 9;
+}
+html[data-theme] .kt3-top .offer-info {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 226, 190, 0.38);
+  box-shadow: 0 10px 24px rgba(95, 20, 8, 0.32), inset 0 1px 0 rgba(255, 235, 205, 0.35);
+  color: #fff;
+}
+.kt3-top .offer-info__diya { width: 17cqw; height: 15.3cqw; margin-bottom: 1.5cqw; filter: drop-shadow(0 4px 10px rgba(120, 20, 5, 0.35)); }
+.kt3-top .offer-info__diya .diya-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: kt3Flame 2.4s ease-in-out infinite; }
+@keyframes kt3Flame { 0%, 100% { transform: scale(1, 1) rotate(0deg); } 30% { transform: scale(0.95, 1.06) rotate(-2deg); } 60% { transform: scale(1.03, 0.96) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .kt3-top .offer-info__diya .diya-flame { animation: none; } }
+.kt3-top .offer-info__dates,
+.kt3-top .offer-info__month {
+  font-family: 'Google Sans Flex', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #FFE174;
+}
+.kt3-top .offer-info__dates { font-weight: 500; font-size: 16.5cqw; line-height: 1.08; white-space: nowrap; }
+.kt3-top .offer-info__dates { display: inline-flex; align-items: center; justify-content: center; gap: 0.16em; }
+.kt3-top .offer-info__arrow .chev { transform-box: fill-box; animation: kt3Chev 1.2s ease-in-out infinite; opacity: 0.25; }
+.kt3-top .offer-info__arrow .chev-2 { animation-delay: 0.4s; }
+@keyframes kt3Chev {
+  0%, 100% { opacity: 0.25; }
+  30%, 55% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .kt3-top .offer-info__arrow .chev { animation: none; opacity: 1; } }
+.kt3-top .offer-info__arrow { width: 0.86em; height: 0.52em; flex: none; display: block; }
+.kt3-top .offer-info__month { font-weight: 600; font-size: 14.5cqw; line-height: 1.1; }
+.kt3-top .offer-info__today { margin-top: 3.6cqw; font-size: max(0.6rem, 4.2cqw); font-weight: 500; letter-spacing: 0.16em; color: #fff; white-space: nowrap; }
+.kt3-top .offer-info__left { margin-top: 5.5cqw; display: inline-flex; align-items: center; gap: 2.6cqw; padding: 2cqw 5cqw; border-radius: 999px; font-size: max(0.62rem, 4.4cqw); font-weight: 600; letter-spacing: 0.02em; color: #fff; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.45); white-space: nowrap; }
+.kt3-top .offer-info__left i { width: 3cqw; height: 3cqw; border-radius: 50%; background: #FFE174; box-shadow: 0 0 8px rgba(255, 225, 116, 0.9); }
+.kt3-top .offer-info__label,
+.kt3-top .offer-info__sub { font-size: 8.2cqw; font-weight: 500; color: #fff; line-height: 1.3; }
+.kt3-top .offer-info__pct { display: flex; align-items: flex-start; justify-content: center; line-height: 0.95; margin: 2.5cqw 0 2cqw; }
+.kt3-top .offer-info__num {
+  font-family: 'Google Sans Flex', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 300; font-size: 56cqw; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  color: #FFE174;
+  min-width: 1.15em; text-align: right;
+}
+.kt3-top .offer-info__pct small { font-family: 'Google Sans Flex', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 300; font-size: 16cqw; margin: 0.5em 0 0 0.08em; color: #FFE174; }
+
+/* tablets + phones: banner first, then the two cards side by side, then the offers */
+@media (max-width: 980px) {
+  .kt3-top .kt3-info { padding: 14px 16px 0; gap: 12px; }
+  .kt3-top .offer-info { min-height: 0; }
+}
+
+/* Set 3 on tablets/phones: the poster banner has the same side margins as the row of cards below it */
+@media (max-width: 980px) {
+  .kt3-top .hero-wrap { margin: 14px 0 0; padding: 0 16px; max-width: none; }
+  .kt3-top .hero {
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: none;
+    box-shadow: 0 10px 24px rgba(95, 20, 8, 0.32);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .kt3-top .glow-frame,
+  .kt3-top .glow-frame__clip { border-radius: 20px; }
+  .kt3-top .glow-frame::before { display: none; }
+  .kt3-top .hero-img { width: 100%; aspect-ratio: 1024 / 1456; height: auto; object-fit: cover; }
+  .kt3-top .offer-tiers { margin-top: 20px; }
+}
+
+/* keep the poster and the offers column close in height at smaller laptop widths (less cropping) */
+@media (min-width: 981px) and (max-width: 1240px) { .kt3-top { grid-template-columns: minmax(0, 45%) minmax(0, 1fr); } }
+
+/* (superseded below) Tablets/phones spend tiers */
+@media (max-width: 980px) {
+  html[data-theme] .kt3-top .offer-tiers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 20px 16px 32px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  html[data-theme] .kt3-top .offer-tier {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.07));
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .kt3-top .offer-tier:nth-child(3) { grid-column: 1 / -1; padding: 16px 18px 18px; }
+  .kt3-top .offer-tier::before,
+  .kt3-top .offer-tier:not(:first-child)::before { display: none; }
+  .kt3-top .offer-head { gap: 8px; }
+  .kt3-top .offer-tier .diya-icon { width: 26px; height: 31px; }
+  .kt3-top .offer-amount { font-size: 1.55rem; font-weight: 600; }
+  .kt3-top .offer-tier:nth-child(3) .offer-amount { font-size: 1.9rem; }
+  .kt3-top .offer-tier .offer-discount-pill { margin: 0; padding: 5px 9px; font-size: 0.66rem; white-space: normal; line-height: 1.25; text-align: left; border-radius: 14px; }
+  .kt3-top .offer-tier .offer-perk-list { margin: 4px 0 0; gap: 5px; }
+  .kt3-top .offer-tier .offer-perk-list li { font-size: 0.78rem; line-height: 1.35; padding-left: 22px; }
+  .kt3-top .offer-tier:nth-child(3) .offer-perk-list li { font-size: 0.85rem; }
+  html[data-theme] .kt3-top .offer-amount,
+  html[data-theme] .kt3-top .offer-amount span { color: #FFE174; }
+  html[data-theme] .kt3-top .offer-discount-pill { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 240, 210, 0.6); }
+  html[data-theme] .kt3-top .offer-discount-pill--highlight { color: #4a1a0a; background: #FFE174; border-color: transparent; }
+  html[data-theme] .kt3-top .offer-perk-list li { color: #fff; opacity: 1; }
+  html[data-theme] .kt3-top .offer-perk-list li::before { background: #FFE174; color: #4a1a0a; }
+  html[data-theme="light"] .kt3-top .offer-tier {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 244, 232, 0.55));
+    border-color: rgba(230, 205, 174, 0.9);
+    box-shadow: 0 10px 26px rgba(122, 58, 29, 0.16), inset 0 1px 0 #fff;
+  }
+  html[data-theme="light"] .kt3-top .offer-amount,
+  html[data-theme="light"] .kt3-top .offer-amount span { color: #a0361f; }
+  html[data-theme="light"] .kt3-top .offer-perk-list li { color: #4a1a0a; }
+  html[data-theme="light"] .kt3-top .offer-perk-list li::before { background: #c1442a; color: #fff; }
+  html[data-theme="light"] .kt3-top .offer-discount-pill { color: #7a2412; background: rgba(255, 255, 255, 0.6); border-color: rgba(193, 68, 42, 0.5); }
+  html[data-theme="light"] .kt3-top .offer-discount-pill--highlight { color: #4a1a0a; background: #FFE174; }
+}
+
+@media (max-width: 350px) {
+  .kt3-top .offer-amount { font-size: 1.25rem; }
+  .kt3-top .offer-tier:nth-child(3) .offer-amount { font-size: 1.7rem; }
+  .kt3-top .offer-tier .offer-discount-pill { font-size: 0.6rem; padding: 5px 8px; }
+}
+
+/* copy: long wording on desktop, short wording on phones */
+.offer-discount-pill .d-short { display: none; }
+
+/* Tablets/phones: three slim, quiet rows (amount + short offer on top, gifts in one small line) */
+@media (max-width: 980px) {
+  .offer-discount-pill .d-long { display: none; }
+  .offer-discount-pill .d-short { display: inline; }
+  html[data-theme] .kt3-top .offer-tiers {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 16px 16px 28px;
+  }
+  html[data-theme] .kt3-top .offer-tier,
+  html[data-theme] .kt3-top .offer-tier:nth-child(3) {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 4px;
+    padding: 11px 14px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: none;
+  }
+  .kt3-top .offer-tier .diya-icon { display: none; }
+  .kt3-top .offer-head { grid-column: 1; grid-row: 1; }
+  html[data-theme] .kt3-top .offer-amount,
+  html[data-theme] .kt3-top .offer-tier:nth-child(3) .offer-amount { font-size: 1.2rem; font-weight: 600; color: #f0e2bd; text-shadow: none; }
+  html[data-theme] .kt3-top .offer-amount span { color: inherit; }
+  html[data-theme] .kt3-top .offer-tier .offer-discount-pill,
+  html[data-theme] .kt3-top .offer-tier .offer-discount-pill--highlight {
+    grid-column: 2; grid-row: 1; justify-self: end;
+    padding: 3px 10px; font-size: 0.7rem; font-weight: 500; white-space: nowrap;
+    color: rgba(255, 255, 255, 0.85); background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px;
+  }
+  html[data-theme] .kt3-top .offer-tier .offer-discount-pill--highlight { color: #f0e2bd; border-color: rgba(240, 226, 189, 0.5); }
+  html[data-theme] .kt3-top .offer-tier .offer-perk-list {
+    grid-column: 1 / -1; grid-row: 2; margin: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 10px;
+  }
+  html[data-theme] .kt3-top .offer-tier .offer-perk-list li,
+  html[data-theme] .kt3-top .offer-tier:nth-child(3) .offer-perk-list li {
+    padding: 0; font-size: 0.74rem; line-height: 1.5; color: rgba(255, 255, 255, 0.68); opacity: 1;
+  }
+  html[data-theme] .kt3-top .offer-tier .offer-perk-list li::before { display: none; }
+  html[data-theme] .kt3-top .offer-tier .offer-perk-list li + li::before { content: "·"; display: inline; position: static; width: auto; height: auto; background: none; color: rgba(255, 255, 255, 0.45); margin-right: 10px; font-size: inherit; }
+  html[data-theme="light"] .kt3-top .offer-tier { background: rgba(255, 255, 255, 0.7); border-color: rgba(230, 205, 174, 0.9); }
+  html[data-theme="light"] .kt3-top .offer-amount { color: #8a4a2c; }
+  html[data-theme="light"] .kt3-top .offer-tier .offer-discount-pill,
+  html[data-theme="light"] .kt3-top .offer-tier .offer-discount-pill--highlight { color: #7a4a30; border-color: rgba(122, 74, 48, 0.35); background: transparent; }
+  html[data-theme="light"] .kt3-top .offer-tier .offer-perk-list li { color: rgba(74, 26, 10, 0.72); }
+  html[data-theme="light"] .kt3-top .offer-tier .offer-perk-list li + li::before { color: rgba(74, 26, 10, 0.4); }
+}
+@media (max-width: 350px) {
+  html[data-theme] .kt3-top .offer-amount { font-size: 1.1rem; }
+  html[data-theme] .kt3-top .offer-tier .offer-discount-pill { font-size: 0.64rem; padding: 3px 8px; }
+}
+
+/* phones: the "Extra x% off" offer sits right after the amount and is larger */
+@media (max-width: 980px) {
+  html[data-theme] .kt3-top .offer-tier,
+  html[data-theme] .kt3-top .offer-tier:nth-child(3) { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; }
+  html[data-theme] .kt3-top .offer-tier .offer-discount-pill,
+  html[data-theme] .kt3-top .offer-tier .offer-discount-pill--highlight {
+    grid-column: 2; justify-self: start;
+    font-size: 1rem; font-weight: 600; padding: 4px 13px; letter-spacing: 0.01em;
+  }
+}
+@media (max-width: 350px) {
+  html[data-theme] .kt3-top .offer-tier .offer-discount-pill,
+  html[data-theme] .kt3-top .offer-tier .offer-discount-pill--highlight { font-size: 0.86rem; padding: 3px 10px; }
+}
+@media (max-width: 980px) {
+  /* ₹10,000+: "आकर्षक थैला · Box Calendar + Pen + Notepad" share the first line, the membership line sits below */
+  html[data-theme] .kt3-top .offer-tier:nth-child(3) .offer-perk-list { flex-direction: row; flex-wrap: wrap; gap: 2px 10px; }
+  html[data-theme] .kt3-top .offer-tier:nth-child(3) .offer-perk-list li:nth-child(3) { flex-basis: 100%; }
+  html[data-theme] .kt3-top .offer-tier:nth-child(3) .offer-perk-list li:nth-child(3)::before { display: none; }
+}
+
+/* phones/tablets: poster banner is 20% shorter, trimmed from the bottom */
+@media (max-width: 980px) {
+  .kt3-top .hero-img { aspect-ratio: 1024 / 1165; object-fit: cover; object-position: center top; }
+}
+
+/* light theme, phones: the third tier needs the same light colours as the first two (its dark-theme rules were winning) */
+@media (max-width: 980px) {
+  html[data-theme="light"] .kt3-top .offer-tier:nth-child(3) { background: rgba(255, 255, 255, 0.7); border-color: rgba(230, 205, 174, 0.9); }
+  html[data-theme="light"] .kt3-top .offer-tier:nth-child(3) .offer-amount { color: #8a4a2c; }
+  html[data-theme="light"] .kt3-top .offer-tier:nth-child(3) .offer-discount-pill--highlight { color: #7a4a30; border-color: rgba(122, 74, 48, 0.35); background: transparent; }
+  html[data-theme="light"] .kt3-top .offer-tier:nth-child(3) .offer-perk-list li { color: rgba(74, 26, 10, 0.72); }
+  html[data-theme="light"] .kt3-top .offer-tier:nth-child(3) .offer-perk-list li + li::before { color: rgba(74, 26, 10, 0.4); }
+}
+
+/* phones/tablets: the two cards after the banner are gold, with dark maroon text for contrast */
+@media (max-width: 980px) {
+  html[data-theme] .kt3-top .offer-info {
+    background: #d9a428;
+    border-color: rgba(255, 236, 170, 0.75);
+    box-shadow: 0 10px 22px rgba(90, 55, 5, 0.3), inset 0 1px 0 rgba(255, 246, 205, 0.6);
+    color: #4a1208;
+  }
+  .kt3-top .offer-info::before {
+    background:
+      radial-gradient(38% 34% at 22% 28%, #ffe27a 0%, rgba(255, 226, 122, 0) 70%),
+      radial-gradient(34% 38% at 78% 24%, #fff0b0 0%, rgba(255, 240, 176, 0) 68%),
+      radial-gradient(40% 36% at 70% 78%, #b97d0f 0%, rgba(185, 125, 15, 0) 72%),
+      radial-gradient(36% 34% at 26% 76%, #eab63a 0%, rgba(234, 182, 58, 0) 70%),
+      radial-gradient(30% 30% at 50% 50%, #f5c94a 0%, rgba(245, 201, 74, 0) 70%);
+  }
+  .kt3-top .offer-info::after { opacity: 0.4; }
+  /* two text shades: deep maroon for the big figures, warm brown for the small copy */
+  .kt3-top .offer-info__dates,
+  .kt3-top .offer-info__month,
+  .kt3-top .offer-info__num,
+  .kt3-top .offer-info__pct small { color: #4a1208; }
+  .kt3-top .offer-info__label,
+  .kt3-top .offer-info__sub,
+  .kt3-top .offer-info__today,
+  .kt3-top .offer-info__left { color: #6b2a10; }
+  .kt3-top .offer-info__left { background: rgba(255, 255, 255, 0.28); border-color: rgba(74, 18, 8, 0.35); }
+  .kt3-top .offer-info__left i { background: #4a1208; box-shadow: 0 0 6px rgba(74, 18, 8, 0.5); }
+  .kt3-top .offer-info__arrow g { stroke: #4a1208; }
+  .kt3-top .offer-info__diya .diya-flame { fill: #b3261b; }
+  .kt3-top .offer-info__diya path:nth-of-type(2) { fill: #4a1208; }
+  .kt3-top .offer-info__diya path:nth-of-type(3) { stroke: #4a1208; }
+  .kt3-top .offer-info__diya { filter: drop-shadow(0 3px 6px rgba(90, 55, 5, 0.25)); }
+}
+
+/* picked-books note inside each offer tier */
+.offer-note { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 10px 14px; border-radius: 12px; font-size: 0.84rem; line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82); background: rgba(255, 255, 255, 0.07); border: 1px dashed rgba(255, 255, 255, 0.28); }
+.offer-note[hidden] { display: none; }
+.offer-note b { font-weight: 500; color: #fff; }
+.offer-note.is-on { color: #3a0d08; background: linear-gradient(135deg, #ffcdb8, #ffab98); border: 1px solid #ffcdb8; box-shadow: 0 8px 20px rgba(197, 60, 40, 0.35); }
+.offer-note.is-on b { color: #3a0d08; }
+.offer-note__btn { flex: none; white-space: nowrap; font: 500 0.84rem 'Google Sans Flex', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 8px 16px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; background: #a0361f; }
+.offer-note__btn:hover { background: #822b19; }
+.offer-note__btn[hidden] { display: none; }
+.kt3-top .offer-tier.is-unlocked { border-color: rgba(255, 171, 152, 0.75) !important; box-shadow: 0 0 0 2px rgba(255, 171, 152, 0.35), 0 12px 28px rgba(197, 60, 40, 0.3) !important; }
+html[data-theme="light"] .offer-note { color: #4a2a1a; background: rgba(255, 255, 255, 0.6); border-color: rgba(122, 74, 48, 0.35); }
+html[data-theme="light"] .offer-note b { color: #4a1208; }
+html[data-theme="light"] .offer-note.is-on { color: #0c1a33; }
+@media (max-width: 980px) {
+  .offer-note { flex-direction: column; align-items: stretch; gap: 8px; font-size: 0.78rem; padding: 9px 12px; }
+  .offer-note__btn { width: 100%; padding: 9px 12px; }
+}
+
+/* =====================================================================
+   Christmas theme for the 25th Sale (किताबों वाले सांता).
+   Everything below overrides the Dhanteras colours above; it only affects this page.
+   ===================================================================== */
+:root {
+  --xm-red: #b3121f;
+  --xm-red-deep: #7d0c16;
+  --xm-wine: #5a0a16;      /* deep crimson for the date card and accents (replaces evergreen) */
+  --xm-wine-dark: #2a050b;
+  --xm-gold: #FFE174;
+}
+
+/* page background: dark Christmas night, near-black with a crimson glow at the top (dark), white (light); snow.js draws the snowfall on top */
+html[data-theme="dark"] { background: radial-gradient(120% 70% at 50% 0%, #3a0a14 0%, #17060b 45%, #08040a 100%) fixed #08040a; }
+html[data-theme] .bg-snow { display: block; z-index: -2; filter: none; pointer-events: none; }
+
+/* date card: deep crimson; offer card: Christmas red (all screen sizes) */
+html[data-theme] .kt3-top .offer-info--date {
+  background: var(--xm-wine);
+  border-color: rgba(255, 215, 200, 0.3);
+  box-shadow: 0 10px 24px rgba(20, 2, 6, 0.55), inset 0 1px 0 rgba(255, 220, 210, 0.25);
+  color: #fff;
+}
+html[data-theme] .kt3-top .offer-info--offer {
+  background: var(--xm-red);
+  border-color: rgba(255, 215, 215, 0.4);
+  box-shadow: 0 10px 24px rgba(80, 6, 12, 0.45), inset 0 1px 0 rgba(255, 220, 220, 0.3);
+  color: #fff;
+}
+.kt3-top .offer-info--date::before {
+  background:
+    radial-gradient(38% 34% at 22% 28%, #8a1424 0%, rgba(138, 20, 36, 0) 70%),
+    radial-gradient(34% 38% at 78% 24%, #6e0e1c 0%, rgba(110, 14, 28, 0) 68%),
+    radial-gradient(40% 36% at 70% 78%, #1e0308 0%, rgba(30, 3, 8, 0) 72%),
+    radial-gradient(36% 34% at 26% 76%, #4a0812 0%, rgba(74, 8, 18, 0) 70%),
+    radial-gradient(30% 30% at 50% 50%, #5e0b18 0%, rgba(94, 11, 24, 0) 70%);
+}
+.kt3-top .offer-info--offer::before {
+  background:
+    radial-gradient(38% 34% at 22% 28%, #e0313f 0%, rgba(224, 49, 63, 0) 70%),
+    radial-gradient(34% 38% at 78% 24%, #ff5a5f 0%, rgba(255, 90, 95, 0) 68%),
+    radial-gradient(40% 36% at 70% 78%, #6e0a12 0%, rgba(110, 10, 18, 0) 72%),
+    radial-gradient(36% 34% at 26% 76%, #c41a28 0%, rgba(196, 26, 40, 0) 70%),
+    radial-gradient(30% 30% at 50% 50%, #d9262f 0%, rgba(217, 38, 47, 0) 70%);
+}
+.kt3-top .offer-info::after { opacity: 0.35; }
+/* a thin line of "snow" resting on top of both cards */
+.kt3-top .offer-info { border-top: 3px solid rgba(255, 255, 255, 0.85); }
+
+/* card text: gold figures, white copy (phones used maroon-on-gold before) */
+.kt3-top .offer-info__dates,
+.kt3-top .offer-info__month,
+.kt3-top .offer-info__num,
+.kt3-top .offer-info__pct small { color: var(--xm-gold); }
+.kt3-top .offer-info__label,
+.kt3-top .offer-info__sub,
+.kt3-top .offer-info__today,
+.kt3-top .offer-info__left { color: #fff; }
+.kt3-top .offer-info__left { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.45); }
+.kt3-top .offer-info__left i { background: var(--xm-gold); box-shadow: 0 0 8px rgba(255, 225, 116, 0.9); }
+.kt3-top .offer-info__arrow g { stroke: var(--xm-gold); }
+/* two month names ("दिसंबर · जनवरी") need a smaller size than one did */
+.kt3-top .offer-info__month { font-size: 10.5cqw; }
+
+/* date card star (replaces the diya): gentle glow pulse + twinkling sparkles */
+.kt3-top .offer-info__star { filter: drop-shadow(0 0 10px rgba(255, 225, 116, 0.55)); }
+.kt3-top .offer-info__star path.xstar { fill: var(--xm-gold); stroke: none; transform-box: fill-box; transform-origin: 50% 55%; animation: xmStar 3.2s ease-in-out infinite; }
+.kt3-top .offer-info__star path.xstar-spark { fill: #fff; stroke: none; transform-box: fill-box; transform-origin: center; animation: xmTwinkle 1.8s ease-in-out infinite; }
+.kt3-top .offer-info__star path.xstar-spark-2 { animation-delay: 0.9s; }
+@keyframes xmStar { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.08) rotate(4deg); } }
+@keyframes xmTwinkle { 0%, 100% { opacity: 0.2; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1); } }
+
+/* Christmas tree icons (tiers + collection cards): gold trees with twinkling lights, to suit the dark theme */
+.xmas-tree .xt-leaf { fill: #d9a83a; }
+.xmas-tree .xt-trunk { fill: #8a5a2c; }
+.xmas-tree .xt-star { fill: #fff3c4; }
+.xmas-tree .xt-light { animation: xmLight 1.6s ease-in-out infinite; }
+.xmas-tree .xt-light-1, .xmas-tree .xt-light-4 { fill: #ff4d5a; }
+.xmas-tree .xt-light-2, .xmas-tree .xt-light-5 { fill: var(--xm-gold); }
+.xmas-tree .xt-light-3 { fill: #ffffff; }
+.xmas-tree .xt-light-2 { animation-delay: 0.3s; }
+.xmas-tree .xt-light-3 { animation-delay: 0.6s; }
+.xmas-tree .xt-light-4 { animation-delay: 0.9s; }
+.xmas-tree .xt-light-5 { animation-delay: 1.2s; }
+@keyframes xmLight { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kt3-top .offer-info__star path.xstar,
+  .kt3-top .offer-info__star path.xstar-spark,
+  .xmas-tree .xt-light { animation: none; opacity: 1; transform: none; }
+}
+
+/* light theme: Christmas red + crimson accents instead of brick red */
+html[data-theme="light"] .kt3-top .offer-tier .offer-amount,
+html[data-theme="light"] .kt3-top .offer-tier .offer-amount span,
+html[data-theme="light"] .kt3-top .offer-tier:nth-child(3) .offer-amount { color: var(--xm-red); }
+html[data-theme="light"] .kt3-top .offer-tier .offer-perk-list li::before { background: var(--xm-wine); color: #fff; }
+html[data-theme="light"] .kt3-top .offer-tier .offer-discount-pill,
+html[data-theme="light"] .kt3-top .offer-tier .offer-discount-pill--highlight,
+html[data-theme="light"] .kt3-top .offer-tier:nth-child(3) .offer-discount-pill--highlight { color: var(--xm-red-deep); border-color: rgba(179, 18, 31, 0.45); }
+html[data-theme="light"] .xmas-tree .xt-leaf { fill: #b8862a; }
+html[data-theme="light"] .xmas-tree .xt-star { fill: var(--xm-red); }
+
+/* "you qualify" note + unlocked tier: gold instead of peach */
+.offer-note.is-on { color: #3a0d08; background: linear-gradient(135deg, #fff3c4, var(--xm-gold)); border: 1px solid var(--xm-gold); box-shadow: 0 8px 20px rgba(179, 18, 31, 0.3); }
+.offer-note__btn { background: var(--xm-red); }
+.offer-note__btn:hover { background: var(--xm-red-deep); }
+.kt3-top .offer-tier.is-unlocked { border-color: rgba(255, 225, 116, 0.8) !important; box-shadow: 0 0 0 2px rgba(255, 225, 116, 0.35), 0 12px 28px rgba(179, 18, 31, 0.3) !important; }
+
+/* collection cards: the real discount group, small, under the Christmas name */
+.book-card .card-cat { margin: 2px 0 8px; font-size: 0.78rem; line-height: 1.35; opacity: 0.75; }
+
+/* =====================================================================
+   Two design options (picked with ?style=):
+   html.style-zine      = dark red, aged paper labels over the snowy bookshop banner (default)
+   html.style-storybook = painterly snowy bookshop at night, navy + warm gold
+   ===================================================================== */
+
+/* the theme button is hidden: each option fixes its own light/dark mode */
+html.style-zine #themeToggle { display: none; }
+
+/* ---- hero: wide banner across the top on desktop, tall banner on phones ---- */
+.kt3-top .hero { padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; position: relative; overflow: hidden; border-radius: 20px; container-type: inline-size; }
+.kt3-top .hero picture { display: block; }
+.kt3-top .hero .hero-img { width: 100%; height: auto; aspect-ratio: auto; object-fit: fill; border-radius: 0; }
+@media (min-width: 981px) {
+  .kt3-top { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); grid-template-rows: auto auto; row-gap: 22px; }
+  .kt3-top .hero-wrap { grid-column: 1 / -1; grid-row: 1; display: block; }
+  .kt3-top .kt3-info { grid-column: 1; grid-row: 2; }
+  .kt3-top .offer-tiers { grid-column: 2; grid-row: 2; align-self: start; }
+  .kt3-top .hero,
+  .kt3-top .glow-frame,
+  .kt3-top .glow-frame__clip,
+  .kt3-top picture { height: auto; }
+  .kt3-top .hero .hero-img { height: auto; }
+}
+@media (max-width: 980px) {
+  .kt3-top .hero .hero-img { aspect-ratio: auto; height: auto; object-fit: fill; }
+}
+
+/* ---- real "किताबें देखें" button, placed exactly over the one painted in the banner ----
+   --cx/--cy = centre, --cw/--ch = size, all as % of the banner (measured from the artwork) */
+.xm-cta {
+  position: absolute; z-index: 3;
+  left: calc(var(--cx) - var(--cw) / 2); top: calc(var(--cy) - var(--ch) / 2);
+  width: var(--cw); height: var(--ch);
+  display: flex; align-items: center; justify-content: center; gap: 0.35em;
+  font-family: 'Noto Sans Devanagari', 'Google Sans Flex', system-ui, sans-serif; font-weight: 700; line-height: 1; white-space: nowrap;
+  text-decoration: none; cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.xm-cta:hover, .xm-cta:focus-visible { filter: brightness(1.08); }
+.xm-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.xm-cta__arrow { font-size: 1.15em; line-height: 0.8; }
+html.style-zine .xm-cta {
+  --cx: 22.9%; --cy: 86.2%; --cw: 33%; --ch: 16.5%;
+  font-size: 4cqw; font-weight: 800; color: #f3e6c8;
+  background: #9c0f19; border: 0.35cqw solid #f3e6c8; border-radius: 4px;
+  transform: rotate(-2deg);
+  box-shadow: 0.6cqw 0.6cqw 0 rgba(20, 2, 5, 0.6);
+}
+html.style-zine .xm-cta:hover { transform: rotate(-2deg) translateY(-2px); }
+@media (max-width: 980px) {
+  html.style-zine .xm-cta { --cx: 51.4%; --cy: 87.2%; --cw: 78%; --ch: 11.5%; font-size: 8.5cqw; border-width: 1cqw; box-shadow: 1.4cqw 1.4cqw 0 rgba(20, 2, 5, 0.6); }
+}
+
+/* ================= Option: ZINE (dark) ================= */
+html.style-zine[data-theme] {
+  background:
+    radial-gradient(rgba(0, 0, 0, 0.28) 1px, transparent 1.7px) 0 0 / 7px 7px fixed,
+    linear-gradient(115deg, #3a060d 0%, #5c0a14 36%, #a3101c 36.3%, #c8141f 54%, #5c0a14 54.3%, #2a040a 100%) fixed #2a040a;
+}
+/* date card: cream paper label, slightly tilted, hard print shadow */
+html.style-zine[data-theme] .kt3-top .offer-info--date {
+  background: #f3e6c8; color: #2a0308; border: 0; border-radius: 6px;
+  transform: rotate(-1.2deg); box-shadow: 6px 6px 0 rgba(20, 2, 5, 0.55);
+}
+html.style-zine .kt3-top .offer-info--date::before { display: none; }
+html.style-zine .kt3-top .offer-info--date::after { opacity: 0.55; }
+html.style-zine .kt3-top .offer-info--date .offer-info__dates,
+html.style-zine .kt3-top .offer-info--date .offer-info__month { color: #7d0c16; }
+html.style-zine .kt3-top .offer-info--date .offer-info__left { color: #2a0308; background: rgba(42, 3, 8, 0.06); border-color: rgba(42, 3, 8, 0.4); }
+html.style-zine .kt3-top .offer-info--date .offer-info__left i { background: #b3121f; box-shadow: none; }
+html.style-zine .kt3-top .offer-info--date .offer-info__arrow g { stroke: #7d0c16; }
+html.style-zine .kt3-top .offer-info__star { filter: none; }
+html.style-zine .kt3-top .offer-info__star path.xstar { fill: #b3121f; }
+html.style-zine .kt3-top .offer-info__star path.xstar-spark { fill: #2a0308; }
+/* discount card: red label with a cream border, tilted the other way */
+html.style-zine[data-theme] .kt3-top .offer-info--offer {
+  background: #b3121f; border: 3px solid #f3e6c8; border-radius: 6px;
+  transform: rotate(1.2deg); box-shadow: 6px 6px 0 rgba(20, 2, 5, 0.55);
+}
+html.style-zine .kt3-top .offer-info--offer .offer-info__num,
+html.style-zine .kt3-top .offer-info--offer .offer-info__pct small { color: #f3e6c8; }
+/* spend tiers: dark panels with a cream outline and print shadow */
+html.style-zine[data-theme] .kt3-top .offer-tier,
+html.style-zine[data-theme] .kt3-top .offer-tier:nth-child(3) {
+  background: rgba(20, 2, 6, 0.6); backdrop-filter: none; -webkit-backdrop-filter: none;
+  border: 2px solid rgba(243, 230, 200, 0.75); border-radius: 6px;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+}
+html.style-zine[data-theme] .kt3-top .offer-tier .offer-amount,
+html.style-zine[data-theme] .kt3-top .offer-tier:nth-child(3) .offer-amount { color: #f3e6c8; }
+html.style-zine .kt3-top .hero { border-radius: 8px; box-shadow: 8px 8px 0 rgba(20, 2, 5, 0.5); }
+
+/* date card: cream paper with a red ink outline */
+/* discount card: Christmas red with a thin cream inner line */
+/* spend tiers: cream cards with a dashed red "hand-drawn" outline */
+
+/* ================= Option: STORYBOOK (dark navy + warm gold) =================
+   The banner art has no words, so the title, offer, dates and button are real text laid over it. */
+.xm-hero-copy { display: none; }
+html.style-storybook[data-theme] {
+  background: radial-gradient(120% 70% at 50% 0%, #1f3a6b 0%, #10213f 48%, #081228 100%) fixed #081228;
+}
+html.style-storybook .site-header { background: rgba(8, 18, 42, 0.6); }
+
+/* banner text block: left side, over a soft night-blue shade so it reads against the bookshelves */
+html.style-storybook .xm-hero-copy {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  position: absolute; z-index: 2; inset: 0 auto 0 0; width: 42%;
+  padding: 0 0 12% 4.5%;
+  background: linear-gradient(90deg, rgba(8, 18, 42, 0.88) 0%, rgba(8, 18, 42, 0.72) 55%, rgba(8, 18, 42, 0) 100%);
+  color: #fff;
+}
+html.style-storybook .xm-hero-copy__title {
+  margin: 0; font-family: 'Yatra One', 'Noto Sans Devanagari', serif; font-weight: 400;
+  font-size: 5.2cqw; line-height: 1.15; color: #ffd27a;
+  text-shadow: 0 2px 0 #8f1a14, 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+html.style-storybook .xm-hero-copy__offer {
+  margin: 1.2cqw 0 0; padding: 0.5cqw 1.6cqw; border-radius: 999px;
+  font-size: 2cqw; font-weight: 600; color: #fff; background: #c8261f;
+  box-shadow: 0 4px 14px rgba(200, 38, 31, 0.45);
+}
+html.style-storybook .xm-hero-copy__offer b { font-size: 1.35em; color: #ffd27a; }
+html.style-storybook .xm-hero-copy__dates { margin: 1cqw 0 0; font-size: 1.7cqw; font-weight: 500; letter-spacing: 0.02em; color: #e8eefc; }
+/* button: golden, under the text */
+html.style-storybook .xm-cta {
+  --cx: 13.5%; --cy: 76%; --cw: 18%; --ch: 10%;
+  font-size: 1.9cqw; color: #3a1a05; border-radius: 999px;
+  background: linear-gradient(180deg, #ffe08a, #f2b441);
+  box-shadow: 0 6px 18px rgba(242, 180, 65, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+html.style-storybook .xm-cta:hover { transform: translateY(-2px); }
+html.style-storybook .kt3-top .hero { box-shadow: 0 14px 36px rgba(4, 10, 26, 0.55); border: 1px solid rgba(255, 210, 122, 0.3); }
+
+/* phones: square banner on top, then the text and button on a night-blue panel below it */
+@media (max-width: 980px) {
+  html.style-storybook .kt3-top .hero { background: #0f1f3d; }
+  html.style-storybook .xm-hero-copy {
+    position: static; width: auto; align-items: center; text-align: center;
+    padding: 5cqw 5cqw 2cqw; background: none;
+  }
+  html.style-storybook .xm-hero-copy__title { font-size: 11cqw; }
+  html.style-storybook .xm-hero-copy__offer { margin-top: 3cqw; padding: 1.4cqw 4.5cqw; font-size: 5cqw; }
+  html.style-storybook .xm-hero-copy__dates { margin-top: 2.5cqw; font-size: 4.2cqw; }
+  html.style-storybook .xm-cta {
+    position: relative; left: auto; top: auto; width: auto; height: auto;
+    margin: 2cqw auto 6cqw; padding: 3cqw 9cqw; font-size: 5cqw; display: flex; max-width: max-content;
+  }
+}
+
+/* cards and tiers: night-blue panels with a warm gold edge */
+html.style-storybook[data-theme] .kt3-top .offer-info--date {
+  background: #132a52; border: 2px solid rgba(255, 210, 122, 0.55);
+  box-shadow: 0 10px 26px rgba(4, 10, 26, 0.55), inset 0 0 40px rgba(255, 200, 100, 0.08);
+}
+html.style-storybook .kt3-top .offer-info--date::before {
+  background:
+    radial-gradient(40% 36% at 30% 25%, #27467e 0%, rgba(39, 70, 126, 0) 70%),
+    radial-gradient(36% 38% at 75% 70%, #0a1830 0%, rgba(10, 24, 48, 0) 70%),
+    radial-gradient(30% 30% at 70% 20%, rgba(255, 200, 100, 0.25) 0%, rgba(255, 200, 100, 0) 70%);
+}
+html.style-storybook[data-theme] .kt3-top .offer-info--offer {
+  background: #c8261f; border: 2px solid rgba(255, 210, 122, 0.6);
+  box-shadow: 0 10px 26px rgba(4, 10, 26, 0.55);
+}
+html.style-storybook .kt3-top .offer-info__dates,
+html.style-storybook .kt3-top .offer-info__month,
+html.style-storybook .kt3-top .offer-info__num,
+html.style-storybook .kt3-top .offer-info__pct small { color: #ffd27a; }
+html.style-storybook[data-theme] .kt3-top .offer-tier,
+html.style-storybook[data-theme] .kt3-top .offer-tier:nth-child(3) {
+  background: rgba(10, 22, 48, 0.62); border: 1px solid rgba(255, 210, 122, 0.35);
+  box-shadow: 0 10px 26px rgba(4, 10, 26, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html.style-storybook[data-theme] .kt3-top .offer-tier .offer-amount,
+html.style-storybook[data-theme] .kt3-top .offer-tier:nth-child(3) .offer-amount { color: #ffd27a; }
+html.style-storybook #themeToggle { display: none; }
+
+/* ---- design-option switcher (preview only): bigger, clearer side arrows + dots under the banner ---- */
+.hero-nav { width: 44px; height: 44px; opacity: 0.85; cursor: pointer; padding: 0; }
+.hero-nav i { font-size: 1.15rem; }
+.hero-nav:hover, .hero-nav:focus-visible { opacity: 1; }
+.xm-style-dots { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em; }
+.xm-style-dots__row { display: inline-flex; gap: 8px; }
+.xm-style-dots__dot { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid currentColor; background: transparent; opacity: 0.6; cursor: pointer; color: inherit; }
+.xm-style-dots__dot.is-on { background: currentColor; opacity: 1; cursor: default; }
+html.style-zine .xm-style-dots { color: #f3e6c8; }
+html.style-storybook .xm-style-dots { color: #ffd27a; }
+@media (max-width: 600px) {
+  .hero-nav { width: 34px; height: 34px; }
+  .hero-nav i { font-size: 0.95rem; }
+}
+@media (max-width: 980px) {
+  /* phones: arrows sit on the banner's own edges instead of the screen edges */
+  .hero-nav--prev { left: 22px; }
+  .hero-nav--next { right: 22px; }
+}
+
+/* =====================================================================
+   Offers row: four equal boxes (box 1 = 40% offer + dates, boxes 2 to 4 = spend tiers).
+   Square on desktop; 2 x 2 on tablets/phones (natural height, so the gift lists fit); 1 column on small phones.
+   Each design option only sets the colour variables at the end.
+   ===================================================================== */
+.xm-offers {
+  --box-bg: rgba(255, 255, 255, 0.08); --box-border: 1px solid rgba(255, 255, 255, 0.3); --box-radius: 18px;
+  --box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); --box-text: #fff; --box-muted: rgba(255, 255, 255, 0.75);
+  --box-accent: #FFE174; --pill-bg: transparent; --pill-text: #FFE174; --pill-border: 1px solid currentColor;
+  --main-bg: #b3121f; --main-border: 1px solid rgba(255, 255, 255, 0.35); --main-text: #fff; --main-accent: #FFE174;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+}
+@media (min-width: 981px) {
+  .kt3-top .xm-offers { grid-column: 1 / -1; grid-row: 2; }
+}
+.xm-box {
+  position: relative; container-type: inline-size;
+  aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: center;
+  padding: 7cqw 8cqw; border-radius: var(--box-radius);
+  background: var(--box-bg); border: var(--box-border); box-shadow: var(--box-shadow); color: var(--box-text);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+
+/* box 1: headline offer + dates, centred */
+.xm-box--main { align-items: center; text-align: center; background: var(--main-bg); border: var(--main-border); color: var(--main-text); }
+.xm-main__star { width: 15cqw; height: 13.5cqw; margin-bottom: 2cqw; }
+.xm-main__label, .xm-main__sub { font-size: 7.5cqw; font-weight: 500; line-height: 1.25; }
+.xm-main__pct { display: flex; align-items: flex-start; justify-content: center; line-height: 0.9; margin: 1cqw 0; color: var(--main-accent); }
+.xm-main__num { font-family: 'Google Sans Flex', 'Noto Sans Devanagari', system-ui, sans-serif; font-weight: 300; font-size: 40cqw; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; min-width: 1.15em; text-align: right; }
+.xm-main__pct small { font-weight: 300; font-size: 13cqw; margin: 0.4em 0 0 0.06em; }
+.xm-main__dates { margin-top: 4cqw; padding-top: 3.5cqw; border-top: 1px solid currentColor; font-size: 7cqw; font-weight: 600; color: var(--main-accent); width: 80%; }
+.xm-main__left { margin-top: 3cqw; display: inline-flex; align-items: center; gap: 2cqw; padding: 1.4cqw 4cqw; border-radius: 999px; font-size: 5cqw; font-weight: 600; border: 1px solid currentColor; opacity: 0.9; }
+.xm-main__left i { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: currentColor; }
+
+/* boxes 2 to 4: spend tiers */
+.xm-tier { align-items: flex-start; justify-content: flex-start; gap: 4cqw; }
+.xm-tier__head { display: flex; align-items: center; gap: 4cqw; }
+.xm-tier__icon { width: 13cqw; height: auto; flex: none; }
+.xm-tier__amount { font-size: 15cqw; font-weight: 600; line-height: 1; color: var(--box-accent); }
+.xm-tier__amount span { font-weight: 400; }
+.xm-tier__pill { display: inline-block; padding: 1.6cqw 4.5cqw; border-radius: 999px; font-size: 6.2cqw; font-weight: 600; background: var(--pill-bg); color: var(--pill-text); border: var(--pill-border); }
+.xm-tier__perks { margin: 1cqw 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2.2cqw; }
+.xm-tier__perks li { position: relative; padding-left: 7cqw; font-size: 6cqw; line-height: 1.35; color: var(--box-muted); }
+.xm-tier__perks li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--box-accent); }
+/* the "picked books" note the page adds inside a tier */
+.xm-tier .offer-note { margin-top: auto; font-size: 4.6cqw; padding: 2.4cqw 3.4cqw; flex-direction: column; align-items: stretch; gap: 2cqw; }
+.xm-tier .offer-note__btn { font-size: 4.8cqw; padding: 2cqw 3cqw; }
+.xm-tier.is-unlocked { outline: 3px solid var(--box-accent); outline-offset: 2px; }
+
+@media (max-width: 980px) {
+  .kt3-top .xm-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 16px 8px; }
+  .xm-box { aspect-ratio: auto; min-height: 0; padding: 18px 16px; }
+  .xm-box--main { grid-column: 1 / -1; }
+  .xm-main__star { width: 34px; height: 31px; }
+  .xm-main__label, .xm-main__sub { font-size: 1rem; }
+  .xm-main__num { font-size: 4.6rem; }
+  .xm-main__pct small { font-size: 1.5rem; }
+  .xm-main__dates { font-size: 1rem; margin-top: 10px; padding-top: 8px; width: 70%; }
+  .xm-main__left { font-size: 0.78rem; padding: 4px 12px; gap: 6px; margin-top: 8px; }
+  .xm-main__left i { width: 7px; height: 7px; }
+  .xm-tier { gap: 8px; }
+  .xm-tier__head { gap: 8px; }
+  .xm-tier__icon { width: 22px; }
+  .xm-tier__amount { font-size: 1.35rem; }
+  .xm-tier__pill { font-size: 0.78rem; padding: 3px 10px; }
+  .xm-tier__perks { gap: 4px; }
+  .xm-tier__perks li { font-size: 0.78rem; padding-left: 16px; }
+  .xm-tier .offer-note { font-size: 0.74rem; padding: 8px 10px; gap: 6px; }
+  .xm-tier .offer-note__btn { font-size: 0.78rem; padding: 7px 10px; }
+}
+@media (max-width: 480px) {
+  .kt3-top .xm-offers { grid-template-columns: 1fr; }
+}
+
+/* ---- colours per design option ---- */
+html.style-zine .xm-offers {
+  --box-bg: #f3e6c8; --box-border: 0; --box-radius: 6px; --box-shadow: 6px 6px 0 rgba(20, 2, 5, 0.55);
+  --box-text: #2a0308; --box-muted: #4a1208; --box-accent: #b3121f;
+  --pill-bg: #b3121f; --pill-text: #f3e6c8; --pill-border: 0;
+  --main-bg: #b3121f; --main-border: 3px solid #f3e6c8; --main-text: #f3e6c8; --main-accent: #f3e6c8;
+}
+html.style-storybook .xm-offers {
+  --box-bg: rgba(10, 22, 48, 0.65); --box-border: 1px solid rgba(255, 210, 122, 0.4); --box-radius: 18px; --box-shadow: 0 10px 26px rgba(4, 10, 26, 0.5);
+  --box-text: #fff; --box-muted: #dbe4f7; --box-accent: #ffd27a;
+  --pill-bg: #c8261f; --pill-text: #fff; --pill-border: 0;
+  --main-bg: #132a52; --main-border: 2px solid rgba(255, 210, 122, 0.6); --main-text: #fff; --main-accent: #ffd27a;
+}
+/* star in box 1 follows the box colours */
+html[class*="style-"] .kt3-top .xm-box--main .offer-info__star path.xstar { fill: var(--main-accent); }
+html[class*="style-"] .kt3-top .xm-box--main .offer-info__star path.xstar-spark { fill: var(--main-accent); opacity: 0.8; }
+html.style-zine .xm-tier .xmas-tree .xt-leaf { fill: #b3121f; }
+
+/* ---- divider between the offers and the 9 sections: a line of snowflakes ---- */
+.xm-divider { display: flex; align-items: center; justify-content: center; gap: 18px; max-width: 1224px; margin: 40px auto 8px; padding: 0 28px; }
+.xm-divider__line { flex: 1 1 auto; height: 2px; background: linear-gradient(90deg, transparent, currentColor 30%, currentColor 70%, transparent); opacity: 0.45; }
+.xm-flake { width: 26px; height: 26px; flex: none; animation: xmFlakeSpin 14s linear infinite; }
+.xm-flake--sm { width: 16px; height: 16px; opacity: 0.7; animation-duration: 10s; animation-direction: reverse; }
+.xm-flake--lg { width: 38px; height: 38px; animation-duration: 20s; }
+@keyframes xmFlakeSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .xm-flake { animation: none; } }
+@media (max-width: 980px) { .xm-divider { margin: 24px auto 4px; padding: 0 16px; gap: 12px; } }
+html.style-zine .xm-divider { color: #f3e6c8; }
+html.style-storybook .xm-divider { color: #ffd27a; }
+/* box 1 holds the most content: slightly tighter sizes so it stays square like the other three */
+@media (min-width: 981px) {
+  .xm-box--main { padding: 5cqw 6cqw; }
+  .xm-main__star { width: 11cqw; height: 10cqw; margin-bottom: 1.5cqw; }
+  .xm-main__label, .xm-main__sub { font-size: 7cqw; }
+  .xm-main__num { font-size: 30cqw; }
+  .xm-main__pct small { font-size: 10cqw; }
+  .xm-main__dates { margin-top: 3cqw; padding-top: 3cqw; font-size: 6.5cqw; }
+  .xm-main__left { margin-top: 2.5cqw; font-size: 4.6cqw; }
+}
+
+/* =====================================================================
+   Hero edge to edge: the banner spans the full screen width, flush under the header,
+   with no rounded corners, border or shadow (all design options, all widths).
+   ===================================================================== */
+body { overflow-x: clip; } /* the full-width banner must not cause sideways scrolling */
+.kt3-top .hero-wrap,
+html[class*="style-"] .kt3-top .hero-wrap {
+  width: 100vw; max-width: none; margin: 0 0 0 calc(50% - 50vw); padding: 0;
+}
+html[class*="style-"] .kt3-top .hero,
+html[class*="style-"] .kt3-top .glow-frame,
+html[class*="style-"] .kt3-top .glow-frame__clip { border-radius: 0; border: 0; box-shadow: none; }
+.kt3-top .glow-frame::before { display: none; }
+@media (min-width: 981px) {
+  .kt3-top { margin-top: 0; row-gap: 32px; }
+}
+@media (max-width: 980px) {
+  .kt3-top .hero-wrap,
+  html[class*="style-"] .kt3-top .hero-wrap { margin-top: 0; }
+}
+
+/* design arrows: small, inside the banner near its bottom corners (no longer pinned to the screen edges) */
+.kt3-top .hero .hero-nav {
+  position: absolute; z-index: 4; top: auto; bottom: clamp(12px, 2.2vw, 28px); transform: none;
+  width: 30px; height: 30px; opacity: 0.8;
+}
+.kt3-top .hero .hero-nav i { font-size: 0.85rem; }
+.kt3-top .hero .hero-nav--prev { left: clamp(10px, 1.6vw, 28px); right: auto; }
+.kt3-top .hero .hero-nav--next { right: clamp(10px, 1.6vw, 28px); left: auto; }
+.kt3-top .hero .hero-nav.is-away { opacity: 0.8; pointer-events: auto; } /* they live on the banner now, so they never need to fade away */
+.kt3-top .hero .hero-nav:hover,
+.kt3-top .hero .hero-nav:focus-visible { opacity: 1; }
+@media (max-width: 600px) {
+  .kt3-top .hero .hero-nav { width: 26px; height: 26px; }
+  .kt3-top .hero .hero-nav i { font-size: 0.75rem; }
+}
+
+/* divider: the line reads "साथ जुड़ें, साथ पढ़ें" in the middle, with snowflakes either side */
+.xm-divider__text { flex: none; font-family: 'Noto Sans Devanagari', 'Google Sans Flex', system-ui, sans-serif; font-size: clamp(1.05rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+html.style-storybook .xm-divider__text { font-family: 'Yatra One', 'Noto Sans Devanagari', serif; font-weight: 400; }
+@media (max-width: 480px) {
+  .xm-divider { gap: 8px; }
+  .xm-divider .xm-flake--sm { display: none; }
+}
+
+/* =====================================================================
+   ZINE banner (new art without text): title, offer and dates as tilted cream paper labels on the left,
+   over the snowy window and clear of the sleigh; the red label button sits under them.
+   ===================================================================== */
+html.style-zine .xm-hero-copy {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.2cqw;
+  position: absolute; z-index: 2; left: 3%; top: 7%; width: 24%;
+}
+html.style-zine .xm-hero-copy > * {
+  margin: 0; background: #f3e6c8; color: #2a0308;
+  box-shadow: 0.5cqw 0.5cqw 0 rgba(20, 2, 5, 0.55);
+}
+html.style-zine .xm-hero-copy__title {
+  padding: 0.6cqw 1.6cqw 1cqw; font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 800;
+  font-size: 4.4cqw; line-height: 1.12; transform: rotate(-2deg);
+}
+html.style-zine .xm-hero-copy__offer {
+  padding: 0.5cqw 1.4cqw; font-size: 1.9cqw; font-weight: 600; transform: rotate(1deg);
+}
+html.style-zine .xm-hero-copy__offer b { font-size: 1.5em; font-weight: 800; color: #b3121f; }
+html.style-zine .xm-hero-copy__dates {
+  padding: 0.4cqw 1.2cqw; font-size: 1.5cqw; font-weight: 600; transform: rotate(-1deg);
+}
+/* button: red label with a cream border, under the labels */
+html.style-zine .xm-cta { --cx: 13%; --cy: 72%; --cw: 18%; --ch: 9.5%; font-size: 2cqw; border-width: 0.25cqw; box-shadow: 0.5cqw 0.5cqw 0 rgba(20, 2, 5, 0.6); }
+
+/* phones: square picture on top, labels and button centred on a dark red panel below it */
+@media (max-width: 980px) {
+  html.style-zine .kt3-top .hero { background: #5c0a14; }
+  html.style-zine .xm-hero-copy {
+    position: static; width: auto; align-items: center; text-align: center; gap: 3cqw;
+    padding: 6cqw 5cqw 2cqw;
+  }
+  html.style-zine .xm-hero-copy > * { box-shadow: 1.2cqw 1.2cqw 0 rgba(20, 2, 5, 0.55); }
+  html.style-zine .xm-hero-copy__title { font-size: 10cqw; padding: 1.4cqw 4cqw 2cqw; }
+  html.style-zine .xm-hero-copy__offer { font-size: 5cqw; padding: 1.2cqw 4cqw; }
+  html.style-zine .xm-hero-copy__dates { font-size: 4.2cqw; padding: 1cqw 3.5cqw; }
+  html.style-zine .xm-cta {
+    position: relative; left: auto; top: auto; width: auto; height: auto; max-width: max-content;
+    margin: 3cqw auto 7cqw; padding: 2.6cqw 8cqw; font-size: 5.2cqw; border-width: 0.8cqw;
+    box-shadow: 1.2cqw 1.2cqw 0 rgba(20, 2, 5, 0.6);
+  }
+}
+
+/* =====================================================================
+   Offer boxes, fix: a box can't size its own padding/gap in cqw (that falls back to the screen width
+   and made the padding huge). Padding is now a % of the box width and spacing sits on the children.
+   All four boxes: same size and the same colours in every design option.
+   ===================================================================== */
+.xm-box,
+html[class*="style-"] .xm-box { padding: 8% 8.5%; gap: 0; }
+@media (min-width: 981px) { .xm-box--main { padding: 6% 7%; } }
+.xm-tier > * + * { margin-top: 4.5cqw; }
+.xm-tier .xm-tier__perks { margin-top: 5cqw; }
+.xm-tier .offer-note { margin-top: auto; }
+.xm-offers { align-items: stretch; grid-auto-rows: 1fr; }
+
+/* same colours for all four: box 1 now uses the same fill, border and shadow as the tier boxes */
+.xm-offers { --main-bg: var(--box-bg); --main-border: var(--box-border); --main-text: var(--box-text); --main-accent: var(--box-accent); }
+html.style-zine .xm-offers,
+html.style-storybook .xm-offers { --main-bg: var(--box-bg); --main-border: var(--box-border); --main-text: var(--box-text); --main-accent: var(--box-accent); }
+.xm-box--main { box-shadow: var(--box-shadow); }
+.xm-main__label, .xm-main__sub { color: var(--box-muted); }
+.xm-main__left { color: var(--box-accent); }
+
+/* tablets/phones: 2 x 2 grid of equal boxes (box 1 no longer spans the full row); one column on small phones */
+@media (max-width: 980px) {
+  .xm-box--main { grid-column: auto; }
+  html[class*="style-"] .xm-box { padding: 16px 14px; }
+  .xm-tier > * + * { margin-top: 8px; }
+  .xm-tier .xm-tier__perks { margin-top: 8px; }
+  .xm-main__num { font-size: 3.4rem; }
+  .xm-main__pct small { font-size: 1.2rem; }
+  .xm-main__label, .xm-main__sub { font-size: 0.9rem; }
+  .xm-main__dates { font-size: 0.85rem; width: 90%; }
+}
+@media (max-width: 480px) {
+  .xm-offers { grid-auto-rows: auto; }
+}
+/* keep the longest tier (₹5,000+) inside a square at laptop widths */
+@media (min-width: 981px) {
+  .xm-tier__amount { font-size: 13cqw; }
+  .xm-tier__pill { font-size: 5.6cqw; }
+  .xm-tier__perks li { font-size: 5.4cqw; }
+  .xm-tier__perks { gap: 1.8cqw; }
+}
+
+/* ZINE banner: the bottom of the picture fades into the page background (desktop) / the red label panel (phones) */
+html.style-zine .kt3-top .hero .hero-img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
+}
+@media (max-width: 980px) {
+  html.style-zine .kt3-top .hero .hero-img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+  }
+}
+
+/* =====================================================================
+   ZINE banner layout v2: torn-paper title patch on the left, torn-paper discount + dates stickers on
+   the right, "किताबें देखें" button centred at the bottom. Torn edges are a jagged clip-path;
+   the print shadow comes from a drop-shadow on the parent (clip-path would cut a box-shadow off).
+   ===================================================================== */
+html.style-zine {
+  --xm-torn: polygon(0% 7%, 4% 1%, 9% 6%, 14% 0%, 19% 5%, 25% 1%, 31% 7%, 37% 2%, 43% 6%, 50% 0%, 56% 6%, 62% 1%, 68% 7%, 74% 2%, 80% 6%, 86% 0%, 92% 6%, 97% 1%, 100% 8%,
+    99% 30%, 100% 52%, 98% 74%, 100% 93%, 96% 99%, 90% 94%, 84% 100%, 78% 95%, 71% 99%, 65% 94%, 58% 100%, 51% 95%, 45% 99%, 38% 94%, 32% 100%, 26% 95%, 19% 99%, 13% 94%, 7% 100%, 2% 95%, 0% 99%,
+    1% 74%, 0% 50%, 2% 27%);
+  --xm-paper: #f3e6c8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+}
+html.style-zine .xm-hero-copy {
+  display: block; position: absolute; inset: 0; width: auto; padding: 0; background: none;
+  pointer-events: none; z-index: 2;
+  filter: drop-shadow(0.45cqw 0.55cqw 0 rgba(20, 2, 5, 0.6));
+}
+html.style-zine .xm-hero-copy > * {
+  position: absolute; margin: 0; box-shadow: none; pointer-events: auto;
+  background: var(--xm-paper); color: #2a0308; clip-path: var(--xm-torn);
+}
+/* left: the title patch */
+html.style-zine .xm-hero-copy__title {
+  left: 3%; top: 10%; max-width: 27%;
+  padding: 2.2cqw 2.8cqw 2.6cqw; font-size: 4.9cqw; line-height: 1.12; transform: rotate(-3deg);
+}
+/* right: the discount sticker (big 40%) and the dates sticker under it */
+html.style-zine .xm-hero-copy__offer {
+  right: 3.5%; top: 12%; width: 17%; text-align: center;
+  padding: 1.8cqw 1.6cqw 2cqw; font-size: 2.1cqw; font-weight: 600; line-height: 1.25; transform: rotate(2.5deg);
+}
+html.style-zine .xm-hero-copy__offer b { display: block; font-size: 2.6em; line-height: 1; font-weight: 800; color: #b3121f; margin: 0.15em 0; }
+html.style-zine .xm-hero-copy__dates {
+  right: 4.5%; top: 52%; width: 15%; text-align: center;
+  padding: 1.1cqw 1.2cqw 1.3cqw; font-size: 1.6cqw; font-weight: 700; line-height: 1.3; transform: rotate(-2deg);
+}
+/* centre: the button */
+html.style-zine .xm-cta { --cx: 50%; --cy: 89%; --cw: 17%; --ch: 8.5%; font-size: 1.9cqw; transform: rotate(-1.5deg); }
+html.style-zine .xm-cta:hover { transform: rotate(-1.5deg) translateY(-2px); }
+
+/* phones: picture on top, then the torn title patch, discount and dates stacked and centred, then the button */
+@media (max-width: 980px) {
+  html.style-zine .xm-hero-copy {
+    position: static; display: flex; flex-direction: column; align-items: center; gap: 3.5cqw;
+    padding: 5cqw 5cqw 1cqw; filter: drop-shadow(1cqw 1.2cqw 0 rgba(20, 2, 5, 0.6));
+  }
+  html.style-zine .xm-hero-copy > * { position: static; max-width: none; width: auto; }
+  html.style-zine .xm-hero-copy__title { font-size: 10.5cqw; padding: 3.5cqw 6cqw 4cqw; transform: rotate(-2deg); }
+  html.style-zine .xm-hero-copy__offer { font-size: 4.8cqw; padding: 3cqw 7cqw 3.4cqw; transform: rotate(1.5deg); }
+  html.style-zine .xm-hero-copy__offer b { display: inline; font-size: 1.6em; margin: 0 0.1em; }
+  html.style-zine .xm-hero-copy__dates { font-size: 4.2cqw; padding: 2cqw 5cqw 2.4cqw; transform: rotate(-1.5deg); }
+  html.style-zine .xm-cta { transform: rotate(-1.5deg); }
+}
+
+/* =====================================================================
+   ZINE, desktop: the banner runs up behind the navbar. The navbar is transparent over it, and the
+   picture's top (extended upward with Magnific) fades into the dark page background, so navbar and
+   banner read as one piece. Once you scroll, the navbar's usual floating pill takes over.
+   ===================================================================== */
+@media (min-width: 981px) {
+  html.style-zine .kt3-top .hero-wrap { margin-top: calc(-1 * var(--xm-head-h, 76px)); }
+  html.style-zine .site-header:not(.scrolled) { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+  html.style-zine .kt3-top .hero .hero-img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 10%, #000 24%, #000 66%, rgba(0, 0, 0, 0.55) 84%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 10%, #000 24%, #000 66%, rgba(0, 0, 0, 0.55) 84%, transparent 100%);
+  }
+  /* a soft dark band behind the navbar so its links stay readable over the picture */
+  html.style-zine .kt3-top .hero::before {
+    content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: calc(var(--xm-head-h, 76px) + 40px);
+    background: linear-gradient(to bottom, rgba(42, 4, 10, 0.85), rgba(42, 4, 10, 0));
+    pointer-events: none;
+  }
+}
+/* ZINE desktop: the extended picture adds ~21% on top, so the labels and button move down to stay on the same spots of the scene */
+@media (min-width: 981px) {
+  html.style-zine .xm-hero-copy__title { top: 29%; }
+  html.style-zine .xm-hero-copy__offer { top: 31%; }
+  html.style-zine .xm-hero-copy__dates { top: 62%; }
+  html.style-zine .xm-cta { --cy: 91%; --ch: 6.8%; }
+}
+
+/* ZINE page background: no diagonal red stripe, just dark maroon with the halftone dots */
+html.style-zine[data-theme] {
+  background:
+    radial-gradient(rgba(0, 0, 0, 0.28) 1px, transparent 1.7px) 0 0 / 7px 7px fixed,
+    linear-gradient(180deg, #3a060d 0%, #2f050b 50%, #22030a 100%) fixed #22030a;
+}
+
+/* =====================================================================
+   ZINE banner labels v3: rough, aged paper boxes (no torn cut). The aged paper sits on a ::before layer
+   that gets the rough-edge filter, so the text itself stays crisp. Left title box and right discount box
+   are the same size and sit at the same height.
+   ===================================================================== */
+html.style-zine .xm-hero-copy > * {
+  clip-path: none; background: none; isolation: isolate; transform: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+html.style-zine .xm-hero-copy > *::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(120% 95% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(105, 55, 18, 0.42) 100%),
+    radial-gradient(28% 24% at 80% 28%, rgba(140, 88, 30, 0.2), rgba(140, 88, 30, 0) 70%),
+    radial-gradient(24% 30% at 18% 78%, rgba(140, 88, 30, 0.17), rgba(140, 88, 30, 0) 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.25  0 0 0 0 0.1  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),
+    #ecdcb4;
+  border: 2px solid rgba(70, 30, 10, 0.55);
+  filter: url(#xmRough);
+}
+@media (min-width: 981px) {
+  /* the two top boxes: same width, same height, same top line */
+  html.style-zine .xm-hero-copy__title,
+  html.style-zine .xm-hero-copy__offer {
+    top: 29%; width: 22%; max-width: none; height: 17cqw; padding: 1.4cqw 1.6cqw; box-sizing: border-box;
+  }
+  html.style-zine .xm-hero-copy__title { left: 3%; right: auto; font-size: 4.4cqw; line-height: 1.12; transform: rotate(-1.5deg); }
+  html.style-zine .xm-hero-copy__offer { right: 3%; left: auto; font-size: 2cqw; line-height: 1.2; transform: rotate(1.5deg); }
+  html.style-zine .xm-hero-copy__offer b { font-size: 2.7em; margin: 0.08em 0; }
+  /* dates: a smaller aged box under the discount box, same width */
+  html.style-zine .xm-hero-copy__dates { right: 3%; left: auto; top: calc(29% + 17cqw + 2cqw); width: 22%; padding: 1cqw 1.2cqw; font-size: 1.7cqw; box-sizing: border-box; transform: rotate(-0.8deg); }
+}
+@media (max-width: 980px) {
+  html.style-zine .xm-hero-copy__title { transform: rotate(-1.5deg); }
+  html.style-zine .xm-hero-copy__offer { transform: rotate(1deg); }
+  html.style-zine .xm-hero-copy__dates { transform: rotate(-0.8deg); }
+  html.style-zine .xm-hero-copy > * { position: relative; }
+  html.style-zine .xm-hero-copy__title,
+  html.style-zine .xm-hero-copy__offer { width: 80%; }
+}
+
+/* after scrolling: the navbar pill gets a solid dark background so every menu item stays readable over the banner/cards */
+html.style-zine .site-header.scrolled .header-top {
+  background: rgba(34, 4, 10, 0.94); border: 1px solid rgba(243, 230, 200, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+html.style-storybook .site-header.scrolled .header-top {
+  background: rgba(8, 18, 42, 0.94); border: 1px solid rgba(255, 210, 122, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* =====================================================================
+   STORYBOOK, desktop: picture extended up and down with Magnific. The banner runs up behind the
+   transparent navbar, its top fades into the navy page and its bottom fades out too.
+   The original scene now spans ~18.6% to ~87.6% of the picture's height.
+   ===================================================================== */
+@media (min-width: 981px) {
+  html.style-storybook .kt3-top .hero-wrap { margin-top: calc(-1 * var(--xm-head-h, 76px)); }
+  html.style-storybook .site-header:not(.scrolled) { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+  html.style-storybook .kt3-top .hero { background: none; }
+  html.style-storybook .kt3-top .hero .hero-img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 9%, #000 20%, #000 74%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 9%, #000 20%, #000 74%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+  }
+  html.style-storybook .kt3-top .hero::before {
+    content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: calc(var(--xm-head-h, 76px) + 40px);
+    background: linear-gradient(to bottom, rgba(8, 18, 42, 0.85), rgba(8, 18, 42, 0));
+    pointer-events: none;
+  }
+  /* text block: keep it on the original scene, clear of the navbar area */
+  html.style-storybook .xm-hero-copy { padding-top: calc(var(--xm-head-h, 76px) + 2%); padding-bottom: 16%; }
+  html.style-storybook .xm-cta { --cy: 69%; --ch: 6.9%; }
+}
+
+
+/* after the first scroll: the navbar's background pill gets more height (padding above and below the menu) */
+html.style-zine .site-header.scrolled .header-top,
+html.style-storybook .site-header.scrolled .header-top { padding-top: 12px; padding-bottom: 12px; }

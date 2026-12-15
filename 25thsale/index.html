@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark" data-xmas-style="zine">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08040a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>किताबों वाले सांता | Christmas Book Sale</title>
+<script>try{var t=localStorage.getItem("rk-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>
+  /* This sale has two designs, each on its own page (set by data-xmas-style on <html>):
+     zine      = /25thsale/  : dark red, aged paper labels over the snowy bookshop banner
+     storybook = /25thsale2/ : painterly snowy bookshop at night (navy + warm gold); the page adds the banner text
+     Both are dark, so the theme button is hidden. data-xmas-base points the storybook page at this folder's shared files. */
+  (function () {
+    var root = document.documentElement;
+    var style = root.getAttribute("data-xmas-style") || "zine";
+    root.classList.add("style-" + style);
+    root.setAttribute("data-theme", "dark");
+    window.RK_XMAS_STYLE = style;
+    window.RK_XMAS_BASE = root.getAttribute("data-xmas-base") || "";
+    /* display faces for the banner text: Yatra One (storybook), extra-bold Noto Sans Devanagari (zine paper labels) */
+    var FONTS = { storybook: "family=Yatra+One", zine: "family=Noto+Sans+Devanagari:wght@800" };
+    if (FONTS[style]) {
+      var f = document.createElement("link");
+      f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?" + FONTS[style] + "&display=swap";
+      document.head.appendChild(f);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kt/styles.css?v=b25"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="set3.css?v=80">
+</head>
+<body>
+
+
+<header class="site-header" id="siteHeader">
+  <div class="header-top">
+    <a class="logo" href="https://rkpoffers.vercel.app/home/">
+      <img class="logo-img logo-img--full logo-img--top" src="../kt/assets/logo/rkp-logo-dark.svg" alt="Rajkamal Prakashan Samuh">
+      <img class="logo-img logo-img--scrolled" src="../kt/assets/logo/rkp-favicon-dark.svg" alt="Rajkamal Prakashan Samuh">
+    </a>
+
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <div class="search-field">
+        <input type="search" id="searchInput" aria-label="Search">
+        <div class="search-scroll-text" id="searchScrollText" aria-hidden="true">
+          <span class="search-static">Search by</span>
+          <span class="search-scroll-window">
+            <span class="search-scroll-track">
+              <span>Books</span>
+              <span>Authors</span>
+              <span>Publishers</span>
+            </span>
+          </span>
+        </div>
+      </div>
+      <button class="mic-btn" aria-label="Voice search" title="Voice search">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+      </button>
+      <button class="search-submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <nav class="header-nav-main">
+      <ul>
+        <li><a href="#">All Books <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li><a href="#">Authors <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li><a href="#">E-Books <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li><a href="#">Publications <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li><a href="#">Catalogue <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li><a href="#">Events <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <button class="pill-btn pill-btn--account" aria-label="My Account" title="My Account">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </button>
+      <button class="pill-btn pill-btn--help" aria-label="Help" title="Help">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 20.8l1.4-4.6A9 9 0 1 1 8 19.5z"/><path d="M9.3 7.3c.3-.4.8-.4 1.1 0l.9 1.5c.2.4.1.8-.2 1.1l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.3-.3.7-.4 1.1-.2l1.5.9c.4.3.4.8 0 1.1-.6.8-1.6 1.3-2.7 1-3-.8-5.3-3.1-6-6.1-.1-.7.1-1.5.5-2.1z"/></svg>
+      </button>
+      <button class="pill-btn pill-btn--cart" aria-label="Cart" title="Cart">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+      </button>
+      <button class="pill-btn pill-btn--theme" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  /* the Zine banner slides up behind the navbar: keep its offset equal to the navbar's real height */
+  (function () {
+    var h = document.getElementById("siteHeader"), root = document.documentElement;
+    function set() { if (!h.classList.contains("scrolled")) root.style.setProperty("--xm-head-h", h.offsetHeight + "px"); }
+    set();
+    window.addEventListener("resize", set);
+    window.addEventListener("load", set);
+  })();
+</script>
+
+<div class="kt3-top">
+<section class="hero-wrap">
+  <div class="hero">
+    <picture>
+      <source media="(max-width: 980px)" id="heroSrcPhone">
+      <img class="hero-img" id="heroImg" alt="किताबों वाले सांता, 24 दिसंबर से 4 जनवरी, किताबों पर 40% तक की छूट, ₹499 से ऊपर मुफ़्त डिलीवरी">
+    </picture>
+    <!-- rough edge for the aged paper boxes (displaces only the box background, never the text) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="xmRough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <div class="xm-hero-copy">
+      <h1 class="xm-hero-copy__title">किताबों वाले सांता</h1>
+      <p class="xm-hero-copy__offer">किताबों पर <b>40%</b> तक की छूट</p>
+      <p class="xm-hero-copy__dates">24 दिसंबर से 4 जनवरी</p>
+    </div>
+    <a class="xm-cta" href="#cardGrid">किताबें देखें <span class="xm-cta__arrow" aria-hidden="true">›</span></a>
+  </div>
+  <script>
+    /* load only the chosen option's banners */
+    (function () {
+      var s = window.RK_XMAS_STYLE || "zine";
+      var base = window.RK_XMAS_BASE || "";
+      document.getElementById("heroSrcPhone").srcset = base + "assets/hero/" + s + "-mobile.jpg?v=2";
+      document.getElementById("heroImg").src = base + "assets/hero/" + s + "-desktop.jpg?v=4";
+    })();
+  </script>
+</section>
+
+<!-- offers: one row of four equal boxes. Box 1 = headline offer + dates, boxes 2 to 4 = spend tiers -->
+<section class="xm-offers" aria-label="Sale offers">
+  <div class="xm-box xm-box--main">
+    <svg class="offer-info__star xm-main__star" viewBox="0 0 64 58" aria-hidden="true">
+      <path class="xstar" d="M32 3l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 41.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z"/>
+      <path class="xstar-spark xstar-spark-1" d="M8 4l1.3 3.2 3.2 1.3-3.2 1.3L8 13l-1.3-3.2-3.2-1.3 3.2-1.3z"/>
+      <path class="xstar-spark xstar-spark-2" d="M57 38l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>
+    </svg>
+    <span class="xm-main__label">किताबों पर</span>
+    <strong class="xm-main__pct"><span class="xm-main__num" id="offerNum" data-to="40">40</span><small>%</small></strong>
+    <span class="xm-main__sub">तक की छूट</span>
+    <span class="xm-main__dates">24 दिसंबर से 4 जनवरी</span>
+    <span class="xm-main__left"><i></i><b id="saleLeft">&nbsp;</b></span>
+  </div>
+  <div class="xm-box xm-tier">
+    <div class="xm-tier__head">
+      <svg class="xmas-tree xm-tier__icon" viewBox="0 0 64 76" width="30" height="36" aria-hidden="true"><path class="xt-leaf" d="M32 13 19 32h6L13 49h8L8 66h48L43 49h8L39 32h6z"/><rect class="xt-trunk" x="27" y="66" width="10" height="8" rx="1.5"/><path class="xt-star" d="M32 1l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/><circle class="xt-light xt-light-1" cx="29" cy="28" r="2.1"/><circle class="xt-light xt-light-2" cx="37" cy="40" r="2.1"/><circle class="xt-light xt-light-3" cx="23" cy="45" r="2.1"/><circle class="xt-light xt-light-4" cx="41" cy="56" r="2.1"/><circle class="xt-light xt-light-5" cx="22" cy="60" r="2.1"/></svg>
+      <div class="xm-tier__amount">₹2,000<span>+</span></div>
+    </div>
+    <div class="xm-tier__pill">Extra 3% off</div>
+    <ul class="xm-tier__perks">
+      <li>संविधान थैला</li>
+      <li>बुकमार्क</li>
+      <li>पॉकेट कैलेंडर</li>
+    </ul>
+  </div>
+  <div class="xm-box xm-tier">
+    <div class="xm-tier__head">
+      <svg class="xmas-tree xm-tier__icon" viewBox="0 0 64 76" width="30" height="36" aria-hidden="true"><path class="xt-leaf" d="M32 13 19 32h6L13 49h8L8 66h48L43 49h8L39 32h6z"/><rect class="xt-trunk" x="27" y="66" width="10" height="8" rx="1.5"/><path class="xt-star" d="M32 1l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/><circle class="xt-light xt-light-1" cx="29" cy="28" r="2.1"/><circle class="xt-light xt-light-2" cx="37" cy="40" r="2.1"/><circle class="xt-light xt-light-3" cx="23" cy="45" r="2.1"/><circle class="xt-light xt-light-4" cx="41" cy="56" r="2.1"/><circle class="xt-light xt-light-5" cx="22" cy="60" r="2.1"/></svg>
+      <div class="xm-tier__amount">₹3,000<span>+</span></div>
+    </div>
+    <div class="xm-tier__pill">Extra 5% off</div>
+    <ul class="xm-tier__perks">
+      <li>माटी पत्रिका फ्री</li>
+      <li>संविधान थैला + बुकमार्क</li>
+      <li>पॉकेट कैलेंडर</li>
+    </ul>
+  </div>
+  <div class="xm-box xm-tier xm-tier--top">
+    <div class="xm-tier__head">
+      <svg class="xmas-tree xm-tier__icon" viewBox="0 0 64 76" width="30" height="36" aria-hidden="true"><path class="xt-leaf" d="M32 13 19 32h6L13 49h8L8 66h48L43 49h8L39 32h6z"/><rect class="xt-trunk" x="27" y="66" width="10" height="8" rx="1.5"/><path class="xt-star" d="M32 1l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/><circle class="xt-light xt-light-1" cx="29" cy="28" r="2.1"/><circle class="xt-light xt-light-2" cx="37" cy="40" r="2.1"/><circle class="xt-light xt-light-3" cx="23" cy="45" r="2.1"/><circle class="xt-light xt-light-4" cx="41" cy="56" r="2.1"/><circle class="xt-light xt-light-5" cx="22" cy="60" r="2.1"/></svg>
+      <div class="xm-tier__amount">₹5,000<span>+</span></div>
+    </div>
+    <div class="xm-tier__pill">Extra 7% off</div>
+    <ul class="xm-tier__perks">
+      <li>माटी पत्रिका फ्री + संविधान थैला</li>
+      <li>बुकमार्क + पेंसिल + Notepad + पॉकेट कैलेंडर</li>
+      <li>One Year Prime Membership</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<!-- divider between the offers and the 9 sections: a line of snowflakes -->
+<div class="xm-divider">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="xmFlake" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <path d="M24 3v42M5.8 13.5l36.4 21M5.8 34.5l36.4-21"/>
+      <path d="M24 3l-5 5M24 3l5 5M24 45l-5-5M24 45l5-5"/>
+      <path d="M5.8 13.5l6.8 1.8M5.8 13.5l1.8 6.8M42.2 34.5l-6.8-1.8M42.2 34.5l-1.8-6.8"/>
+      <path d="M5.8 34.5l1.8-6.8M5.8 34.5l6.8-1.8M42.2 13.5l-1.8 6.8M42.2 13.5l-6.8 1.8"/>
+      <circle cx="24" cy="24" r="3.2"/>
+    </g></symbol>
+  </svg>
+  <span class="xm-divider__line" aria-hidden="true"></span>
+  <svg class="xm-flake xm-flake--sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#xmFlake"/></svg>
+  <svg class="xm-flake" viewBox="0 0 48 48" aria-hidden="true"><use href="#xmFlake"/></svg>
+  <span class="xm-divider__text">साथ जुड़ें, साथ पढ़ें</span>
+  <svg class="xm-flake" viewBox="0 0 48 48" aria-hidden="true"><use href="#xmFlake"/></svg>
+  <svg class="xm-flake xm-flake--sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#xmFlake"/></svg>
+  <span class="xm-divider__line" aria-hidden="true"></span>
+</div>
+
+<section class="card-grid" id="cardGrid">
+  <!-- Cards injected by script.js -->
+</section>
+
+<footer class="site-footer">
+  <div class="footer-ripple" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+  <div class="trust-strip">
+  <div class="newsletter-trust-row">
+    <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-4-3-10-4-17-3v26c7-1 13 0 17 3 4-3 10-4 17-3V9c-7-1-13 0-17 3z"/><path d="M24 12v26"/></svg></span>
+      <div class="trust-text">
+        <strong>GENUINE BOOKS</strong>
+        <p>100% Authentic Publications<br>Trusted for 75+ Years</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6 9 11.5v11c0 9.5 6.3 16.5 15 19.5 8.7-3 15-10 15-19.5v-11z"/></svg></span>
+      <div class="trust-text">
+        <strong>SECURE PAYMENTS</strong>
+        <p>Safe, Trusted &amp;<br>Encrypted Transactions</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h24v20H4z"/><path d="M28 19h8l7 7v7H28z"/><circle cx="12" cy="36" r="3.5" fill="#3a0b0f"/><circle cx="35" cy="36" r="3.5" fill="#3a0b0f"/></svg></span>
+      <div class="trust-text">
+        <strong>FAST DISPATCH</strong>
+        <p>Quick Processing &amp;<br>On-Time Delivery</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 28v-4a15 15 0 0 1 30 0v4"/><rect x="6" y="26" width="7" height="12" rx="2.5"/><rect x="35" y="26" width="7" height="12" rx="2.5"/><path d="M39 38c0 4-4 5-9 5"/></svg></span>
+      <div class="trust-text">
+        <strong>RETURNS &amp; SUPPORT</strong>
+        <p>Hassle-Free Returns,<br>Help Always at Hand</p>
+      </div>
+    </div>
+    </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="footer-main">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img class="footer-mark" src="../kt/assets/logo/rkp-logo-text-only-white.svg" alt="Rajkamal Prakashan Samuh">
+      <ul class="footer-contact-list">
+        <li><span class="fc-icon">✉️</span> <a href="mailto:info@rajkamalprakashan.com">info@rajkamalprakashan.com</a></li>
+        <li><span class="fc-icon">📞</span> <span>011 4263 8228<br>+91 98102 81912</span></li>
+      </ul>
+      <p class="footer-copy">© 2026 राजकमल प्रकाशन प्राइवेट लिमिटेड.</p>
+    </div>
+
+    <div class="footer-connect">
+      <h4>Connect With Us</h4>
+      <div class="connect-group">
+        <h5>Rajkamal Prakashan</h5>
+        <div class="social-row">
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">✕</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Threads">@</a>
+        </div>
+      </div>
+      <div class="connect-group">
+        <h5>Radhakrishna Prakashan</h5>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">✕</a>
+        </div>
+      </div>
+      <div class="connect-group">
+        <h5>Lokbharti Prakashan</h5>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">✕</a>
+        </div>
+      </div>
+      <div class="connect-group">
+        <h5>Rajkamal Urdu</h5>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">✕</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-stack">
+      <div>
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="#">The Legacy</a></li>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">FAQ's</a></li>
+        </ul>
+      </div>
+      <div class="footer-subgroup">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Work With Us</a></li>
+          <li><a href="#">Publish With Us</a></li>
+          <li><a href="#">Publishing Guidelines</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-stack">
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Return &amp; Exchange</a></li>
+          <li><a href="#">Report an Issue</a></li>
+        </ul>
+      </div>
+      <div class="footer-subgroup">
+        <h4>Important</h4>
+        <ul>
+          <li><a href="#">Privacy &amp; Cookies Policy</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">T&amp;C</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-divider" aria-hidden="true"></div>
+
+  <div class="footer-offices">
+      <div class="office-box">
+        <span class="office-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 42V12l14-6 14 6v30"/><path d="M4 42h40"/><path d="M17 18h4M27 18h4M17 25h4M27 25h4M17 32h4M27 32h4"/><path d="M21 42v-6h6v6"/></svg></span>
+        <div class="office-text">
+          <span class="office-kind">Head Quarter</span>
+          <strong>New Delhi</strong>
+          <div class="office-foot"><a class="office-map" href="https://www.google.com/maps/search/?api=1&amp;query=Rajkamal+Prakashan%2C+1-B+Netaji+Subhash+Marg%2C+Daryaganj%2C+New+Delhi+110002" target="_blank" rel="noopener noreferrer">View on<br>Google Maps</a><a class="office-go" href="https://www.google.com/maps/search/?api=1&amp;query=Rajkamal+Prakashan%2C+1-B+Netaji+Subhash+Marg%2C+Daryaganj%2C+New+Delhi+110002" target="_blank" rel="noopener noreferrer" aria-label="View Head Quarter"><i>→</i></a></div>
+        </div>
+      </div>
+      <div class="office-group">
+      <div class="office-box">
+        <span class="office-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 42h36"/><path d="M11 42V32c0-8 6-14 13-14s13 6 13 14v10"/><path d="M24 18v-6"/><circle cx="24" cy="9.5" r="2.5"/><path d="M17 42v-6M31 42v-6"/></svg></span>
+        <div class="office-text">
+          <span class="office-kind">Branch Office</span>
+          <strong>Patna</strong>
+          <div class="office-foot"><a class="office-map" href="https://www.google.com/maps/search/?api=1&amp;query=Rajkamal+Prakashan+Patna" target="_blank" rel="noopener noreferrer">View on<br>Google Maps</a><a class="office-go" href="https://www.google.com/maps/search/?api=1&amp;query=Rajkamal+Prakashan+Patna" target="_blank" rel="noopener noreferrer" aria-label="View Patna branch"><i>→</i></a></div>
+        </div>
+      </div>
+      <div class="office-box">
+        <span class="office-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 42h40"/><path d="M8 42V22h32v20"/><path d="M8 22l3-5h26l3 5"/><path d="M14 17v-5M24 17v-8M34 17v-5"/><path d="M19 42V32a5 5 0 0 1 10 0v10"/></svg></span>
+        <div class="office-text">
+          <span class="office-kind">Branch Office</span>
+          <strong>Allahabad</strong>
+          <div class="office-foot"><a class="office-map" href="https://www.google.com/maps/search/?api=1&amp;query=Rajkamal+Prakashan+Allahabad" target="_blank" rel="noopener noreferrer">View on<br>Google Maps</a><a class="office-go" href="https://www.google.com/maps/search/?api=1&amp;query=Rajkamal+Prakashan+Allahabad" target="_blank" rel="noopener noreferrer" aria-label="View Allahabad branch"><i>→</i></a></div>
+        </div>
+      </div>
+      <div class="office-box">
+        <span class="office-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 42h40"/><path d="M9 42V24h30v18"/><path d="M9 24c0-8 6-14 15-14s15 6 15 14"/><path d="M24 10V5"/><path d="M18 42V32a6 6 0 0 1 12 0v10"/></svg></span>
+        <div class="office-text">
+          <span class="office-kind">Branch Office</span>
+          <strong>Mumbai</strong>
+          <div class="office-foot"><a class="office-map" href="https://www.google.com/maps/search/?api=1&amp;query=Rajkamal+Prakashan+Mumbai" target="_blank" rel="noopener noreferrer">View on<br>Google Maps</a><a class="office-go" href="https://www.google.com/maps/search/?api=1&amp;query=Rajkamal+Prakashan+Mumbai" target="_blank" rel="noopener noreferrer" aria-label="View Mumbai branch"><i>→</i></a></div>
+        </div>
+      </div>
+      </div>
+    <div class="newsletter-left office-news">
+      <div class="newsletter-copy">
+        <h3>Get newsletter offers and news</h3>
+        <p>नवीनतम पुस्तकों और ऑफर्स की जानकारी पाएं</p>
+      </div>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="Enter your email" aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+
+    <p class="footer-copy footer-copy--end">© 2026 राजकमल प्रकाशन प्राइवेट लिमिटेड.</p>
+
+  <button class="scroll-top" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i>→</i></button>
+</footer>
+
+<script src="script.js?v=7"></script>
+<script>
+  (function () {
+    var header = document.getElementById("siteHeader");
+    var on = false;
+    var toggle = function () {
+      var y = window.scrollY;
+      if (!on && y > 40) on = true;
+      else if (on && y < 8) on = false;
+      header.classList.toggle("scrolled", on);
+    };
+    toggle();
+    window.addEventListener("scroll", toggle, { passive: true });
+  })();
+</script>
+<script>
+  (function () {
+    var input = document.getElementById("searchInput");
+    var scrollText = document.getElementById("searchScrollText");
+    var update = function () {
+      var hide = document.activeElement === input || input.value.length > 0;
+      scrollText.style.opacity = hide ? "0" : "1";
+    };
+    input.addEventListener("focus", update);
+    input.addEventListener("blur", update);
+    input.addEventListener("input", update);
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.querySelector(".scroll-top");
+    var phone = window.matchMedia("(max-width: 720px)");
+    var toggle = function () {
+      /* laptops: after the first scroll. Phones: only once you reach the very end of the footer */
+      var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      btn.classList.toggle("visible", phone.matches ? atEnd : window.scrollY > 30);
+    };
+    window.addEventListener("resize", toggle);
+    toggle();
+    window.addEventListener("scroll", toggle, { passive: true });
+  })();
+</script>
+<script>
+  (function () {
+    var videos = document.querySelectorAll(".bg-video");
+    var footer = document.querySelector(".site-footer");
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = footer.getBoundingClientRect();
+      var range = Math.min(r.height, window.innerHeight);
+      var p = (window.innerHeight - r.top) / range;
+      var o = String(1 - Math.min(1, Math.max(0, p)));
+      videos.forEach(function (v) { v.style.opacity = o; });
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+  })();
+</script>
+<script src="../kt/letters.js?v=6"></script>
+<script src="../kt/glow.js?v=4"></script>
+<script src="snow.js?v=4"></script>
+<script>
+  (function () {
+    var b = document.getElementById("themeToggle");
+    var root = document.documentElement;
+    var logos = function (dark) {
+      document.querySelectorAll(".logo img").forEach(function (img) {
+        img.src = img.getAttribute("src").replace(/rkp-(logo|favicon)(-dark)?\.svg/, "rkp-$1" + (dark ? "-dark" : "") + ".svg");
+      });
+    };
+    var dv = document.getElementById("bgVideo");
+    var bg = function (dark) {
+      if (!dv) return;
+      if (dark) dv.play().catch(function () {}); else dv.pause();
+    };
+    var sync = function () {
+      var dark = root.getAttribute("data-theme") !== "light";
+      logos(dark);
+      bg(dark);
+      b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      b.title = dark ? "Light theme" : "Dark theme";
+    };
+    b.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("rk-theme", next); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+<script>
+  (function () {
+    var DAY = 86400000;
+    var start = new Date(2026, 11, 24), end = new Date(2027, 0, 4);
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var leftEl = document.getElementById("saleLeft");
+    if (leftEl) {
+      var txt;
+      if (today < start) { var n = Math.round((start - today) / DAY); txt = n === 1 ? "Starts tomorrow" : "Starts in " + n + " days"; }
+      else if (today <= end) { var d = Math.round((end - today) / DAY); txt = d === 0 ? "Last day" : d + (d === 1 ? " day left" : " days left"); }
+      else txt = "Offer ended";
+      leftEl.textContent = txt;
+    }
+    /* 40% counts up when the card scrolls into view */
+    var num = document.getElementById("offerNum");
+    if (!num) return;
+    var to = +num.getAttribute("data-to") || 40;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    num.textContent = "0";
+    var ran = false;
+    function run() {
+      if (ran) return; ran = true;
+      var t0 = performance.now(), dur = 1800;
+      (function step(t) {
+        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        num.textContent = Math.round(to * e);
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(); io.disconnect(); } }); }, { threshold: 0.4 });
+    io.observe(num);
+  })();
+</script>
+<script src="../kt/mobile-nav.js?v=23"></script>
+<script>
+  /* the side arrows belong to the hero: they stay while the hero is on screen and fade away once you scroll past it */
+  (function () {
+    var hero = document.querySelector(".kt3-top .hero-wrap");
+    var arrows = document.querySelectorAll(".hero-nav");
+    if (!hero || !arrows.length) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var r = hero.getBoundingClientRect(), mid = window.innerHeight / 2;
+      var inHero = r.top < mid && r.bottom > mid;
+      arrows.forEach(function (a) { a.classList.toggle("is-away", !inHero); });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+  })();
+</script>
+<script src="../kt/active-card.js?v=1"></script>
+<script src="../kt/card-focus.js?v=1"></script>
+<script src="../kt/cards-link.js?v=2"></script>
+<script src="../books/books-data.js?v=2"></script>
+<script>
+  /* Offer tiers react to what the visitor has already picked (cart + wishlist): the tier they qualify for lights up
+     with "you have already added books worth ₹X — avail this offer"; the others say how much more is needed. */
+  (function () {
+    var tiers = document.querySelectorAll(".xm-offers .xm-tier");
+    if (!tiers.length) return;
+    var LIMITS = [2000, 3000, 5000], PCT = [3, 5, 7];
+    var prices = {}, C = window.RK_COLLECTIONS || {};
+    Object.keys(C).forEach(function (k) { C[k].books.forEach(function (b) { prices[b[4]] = b[2]; }); });
+    function fmt(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+    var notes = [];
+    tiers.forEach(function (t, i) {
+      var n = document.createElement("div");
+      n.className = "offer-note"; n.hidden = true;
+      n.innerHTML = '<span class="offer-note__msg"></span><button type="button" class="offer-note__btn"></button>';
+      t.appendChild(n); notes.push(n);
+      n.querySelector("button").addEventListener("click", function () { avail(); });
+    });
+    function picked() {
+      var S = window.RKStore; if (!S) return [];
+      var seen = {}, out = [];
+      S.wish().concat(Object.keys(S.counts())).forEach(function (id) { if (prices[id] != null && !seen[id]) { seen[id] = 1; out.push(id); } });
+      return out;
+    }
+    function avail() {
+      var S = window.RKStore, inCart = S.counts();
+      picked().forEach(function (id) { if (!inCart[id]) S.addToCart(id); });
+      S.openCart(window.matchMedia("(max-width: 720px)").matches);
+    }
+    function render() {
+      var ids = picked(), total = ids.reduce(function (a, id) { return a + prices[id]; }, 0);
+      var best = -1; LIMITS.forEach(function (l, i) { if (total >= l) best = i; });
+      var count = ids.length + (ids.length === 1 ? " book" : " books");
+      tiers.forEach(function (t, i) {
+        var n = notes[i], msg = n.querySelector(".offer-note__msg"), btn = n.querySelector("button");
+        t.classList.toggle("is-unlocked", i === best);
+        if (!ids.length) { n.hidden = true; return; }
+        n.hidden = false;
+        n.classList.toggle("is-on", i === best);
+        if (i === best) {
+          msg.innerHTML = "You have already added <b>" + count + " worth " + fmt(total) + "</b> — you can avail this special <b>Extra " + PCT[i] + "% off</b> offer" + (total * PCT[i] / 100 >= 1 ? " and save about " + fmt(total * PCT[i] / 100) : "") + ".";
+          btn.textContent = "Avail this offer"; btn.hidden = false;
+        } else if (i < best) {
+          msg.textContent = "You have already crossed " + fmt(LIMITS[i]) + " — a higher offer is active.";
+          btn.hidden = true;
+        } else {
+          msg.innerHTML = "Your picks are worth <b>" + fmt(total) + "</b>. Add <b>" + fmt(LIMITS[i] - total) + "</b> more to unlock Extra " + PCT[i] + "% off.";
+          btn.hidden = true;
+        }
+      });
+    }
+    document.addEventListener("rk-store", render);
+    window.addEventListener("storage", render);
+    window.addEventListener("load", render);
+    render();
+  })();
+</script>
+</body>
+</html>
