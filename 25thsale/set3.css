@@ -1154,16 +1154,30 @@ html.style-zine .xm-hero-copy > *::before {
   html.style-zine .xm-hero-copy__offer { width: 80%; }
 }
 
-/* after scrolling: the navbar pill gets a solid dark background so every menu item stays readable over the banner/cards */
-html.style-zine .site-header.scrolled .header-top {
-  background: rgba(34, 4, 10, 0.94); border: 1px solid rgba(243, 230, 200, 0.25);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+/* after scrolling: the navbar pill gets a solid dark background so every menu item stays readable over the banner/cards.
+   Desktop and tablet: the pill is a layer behind the menu (::before) that only fades in, so nothing in the navbar moves and the
+   sticky header keeps its height (padding on the row itself made the menu jump 12px, the header grow 24px and the
+   logo/cart sit on the pill's border). */
+html.style-zine .site-header { --xm-pill-bg: rgba(34, 4, 10, 0.94); --xm-pill-line: rgba(243, 230, 200, 0.25); }
+html.style-storybook .site-header { --xm-pill-bg: rgba(8, 18, 42, 0.94); --xm-pill-line: rgba(255, 210, 122, 0.3); }
+@media (min-width: 721px) {  /* the navbar is hidden on phones (max 720px) */
+  html[class*="style-"] .site-header .header-top,
+  html[class*="style-"] .site-header.scrolled .header-top {
+    position: relative; isolation: isolate; padding: 10px 20px;  /* the idle navbar's own padding, kept in both states */
+    background: none; border-color: transparent; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html[class*="style-"] .site-header .header-top::before {
+    content: ""; position: absolute; z-index: -1; inset: -2px 0; border-radius: 999px; pointer-events: none;
+    background: var(--xm-pill-bg); border: 1px solid var(--xm-pill-line);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    opacity: 0; transition: opacity var(--nav-dur, 0.6s) var(--nav-ease, ease);
+  }
+  html[class*="style-"] .site-header.scrolled .header-top::before { opacity: 1; }
 }
-html.style-storybook .site-header.scrolled .header-top {
-  background: rgba(8, 18, 42, 0.94); border: 1px solid rgba(255, 210, 122, 0.3);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+@media (min-width: 721px) and (prefers-reduced-motion: reduce) {
+  html[class*="style-"] .site-header .header-top::before { transition: none; }
 }
 
 /* =====================================================================
@@ -1190,6 +1204,3 @@ html.style-storybook .site-header.scrolled .header-top {
 }
 
 
-/* after the first scroll: the navbar's background pill gets more height (padding above and below the menu) */
-html.style-zine .site-header.scrolled .header-top,
-html.style-storybook .site-header.scrolled .header-top { padding-top: 12px; padding-bottom: 12px; }
