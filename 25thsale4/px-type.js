@@ -7,11 +7,13 @@
      --px-glyph  font size in art pixels (how many pixels tall the letters are); the element's own
                  font-size is the on-screen size, so the art scales with the layout
      --px-depth  depth of the 3D side, in art pixels
-     --px-face, --px-face2 (lower half), --px-hi (lit top edge), --px-side, --px-ink (outline)            */
+     --px-outline  outline thickness, in art pixels
+     --px-face, --px-face2 (lower half), --px-side, --px-ink (outline)                                    */
 (function () {
   var els = Array.prototype.slice.call(document.querySelectorAll("[data-px]"));
   if (!els.length || !document.createElement("canvas").getContext) return;
   var FAMILY = '"Noto Sans Devanagari", "Google Sans Flex", sans-serif';
+  var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function prop(cs, name, fallback) {
     var v = cs.getPropertyValue(name).trim();
@@ -57,26 +59,27 @@
     var a = m.getImageData(0, 0, W, H).data, on = new Uint8Array(W * H);
     var x0 = W, y0 = H, x1 = -1, y1 = -1;
     for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-      if (a[(y * W + x) * 4 + 3] >= 115) {
+      if (a[(y * W + x) * 4 + 3] >= 128) {
         on[y * W + x] = 1;
         if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
       }
     }
     if (x1 < 0) return;
 
-    /* output: glyphs + 1px outline all round + the 3D side down-right */
-    var ow = x1 - x0 + 1 + 2 + D, oh = y1 - y0 + 1 + 2 + D;
+    /* output: glyphs + an outline all round (thicker for bigger letters) + the 3D side down-right */
+    var O = Math.max(1, Math.round(parseFloat(prop(cs, "--px-outline", String(Math.round(G / 14))))));
+    var ow = x1 - x0 + 1 + 2 * O + D, oh = y1 - y0 + 1 + 2 * O + D;
     var glyph = new Uint8Array(ow * oh), body = new Uint8Array(ow * oh), splitRow = new Int32Array(oh);
     for (var gy = y0; gy <= y1; gy++) for (var gx = x0; gx <= x1; gx++) {
       if (!on[gy * W + gx]) continue;
-      var ox = gx - x0 + 1, oy = gy - y0 + 1;
+      var ox = gx - x0 + O, oy = gy - y0 + O;
       glyph[oy * ow + ox] = 1;
       for (var d = 0; d <= D; d++) body[(oy + d) * ow + ox + d] = 1;
     }
     for (var r = 0; r < oh; r++) {
       var sy = r + y0 - 1, s = splits[0][1];
       splits.forEach(function (sp) { if (sy >= sp[0]) s = sp[1]; });
-      splitRow[r] = s - y0 + 1;
+      splitRow[r] = s - y0 + O;
     }
 
     var out = document.createElement("canvas");
@@ -86,16 +89,14 @@
     for (var yy = 0; yy < oh; yy++) for (var xx = 0; xx < ow; xx++) {
       var i = yy * ow + xx;
       if (glyph[i]) {
-        var lit = yy === 0 || !glyph[i - ow];
-        var sr = splitRow[yy];
-        var lower = yy > sr || (yy === sr && (xx + yy) % 2 === 0);   /* checker dither on the seam, like old game type */
-        put(i, lit ? C.hi : lower ? C.face2 : C.face);
+        /* two clean tones (upper face, lower face): no lit edge or dither seam, they made thin Devanagari strokes noisy */
+        put(i, yy > splitRow[yy] ? C.face2 : C.face);
       } else if (body[i]) {
         put(i, C.side);
       } else {
-        /* outline: any empty pixel touching the letters (8 neighbours) */
+        /* outline: any empty pixel within O pixels of the letters */
         var edge = false;
-        for (var ny = -1; ny <= 1 && !edge; ny++) for (var nx = -1; nx <= 1; nx++) {
+        for (var ny = -O; ny <= O && !edge; ny++) for (var nx = -O; nx <= O; nx++) {
           var X = xx + nx, Y = yy + ny;
           if (X >= 0 && Y >= 0 && X < ow && Y < oh && body[Y * ow + X]) { edge = true; break; }
         }
@@ -103,7 +104,27 @@
       }
     }
     o.putImageData(img, 0, 0);
-    var final = out;   /* the box has a spare pixel on every side, so the outline always fits */
+
+    /* optional shine (data-px-shine): every few seconds a white band of light sweeps across the letters
+       in pixel steps, like a game title screen. Only the letter faces light up; outline and 3D side stay. */
+    if (el.hasAttribute("data-px-shine") && !REDUCE) {
+      var base = new Uint8ClampedArray(px), BAND = Math.max(3, Math.round(G / 6)), STEP = 2;
+      var span = ow + oh, pos = -BAND, wait = 0;
+      clearInterval(el._pxShine);
+      el._pxShine = setInterval(function () {
+        if (document.hidden) return;
+        if (wait > 0) { wait--; return; }
+        px.set(base);
+        for (var sy2 = 0; sy2 < oh; sy2++) for (var sx2 = 0; sx2 < ow; sx2++) {
+          var k = sy2 * ow + sx2, t = sx2 + sy2 * 0.6 - pos;
+          if (glyph[k] && t >= 0 && t < BAND) { px[k * 4] = 255; px[k * 4 + 1] = 255; px[k * 4 + 2] = 255; }
+        }
+        o.putImageData(img, 0, 0);
+        pos += STEP;
+        if (pos > span) { pos = -BAND; wait = 40; px.set(base); o.putImageData(img, 0, 0); }   /* ~3 s pause */
+      }, 70);
+    }
+    var final = out;   /* the box has O spare pixels on every side, so the outline always fits */
     final.className = "px-type__art";
     final.setAttribute("aria-hidden", "true");
     final.style.width = Math.round(final.width * cell) + "px";
