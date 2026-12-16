@@ -19,6 +19,8 @@
   --sb-gap: 18px;
   --sb-pad: 28px;
   --sb-display: 'Yatra One', 'Noto Sans Devanagari', serif;
+  --sb-deal-hi: #1d3b70;       /* top glow of the headline deal */
+  --sb-deep: 8, 18, 42;        /* r, g, b of the darkest shade (tile fades, stuck chip bar) */
   color: var(--sb-text);
 }
 .sb *, .sb *::before, .sb *::after { box-sizing: border-box; }
@@ -50,7 +52,7 @@
 /* the headline deal */
 .sb-deal {
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  padding: 32px 24px; background: radial-gradient(120% 90% at 50% 0%, #1d3b70 0%, var(--sb-navy) 60%);
+  padding: 32px 24px; background: radial-gradient(120% 90% at 50% 0%, var(--sb-deal-hi) 0%, var(--sb-navy) 60%);
   border: 2px solid rgba(255, 210, 122, 0.6); overflow: hidden;
 }
 .sb-deal__star { width: 46px; height: 42px; margin-bottom: 6px; }
@@ -142,7 +144,7 @@
 .sb-card[hidden] { display: none; }
 .sb-card__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--sb-navy); }
 .sb-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.sb-card__media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(180deg, transparent, rgba(10, 22, 48, 0.85)); pointer-events: none; }
+.sb-card__media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(180deg, transparent, rgba(var(--sb-deep), 0.85)); pointer-events: none; }
 .sb-card__tag {
   position: absolute; z-index: 1; top: 12px; left: 12px; padding: 5px 11px 5px 10px; border-radius: 6px 999px 999px 6px;
   font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; color: #fff; background: var(--sb-red);
@@ -201,7 +203,7 @@
 }
 
 /* ================= phones: app-like layout ================= */
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   .sb { --sb-gap: 12px; --sb-pad: 16px; }
   .sb-offers { margin-top: 28px; }
   .sb-offers .sb-wrap { gap: 14px; }
@@ -259,7 +261,7 @@
   }
   .sb-chips::-webkit-scrollbar { display: none; }
   .sb-chips.is-stuck {
-    background: rgba(8, 18, 42, 0.86); border-bottom-color: var(--sb-line-soft); box-shadow: 0 8px 20px rgba(4, 10, 26, 0.45);
+    background: rgba(var(--sb-deep), 0.86); border-bottom-color: var(--sb-line-soft); box-shadow: 0 8px 20px rgba(4, 10, 26, 0.45);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   }
   .sb-chip { flex: none; padding: 9px 16px; }
@@ -271,7 +273,7 @@
   .sb-card .sb-card__media,
   .sb-grid.is-filtered .sb-card--feature .sb-card__media { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; height: 100%; }
   .sb-card__media img { object-position: var(--fx, 50%) var(--fy, 50%); }
-  .sb-card .sb-card__media::after { height: 72%; background: linear-gradient(180deg, transparent, rgba(8, 18, 42, 0.55) 45%, rgba(8, 18, 42, 0.95)); }
+  .sb-card .sb-card__media::after { height: 72%; background: linear-gradient(180deg, transparent, rgba(var(--sb-deep), 0.55) 45%, rgba(var(--sb-deep), 0.95)); }
   .sb-card .sb-card__body,
   .sb-grid.is-filtered .sb-card--feature .sb-card__body {
     position: absolute; inset: auto 0 0 0; padding: 12px;
@@ -295,6 +297,6 @@
 
   .sb-end { height: 40px; }
 }
-@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   .sb-chips, .sb-card { transition: none; }
 }

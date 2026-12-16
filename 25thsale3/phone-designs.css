@@ -1,0 +1,209 @@
+/* The master phone layout (/25thsale3/) for the other designs: zine (/25thsale/), storybook (/25thsale2/), pixel (/25thsale4/).
+   Only the layout is copied; each design keeps its own colours, lettering and artwork.
+   Phones = every width up to 767px. Tablets and desktop (768px+) keep each design's own layout.
+   Load after the design's own stylesheets (../25thsale/set3.css, and pixel.css) and after sections.css + phone.css. */
+
+/* ---- which sections show where: the master's sections (.sb) on phones, the design's own boxes and cards from 768px ---- */
+.sb { display: none; }
+@media (max-width: 767px) {
+  .sb { display: block; }
+  .kt3-top .xm-offers, .xm-divider, .card-grid { display: none !important; }
+}
+
+/* =====================================================================
+   Hero, phones: exactly the first screen (full height above the bottom tab bar, as on the master).
+   Brand lockup top left, the headline in the band under it, the scene in the middle, the button in the band below.
+   The pictures here are square stills (the master's is a tall video), so the scene sits whole in the middle and a
+   blurred, darkened copy of it fills the screen behind, so the hero still reads as one full-bleed picture.
+   ===================================================================== */
+@media (max-width: 767px) {
+  html[class*="style-"] .kt3-top .hero {
+    display: flex; flex-direction: column; align-items: stretch;
+    height: calc(100vh - var(--tabbar-h, 64px)); height: calc(100svh - var(--tabbar-h, 64px));
+    min-height: max(125vw, 480px);   /* short screens and phones held sideways: taller than the screen, never squashed */
+    padding: calc(74px + env(safe-area-inset-top)) 0 20px;   /* top: clears the brand lockup */
+    isolation: isolate;
+  }
+  /* backdrop: the same picture, blurred; a shade at the top keeps the brand and headline readable */
+  html.style-zine .kt3-top .hero::before,
+  html.style-storybook .kt3-top .hero::before {
+    content: ""; position: absolute; z-index: -2; inset: -40px;
+    background: center 60% / cover no-repeat;
+    filter: blur(22px) saturate(1.15) brightness(0.55);
+  }
+  html.style-zine .kt3-top .hero::before { background-image: url("../25thsale/assets/hero/zine-mobile.jpg?v=2"); }
+  html.style-storybook .kt3-top .hero::before { background-image: url("../25thsale/assets/hero/storybook-mobile.jpg?v=2"); }
+  html.style-zine .kt3-top .hero::after,
+  html.style-storybook .kt3-top .hero::after {
+    content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(var(--ph-shade), 0.85) 0%, rgba(var(--ph-shade), 0.35) 32%, rgba(var(--ph-shade), 0) 55%, rgba(var(--ph-shade), 0.55) 100%);
+  }
+  html.style-zine { --ph-shade: 42, 4, 10; --ph-ratio: 686 / 666; }
+  html.style-storybook { --ph-shade: 8, 18, 42; --ph-ratio: 686 / 666; }
+  html.style-pixel { --ph-ratio: 220 / 211; }   /* pixel: the scene's top and bottom are dithered into the page's pixel sky, so no backdrop */
+  html.style-zine .kt3-top .hero { background: #3a060d; }
+  html.style-storybook .kt3-top .hero { background: #0f1f3d; }
+
+  /* headline band */
+  html[class*="style-"] .kt3-top .hero .xm-hero-copy {
+    order: 1; flex: none; position: relative; inset: auto; z-index: 2; width: auto; margin: 0; padding: 0 5cqw;
+    align-items: center; text-align: center; background: none;
+  }
+  /* the scene: as big as the space between the two bands allows, centred, edges softened into the backdrop */
+  html[class*="style-"] .kt3-top .hero picture {
+    order: 2; flex: 1 1 0; min-height: 0; width: 100%; margin: 4vw 0;
+    display: flex; align-items: center; justify-content: center;
+    container-type: size;
+  }
+  html[class*="style-"] .kt3-top .hero .hero-img {
+    width: min(100cqw, 100cqh * var(--ph-ratio)); max-width: none; height: auto; aspect-ratio: var(--ph-ratio); object-fit: cover;
+  }
+  html.style-zine .kt3-top .hero .hero-img,
+  html.style-storybook .kt3-top .hero .hero-img {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 84%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 84%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+            mask-composite: intersect;
+  }
+  /* button band (each design keeps its own button look) */
+  html[class*="style-"] .kt3-top .hero .xm-cta {
+    order: 3; flex: none; position: relative; left: auto; right: auto; top: auto; z-index: 3;
+    width: auto; height: auto; max-width: max-content; margin: 0 auto; padding: 3cqw 9cqw; font-size: 5cqw;
+  }
+
+  /* ---- headline sizes per design: one compact block, like the master's ---- */
+  /* storybook: gold Yatra One title on one line, red offer pill, white dates (the master's own treatment) */
+  html.style-storybook .xm-hero-copy__title { font-size: 9.5cqw; white-space: nowrap; text-shadow: 0 2px 0 #8f1a14, 0 4px 18px rgba(4, 10, 26, 0.75); }
+  html.style-storybook .xm-hero-copy__offer { margin-top: 3.5cqw; padding: 1.2cqw 4.2cqw; font-size: 4.4cqw; }
+  html.style-storybook .xm-hero-copy__dates { margin-top: 3cqw; font-size: 4cqw; font-weight: 600; color: #fff; text-shadow: 0 1px 10px rgba(4, 10, 26, 0.9); }
+
+  /* zine: the aged paper labels, smaller and closer together */
+  html.style-zine .kt3-top .hero .xm-hero-copy { gap: 2.6cqw; }
+  html.style-zine .xm-hero-copy__title,
+  html.style-zine .xm-hero-copy__offer { width: auto; }
+  /* the labels sit in the column: drop the desktop offsets (top/right) that set3.css gives them */
+  html.style-zine .kt3-top .hero .xm-hero-copy > * { inset: auto; }
+  /* "किताबों पर 40% तक की छूट" on one line */
+  html.style-zine .xm-hero-copy__offer { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 0.3em; }
+  html.style-zine .xm-hero-copy__offer b { margin: 0; }
+  html.style-zine .xm-hero-copy__title { font-size: 8cqw; white-space: nowrap; padding: 2.2cqw 5cqw 2.6cqw; }
+  html.style-zine .xm-hero-copy__offer { font-size: 4.4cqw; padding: 1.8cqw 5cqw 2.2cqw; }
+  html.style-zine .xm-hero-copy__offer b { font-size: 1.5em; }
+  html.style-zine .xm-hero-copy__dates { font-size: 3.8cqw; padding: 1.4cqw 4cqw 1.8cqw; }
+  html.style-zine .kt3-top .hero .xm-cta { padding: 2.6cqw 8cqw; border-width: 0.8cqw; }
+
+  /* pixel: the pixel-lettered title over two lines, cream offer box, red dates box */
+  html.style-pixel .kt3-top .hero .xm-hero-copy { row-gap: 3cqw; }
+  html.style-pixel .xm-hero-copy__title { font-size: 9cqw; }
+  html.style-pixel .xm-hero-copy__offer { font-size: 4.2cqw; padding: 2cqw 5cqw 2.4cqw; }
+  html.style-pixel .xm-hero-copy__dates { font-size: 3.8cqw; padding: 1.6cqw 4.5cqw 1.9cqw; }
+  html.style-pixel .kt3-top .hero .hero-img { image-rendering: pixelated; }
+  /* the PNG's bottom edge is dithered into the sky; its top edge is cut straight, so dither it here to match:
+     a mask on the picture's own art-pixel grid (220 x 211 cells). The top 24 rows go 1 in 4 cells, then every
+     other cell, then 3 in 4 (8 rows each, ordered dither), then the picture is solid. The sky shows through the gaps. */
+  html.style-pixel .kt3-top .hero .hero-img {
+    --px-fade: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 24' preserveAspectRatio='none' shape-rendering='crispEdges'><defs><pattern id='a' width='2' height='2' patternUnits='userSpaceOnUse'><rect width='1' height='1'/></pattern><pattern id='b' width='2' height='2' patternUnits='userSpaceOnUse'><rect width='1' height='1'/><rect x='1' y='1' width='1' height='1'/></pattern><pattern id='c' width='2' height='2' patternUnits='userSpaceOnUse'><rect width='2' height='1'/><rect y='1' width='1' height='1'/></pattern></defs><rect width='220' height='8' fill='url(%23a)'/><rect y='8' width='220' height='8' fill='url(%23b)'/><rect y='16' width='220' height='8' fill='url(%23c)'/></svg>");
+    -webkit-mask: var(--px-fade) top / 100% 11.375% no-repeat, linear-gradient(transparent 11.375%, #000 11.375%);
+            mask: var(--px-fade) top / 100% 11.375% no-repeat, linear-gradient(transparent 11.375%, #000 11.375%);
+  }
+  html.style-pixel .kt3-top .hero .xm-cta { padding: 3cqw 8cqw; }
+}
+
+/* =====================================================================
+   The master's sections (sections.css) in each design's colours. Storybook is the master's own palette.
+   ===================================================================== */
+
+/* ---- ZINE: dark maroon, cream paper, Christmas red, hard print shadows, extra-bold Noto Sans Devanagari ---- */
+html.style-zine .sb {
+  --sb-navy: #4a0811;
+  --sb-deal-hi: #7a0f1c;
+  --sb-panel: rgba(42, 4, 10, 0.78);
+  --sb-line: rgba(243, 230, 200, 0.55);
+  --sb-line-soft: rgba(243, 230, 200, 0.22);
+  --sb-gold: #f3e6c8;
+  --sb-gold-deep: #e2c98f;
+  --sb-red: #b3121f;
+  --sb-muted: #ead9bd;
+  --sb-ink: #2a0308;
+  --sb-shadow: 6px 6px 0 rgba(20, 2, 5, 0.55);
+  --sb-radius: 6px;
+  --sb-display: 'Noto Sans Devanagari', 'Google Sans Flex', sans-serif;
+  --sb-deep: 34, 3, 10;
+}
+html.style-zine .sb-h2,
+html.style-zine .sb-col__title,
+html.style-zine .sb-card__title { font-weight: 800; }
+html.style-zine .sb-col__title { text-shadow: 3px 3px 0 rgba(20, 2, 5, 0.7); }
+html.style-zine .sb-btn {
+  color: #f3e6c8; background: #9c0f19; border: 2px solid #f3e6c8; border-radius: 4px;
+  box-shadow: 4px 4px 0 rgba(20, 2, 5, 0.6);
+}
+html.style-zine .sb-tier { border-radius: 4px; }
+html.style-zine .sb-tier__flag { border-radius: 3px; }
+html.style-zine .sb-tier.is-unlocked { box-shadow: 0 0 0 1px var(--sb-gold), 5px 5px 0 rgba(20, 2, 5, 0.55); }
+html.style-zine .sb-card__tag { border-radius: 3px; box-shadow: 3px 3px 0 rgba(20, 2, 5, 0.55); }
+
+/* ---- PIXEL: night-violet panels with pixel outlines, square corners, gold and cream, buttons that press down ---- */
+html.style-pixel .sb {
+  --sb-navy: #2a1458;
+  --sb-deal-hi: #43207f;
+  --sb-panel: #1f0f45;
+  --sb-line: var(--pk-violet);
+  --sb-line-soft: rgba(198, 162, 255, 0.35);
+  --sb-gold: var(--pk-gold);
+  --sb-gold-deep: #f0a830;
+  --sb-red: var(--pk-red);
+  --sb-text: var(--pk-cream);
+  --sb-muted: #e6d9ff;
+  --sb-ink: var(--pk-ink);
+  --sb-shadow: var(--px-outline), var(--px-drop);
+  --sb-radius: 0;
+  --sb-display: var(--pk-hi-font);
+  --sb-deep: 22, 10, 51;
+}
+html.style-pixel .sb,
+html.style-pixel .sb * { border-radius: 0 !important; }
+html.style-pixel .sb-panel,
+html.style-pixel .sb-card { border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 2px var(--pk-violet), var(--px-outline), var(--px-drop); }
+html.style-pixel .sb-h2,
+html.style-pixel .sb-col__title,
+html.style-pixel .sb-card__title { font-weight: 800; text-shadow: 3px 3px 0 var(--pk-ink); }
+html.style-pixel .sb-col__title { color: var(--pk-cream); }
+html.style-pixel .sb-deal__pct span,
+html.style-pixel .sb-deal__pct small,
+html.style-pixel .sb-tier__amount,
+html.style-pixel .sb-tier__pill,
+html.style-pixel .sb-card__tag,
+html.style-pixel .sb-progress__tick span,
+html.style-pixel .sb-deal__left { font-family: var(--pk-px-font); font-weight: 400; letter-spacing: 0; }
+html.style-pixel .sb-deal__pct { text-shadow: var(--px) var(--px) 0 var(--pk-ink); }
+html.style-pixel .sb-btn,
+html.style-pixel .sb-chip[aria-pressed="true"] {
+  color: var(--pk-cream); background: var(--pk-red); border: 0;
+  box-shadow: inset 0 var(--px) 0 0 rgba(255, 255, 255, 0.35), inset 0 calc(-1 * var(--px)) 0 0 var(--pk-red-dark), var(--px-outline);
+}
+html.style-pixel .sb-btn:active { transform: translate(var(--px), var(--px)); }
+html.style-pixel .sb-chip { border: 0; box-shadow: inset 0 0 0 2px var(--pk-violet); background: #2a1458; color: var(--pk-cream); }
+html.style-pixel .sb-tier { border: 0; background: #2a1458; box-shadow: inset 0 0 0 2px rgba(198, 162, 255, 0.45); }
+html.style-pixel .sb-tier--top { box-shadow: inset 0 0 0 2px var(--pk-violet); }
+html.style-pixel .sb-tier.is-unlocked { background: #3d1f7a; box-shadow: 0 0 0 var(--px) var(--pk-ink), 0 0 0 calc(2 * var(--px)) var(--pk-gold); }
+html.style-pixel .sb-tier__perks li::before {
+  content: ""; top: 0.45em; width: 0.5em; height: 0.5em; background: var(--pk-red); box-shadow: 0.12em 0.12em 0 0 var(--pk-ink);
+}
+html.style-pixel .sb-card__media img { image-rendering: pixelated; }
+html.style-pixel .sb-card__tag { box-shadow: 0 0 0 2px var(--pk-ink); }
+html.style-pixel .sb-deal__left i { animation: pxBlink 1.2s steps(1, end) infinite; background: var(--pk-gold); box-shadow: none; }
+@media (max-width: 767px) {
+  /* Press Start 2P is wide (about 1em a character), so its numbers run smaller */
+  html.style-pixel .sb-deal__pct span { font-size: 2.6rem; }
+  html.style-pixel .sb-deal__pct small { font-size: 1rem; margin-top: 0; }
+  html.style-pixel .sb-deal__left { font-size: 0.6rem; line-height: 1.6; }
+  html.style-pixel .sb-tier__amount { font-size: 1rem; }
+  html.style-pixel .sb-tier__pill,
+  html.style-pixel .sb-card__tag { font-size: 0.6rem; line-height: 1.6; }
+  html.style-pixel .sb-progress__tick span { font-size: 0.55rem; }
+  html.style-pixel .sb-chips.is-stuck { box-shadow: 0 var(--px) 0 0 var(--pk-violet), 0 calc(2 * var(--px)) 0 0 var(--pk-ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.style-pixel .sb-deal__left i { animation: none; }
+}

@@ -1,0 +1,24 @@
+/* Phone shell shared by every design of the sale; the master phone layout is /25thsale3/.
+   Phones = every width up to 767px. From 768px (tablets) the pages switch to the header + tablet layout. */
+@media (max-width: 767px) {
+  /* brand lockup, top left of the hero: emblem in a white disc (its own red-on-white colours), then the wordmark in white */
+  .v3-brand {
+    display: flex; position: absolute; z-index: 4; top: calc(16px + env(safe-area-inset-top)); left: 16px;
+    align-items: center; gap: 10px; text-decoration: none;
+    filter: drop-shadow(0 2px 8px rgba(4, 10, 26, 0.6));
+  }
+  .v3-brand__mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; flex: none; }
+  .v3-brand__mark img { display: block; width: 34px; height: auto; }
+  .v3-brand__word { display: block; height: 17px; width: auto; }
+  .v3-brand:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 999px; }
+
+  /* bottom bar: 4 tabs, the logo/Home tab is dropped (the brand now sits in the hero) */
+  .mobile-tab--home { display: none !important; }
+
+  /* the cursor glow (../kt/glow.js, mouse devices only) wraps the hero picture; in a narrow desktop window
+     the wrapper must not break the full-screen hero, so it steps aside */
+  .kt3-top .hero .glow-frame,
+  .kt3-top .hero .glow-frame__clip { display: contents; }
+  .kt3-top .hero .glow-frame__glow { display: none; }
+}
+@media (min-width: 768px) { .v3-brand { display: none; } }  /* tablets/desktop keep the header logo */

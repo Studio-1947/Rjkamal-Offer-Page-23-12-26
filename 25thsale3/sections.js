@@ -9,7 +9,10 @@
 (function () {
   var STYLE = window.RK_XMAS_STYLE || "storybook";
   var BASE = window.RK_XMAS_BASE || "../25thsale/";
-  function art(n) { return BASE + "assets/cards/" + STYLE + "-" + n + ".jpg?v=1"; }
+  var grid = document.getElementById("sbGrid");
+  /* the other designs reuse these sections on phones with their own artwork: data-art="path/name-{n}.png" on #sbGrid */
+  var ART = grid && grid.getAttribute("data-art");
+  function art(n) { return ART ? ART.replace("{n}", n) : BASE + "assets/cards/" + STYLE + "-" + n + ".jpg?v=1"; }
 
   /* Kitabon Wale Santa 2026: the 9 product-discount groups, with Christmas names; "cat" is the real group name */
   var CARDS = [
@@ -26,6 +29,8 @@
   /* focal point of each storybook picture [x%, y%] (from ../kt/card-focus.js, "Set 2 + Set 3 artwork"):
      phones crop the tiles to portrait, centred on these */
   var FOCAL = [[46, 55], [55, 45], [46, 48], [50, 50], [56, 68], [72, 55], [50, 45], [60, 46], [55, 44]];
+  /* other artwork: data-focal="center" on #sbGrid crops every tile around the middle of its picture */
+  if (ART && grid.getAttribute("data-focal") === "center") FOCAL = FOCAL.map(function () { return [50, 50]; });
   /* catalogue each tile opens, by position (as in ../kt/cards-link.js) */
   var SLUGS = ["khud-se-judein", "mitti-se-judein", "vicharon-se-judein", "bhasha-se-judein", "sawalon-se-dudein",
     "yatraon-se-judein", "virasat-se-judein", "nai-kalam-se-judein", "geeton-se-judein"];
@@ -37,9 +42,9 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ---------- collections grid ---------- */
-  var grid = document.getElementById("sbGrid");
   var empty = null;
   if (grid) {
+    var shown = grid.offsetParent !== null;  /* hidden (other designs on tablets/desktop): every picture waits, lazily */
     CARDS.forEach(function (c, i) {
       var a = document.createElement("a");
       a.className = "sb-card sb-reveal" + (i === 0 ? " sb-card--feature" : "");
@@ -47,7 +52,7 @@
       a.setAttribute("data-off", c.off);
       a.style.setProperty("--d", (i % 4) * 0.06 + "s");
       a.innerHTML =
-        '<span class="sb-card__media"><img src="' + art(i + 1) + '" alt="" width="900" height="675"' + (i > 1 ? ' loading="lazy"' : "") +
+        '<span class="sb-card__media"><img src="' + art(i + 1) + '" alt="" width="900" height="675"' + (i > 1 || !shown ? ' loading="lazy"' : "") +
           ' style="--fx:' + FOCAL[i][0] + "%;--fy:" + FOCAL[i][1] + '%"></span>' +
         '<span class="sb-card__tag">' + c.off + "% OFF</span>" +
         '<div class="sb-card__body">' +
@@ -141,7 +146,7 @@
     var S = window.RKStore; if (!S) return;
     var p = prices(), inCart = S.counts();
     picked(p).forEach(function (id) { if (!inCart[id]) S.addToCart(id); });
-    if (S.openCart) S.openCart(window.matchMedia("(max-width: 720px)").matches);
+    if (S.openCart) S.openCart(window.matchMedia("(max-width: 767px)").matches);
   });
   document.addEventListener("rk-store", renderLadder);
   window.addEventListener("storage", renderLadder);

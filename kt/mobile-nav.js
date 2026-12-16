@@ -42,7 +42,7 @@
 
   /* phones: the navbar tucks away as soon as the page scrolls, freeing up the screen; it comes back at the very top */
   (function () {
-    var phoneQ = window.matchMedia("(max-width: 720px)");
+    var phoneQ = window.matchMedia("(max-width: 767px)");
     function onScroll() {
       if (!phoneQ.matches) { header.classList.remove("nav-hidden"); return; }
       if (header.classList.contains("menu-open") || header.classList.contains("search-open")) return;
@@ -428,7 +428,7 @@
   panel.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
 
   /* ---- search: tap the icon to expand, blur / Escape / outside tap to collapse ---- */
-  var mq = window.matchMedia("(max-width: 720px)");
+  var mq = window.matchMedia("(max-width: 767px)");
   function setSearch(open) {
     header.classList.toggle("search-open", open);
     search.classList.toggle("open", open);

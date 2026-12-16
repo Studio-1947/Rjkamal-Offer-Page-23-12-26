@@ -33,7 +33,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kt/styles.css?v=b25"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="set3.css?v=81">
+<link rel="stylesheet" href="../kt/styles.css?v=b26"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="set3.css?v=82"><link rel="stylesheet" href="../25thsale3/sections.css?v=5"><link rel="stylesheet" href="../25thsale3/phone.css?v=1"><link rel="stylesheet" href="../25thsale3/phone-designs.css?v=2">
 </head>
 <body>
 
@@ -113,6 +113,11 @@
       <source media="(max-width: 980px)" id="heroSrcPhone">
       <img class="hero-img" id="heroImg" alt="किताबों वाले सांता, 24 दिसंबर से 4 जनवरी, किताबों पर 40% तक की छूट, ₹499 से ऊपर मुफ़्त डिलीवरी">
     </picture>
+    <!-- phones: brand lockup at the top left of the hero (emblem, then wordmark), as on the master design (/25thsale3/) -->
+    <a class="v3-brand" href="https://rkpoffers.vercel.app/home/" aria-label="Rajkamal Prakashan Samuh — home">
+      <span class="v3-brand__mark"><img src="../25thsale3/assets/logo-mark.svg" alt="" width="1774" height="1803"></span>
+      <img class="v3-brand__word" src="../25thsale3/assets/logo-wordmark-white.svg" alt="" width="3065" height="370">
+    </a>
     <!-- rough edge for the aged paper boxes (displaces only the box background, never the text) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <filter id="xmRough" x="-5%" y="-5%" width="110%" height="110%">
@@ -189,6 +194,95 @@
     </ul>
   </div>
 </section>
+</div>
+
+<!-- phones (up to 767px): the master design's sections (/25thsale3/: sections.css, sections.js, phone-designs.css),
+     in this design's colours. Tablets and desktop show this design's own offer boxes and cards below instead. -->
+<div class="sb">
+  <!-- 1. offer ladder: the headline deal + spend tiers with live progress from the visitor's picks -->
+  <section class="sb-offers" aria-labelledby="sbOffersTitle">
+    <div class="sb-wrap">
+      <div class="sb-panel sb-deal sb-reveal">
+        <svg class="sb-deal__star" viewBox="0 0 64 58" aria-hidden="true">
+          <path class="xstar" d="M32 3l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 41.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z"/>
+          <path class="xstar-spark" d="M8 4l1.3 3.2 3.2 1.3-3.2 1.3L8 13l-1.3-3.2-3.2-1.3 3.2-1.3z"/>
+          <path class="xstar-spark" d="M57 38l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>
+        </svg>
+        <p class="sb-deal__label">किताबों पर</p>
+        <p class="sb-deal__pct"><span id="sbOfferNum" data-to="40">40</span><small>%</small></p>
+        <p class="sb-deal__sub">तक की छूट</p>
+        <p class="sb-deal__dates">24 दिसंबर से 4 जनवरी</p>
+        <p class="sb-deal__left"><i aria-hidden="true"></i><b id="sbSaleLeft">&nbsp;</b></p>
+        <a class="sb-btn" href="#sbCollections">किताबें देखें <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="sb-panel sb-ladder sb-reveal" style="--d:0.08s">
+        <div class="sb-ladder__head">
+          <div>
+            <h2 class="sb-h2" id="sbOffersTitle">ज़्यादा किताबें, ज़्यादा छूट</h2>
+            <p class="sb-ladder__hint" id="sbHint" aria-live="polite">Add books worth <b>₹2,000</b> to unlock Extra 3% off.</p>
+          </div>
+          <button type="button" class="sb-btn" id="sbAvail" hidden>Avail this offer</button>
+        </div>
+        <div class="sb-progress" aria-hidden="true">
+          <div class="sb-progress__bar"><span class="sb-progress__fill" id="sbFill"></span></div>
+          <span class="sb-progress__tick" style="--at:40%"><i></i><span>₹2,000</span></span>
+          <span class="sb-progress__tick" style="--at:60%"><i></i><span>₹3,000</span></span>
+          <span class="sb-progress__tick" style="--at:100%"><i></i><span>₹5,000</span></span>
+        </div>
+        <ol class="sb-tiers">
+        <li class="sb-tier">
+          <div class="sb-tier__head"><svg class="xmas-tree sb-tier__icon" viewBox="0 0 64 76" width="26" height="31" aria-hidden="true"><path class="xt-leaf" d="M32 13 19 32h6L13 49h8L8 66h48L43 49h8L39 32h6z"/><rect class="xt-trunk" x="27" y="66" width="10" height="8" rx="1.5"/><path class="xt-star" d="M32 1l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/><circle class="xt-light xt-light-1" cx="29" cy="28" r="2.1"/><circle class="xt-light xt-light-2" cx="37" cy="40" r="2.1"/><circle class="xt-light xt-light-3" cx="23" cy="45" r="2.1"/><circle class="xt-light xt-light-4" cx="41" cy="56" r="2.1"/><circle class="xt-light xt-light-5" cx="22" cy="60" r="2.1"/></svg><div class="sb-tier__amount">₹2,000<span>+</span></div></div>
+          <span class="sb-tier__pill">Extra 3% off</span>
+          <ul class="sb-tier__perks">
+            <li>संविधान थैला</li>
+            <li>बुकमार्क</li>
+            <li>पॉकेट कैलेंडर</li>
+          </ul>
+          <span class="sb-tier__done">✓ Unlocked</span>
+        </li>
+        <li class="sb-tier">
+          <div class="sb-tier__head"><svg class="xmas-tree sb-tier__icon" viewBox="0 0 64 76" width="26" height="31" aria-hidden="true"><path class="xt-leaf" d="M32 13 19 32h6L13 49h8L8 66h48L43 49h8L39 32h6z"/><rect class="xt-trunk" x="27" y="66" width="10" height="8" rx="1.5"/><path class="xt-star" d="M32 1l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/><circle class="xt-light xt-light-1" cx="29" cy="28" r="2.1"/><circle class="xt-light xt-light-2" cx="37" cy="40" r="2.1"/><circle class="xt-light xt-light-3" cx="23" cy="45" r="2.1"/><circle class="xt-light xt-light-4" cx="41" cy="56" r="2.1"/><circle class="xt-light xt-light-5" cx="22" cy="60" r="2.1"/></svg><div class="sb-tier__amount">₹3,000<span>+</span></div></div>
+          <span class="sb-tier__pill">Extra 5% off</span>
+          <ul class="sb-tier__perks">
+            <li>माटी पत्रिका फ्री</li>
+            <li>संविधान थैला + बुकमार्क</li>
+            <li>पॉकेट कैलेंडर</li>
+          </ul>
+          <span class="sb-tier__done">✓ Unlocked</span>
+        </li>
+        <li class="sb-tier sb-tier--top">
+          <span class="sb-tier__flag">सबसे ज़्यादा बचत</span>
+          <div class="sb-tier__head"><svg class="xmas-tree sb-tier__icon" viewBox="0 0 64 76" width="26" height="31" aria-hidden="true"><path class="xt-leaf" d="M32 13 19 32h6L13 49h8L8 66h48L43 49h8L39 32h6z"/><rect class="xt-trunk" x="27" y="66" width="10" height="8" rx="1.5"/><path class="xt-star" d="M32 1l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/><circle class="xt-light xt-light-1" cx="29" cy="28" r="2.1"/><circle class="xt-light xt-light-2" cx="37" cy="40" r="2.1"/><circle class="xt-light xt-light-3" cx="23" cy="45" r="2.1"/><circle class="xt-light xt-light-4" cx="41" cy="56" r="2.1"/><circle class="xt-light xt-light-5" cx="22" cy="60" r="2.1"/></svg><div class="sb-tier__amount">₹5,000<span>+</span></div></div>
+          <span class="sb-tier__pill">Extra 7% off</span>
+          <ul class="sb-tier__perks">
+            <li>माटी पत्रिका फ्री + संविधान थैला</li>
+            <li>बुकमार्क + पेंसिल + Notepad + पॉकेट कैलेंडर</li>
+            <li>One Year Prime Membership</li>
+          </ul>
+          <span class="sb-tier__done">✓ Unlocked</span>
+        </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 + 3. the 9 collections: header with discount filter, then a bento grid (Santa's pick is the big tile) -->
+  <section class="sb-collections" id="sbCollections" aria-labelledby="sbColTitle">
+    <div class="sb-wrap">
+      <header class="sb-col__head sb-reveal">
+        <div class="sb-col__ornament" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M24 3v42M5.8 13.5l36.4 21M5.8 34.5l36.4-21"/><path d="M24 3l-5 5M24 3l5 5M24 45l-5-5M24 45l5-5"/><circle cx="24" cy="24" r="3.2"/></g></svg>
+          <span></span>
+        </div>
+        <h2 class="sb-col__title" id="sbColTitle">साथ जुड़ें, साथ पढ़ें</h2>
+        <p class="sb-col__sub">9 संग्रह, हर संग्रह पर 20% से 35% तक की छूट</p>
+      </header>
+      <div class="sb-chips" id="sbChips" role="group" aria-label="छूट के हिसाब से संग्रह चुनें"></div>
+      <div class="sb-grid" id="sbGrid" data-art="assets/cards/zine-{n}.jpg?v=1" data-focal="center"></div>
+    </div>
+  </section>
+  <div class="sb-end" aria-hidden="true"></div>
 </div>
 
 <!-- divider between the offers and the 9 sections: a line of snowflakes -->
@@ -428,7 +522,7 @@
 <script>
   (function () {
     var btn = document.querySelector(".scroll-top");
-    var phone = window.matchMedia("(max-width: 720px)");
+    var phone = window.matchMedia("(max-width: 767px)");
     var toggle = function () {
       /* laptops: after the first scroll. Phones: only once you reach the very end of the footer */
       var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
@@ -496,35 +590,38 @@
     var DAY = 86400000;
     var start = new Date(2026, 11, 24), end = new Date(2027, 0, 4);
     var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var leftEl = document.getElementById("saleLeft");
-    if (leftEl) {
+    /* the design's own offer box (tablets/desktop) and the phone coupon (.sb) both show the days left and count up */
+    ["saleLeft", "sbSaleLeft"].forEach(function (id) {
+      var leftEl = document.getElementById(id);
+      if (!leftEl) return;
       var txt;
       if (today < start) { var n = Math.round((start - today) / DAY); txt = n === 1 ? "Starts tomorrow" : "Starts in " + n + " days"; }
       else if (today <= end) { var d = Math.round((end - today) / DAY); txt = d === 0 ? "Last day" : d + (d === 1 ? " day left" : " days left"); }
       else txt = "Offer ended";
       leftEl.textContent = txt;
-    }
+    });
     /* 40% counts up when the card scrolls into view */
-    var num = document.getElementById("offerNum");
-    if (!num) return;
-    var to = +num.getAttribute("data-to") || 40;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    num.textContent = "0";
-    var ran = false;
-    function run() {
-      if (ran) return; ran = true;
-      var t0 = performance.now(), dur = 1800;
-      (function step(t) {
-        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-        num.textContent = Math.round(to * e);
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
+    ["offerNum", "sbOfferNum"].forEach(function (id) { var el = document.getElementById(id); if (el) countUp(el); });
+    function countUp(num) {
+      var to = +num.getAttribute("data-to") || 40;
+      num.textContent = "0";
+      var ran = false;
+      function run() {
+        if (ran) return; ran = true;
+        var t0 = performance.now(), dur = 1800;
+        (function step(t) {
+          var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          num.textContent = Math.round(to * e);
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(); io.disconnect(); } }); }, { threshold: 0.4 });
+      io.observe(num);
     }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(); io.disconnect(); } }); }, { threshold: 0.4 });
-    io.observe(num);
   })();
 </script>
-<script src="../kt/mobile-nav.js?v=23"></script>
+<script src="../kt/mobile-nav.js?v=24"></script>
 <script>
   /* the side arrows belong to the hero: they stay while the hero is on screen and fade away once you scroll past it */
   (function () {
@@ -548,6 +645,22 @@
 <script src="../kt/card-focus.js?v=1"></script>
 <script src="../kt/cards-link.js?v=2"></script>
 <script src="../books/books-data.js?v=2"></script>
+<script src="../25thsale3/sections.js?v=4"></script>
+<script>
+  /* phones (up to 767px) use the master layout: the hero fills the screen above the fixed bottom tab bar (so measure the bar),
+     and its button leads to the phone collections (.sb) instead of this design's own cards, which are hidden there */
+  (function () {
+    var mq = window.matchMedia("(max-width: 767px)"), cta = document.querySelector(".kt3-top .xm-cta");
+    function tabbar() {
+      var t = document.querySelector(".mobile-tabbar");
+      if (t && t.offsetHeight) document.documentElement.style.setProperty("--tabbar-h", t.offsetHeight + "px");
+    }
+    function link() { if (cta) cta.setAttribute("href", mq.matches ? "#sbCollections" : "#cardGrid"); }
+    link(); tabbar();
+    if (mq.addEventListener) mq.addEventListener("change", link); else mq.addListener(link);
+    window.addEventListener("load", tabbar); window.addEventListener("resize", tabbar);
+  })();
+</script>
 <script>
   /* Offer tiers react to what the visitor has already picked (cart + wishlist): the tier they qualify for lights up
      with "you have already added books worth ₹X — avail this offer"; the others say how much more is needed. */
@@ -575,7 +688,7 @@
     function avail() {
       var S = window.RKStore, inCart = S.counts();
       picked().forEach(function (id) { if (!inCart[id]) S.addToCart(id); });
-      S.openCart(window.matchMedia("(max-width: 720px)").matches);
+      S.openCart(window.matchMedia("(max-width: 767px)").matches);
     }
     function render() {
       var ids = picked(), total = ids.reduce(function (a, id) { return a + prices[id]; }, 0);
