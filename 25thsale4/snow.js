@@ -14,7 +14,7 @@
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   function make(startAnywhere) {
-    var big = Math.random() < 0.22;
+    var big = Math.random() < 0.15;
     return {
       x: rnd(0, w),
       y: startAnywhere ? rnd(0, h) : rnd(-40, -P),
@@ -24,7 +24,7 @@
       swaySpeed: rnd(0.4, 1),
       phase: rnd(0, Math.PI * 2),
       c: COLORS[(Math.random() * COLORS.length) | 0],
-      a: big ? 0.95 : rnd(0.55, 0.85)
+      a: big ? 0.8 : rnd(0.35, 0.6)       /* softer, so text over the sky stays the brightest thing */
     };
   }
 
@@ -35,7 +35,7 @@
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     canvas.style.width = w + "px"; canvas.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(130, (w * h) / 11000));
+    var n = Math.round(Math.min(70, (w * h) / 20000));   /* about half the old density: calmer behind text */
     while (flakes.length < n) flakes.push(make(true));
     flakes.length = n;
   }

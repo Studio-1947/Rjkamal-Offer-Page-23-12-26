@@ -38,7 +38,7 @@ html.style-pixel .px-sky {
   image-rendering: pixelated;
 }
 html.style-pixel .px-cloud {
-  position: absolute; left: 0; display: block; max-width: none; image-rendering: pixelated;
+  position: absolute; left: 0; display: block; max-width: none; image-rendering: pixelated; opacity: 0.75;
   animation-name: pxDrift; animation-iteration-count: infinite; animation-timing-function: steps(420);
 }
 @keyframes pxDrift { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
@@ -510,3 +510,88 @@ html.style-pixel .xm-hero-copy__title .px-type__art { animation: pxTitleBob 1.6s
 @media (prefers-reduced-motion: reduce) {
   html.style-pixel .xm-hero-copy__title .px-type__art { animation: none; }
 }
+
+/* =====================================================================
+   Desktop first view: the hero fills the window under the navbar, exactly as on a first load in the approved
+   screenshot. The picture's dithered top edge (the top ~10% of the art) is cut off, so it opens on the roof beams
+   and lamps, and the window's bottom edge cuts across the sleigh. The art is 1697 x 927 (height = 54.63% of width);
+   the top cut is 10.2% of that height = 5.57cqw. The title, offer and button move up by the same 5.57cqw, so they
+   stay on the same spots of the scene. On very tall windows the hero stops at the end of the art (49vw).
+   ===================================================================== */
+@media (min-width: 981px) {
+  html.style-pixel .kt3-top .hero {
+    --cut: 5.57cqw;
+    height: min(calc(100svh - var(--xm-head-h, 76px) - 2 * var(--px)), 49vw);
+  }
+  html.style-pixel .kt3-top .hero > picture,
+  html.style-pixel .kt3-top .hero > .glow-frame { margin-top: calc(-1 * var(--cut)); }
+  /* --lift: everything moves 3.5cqw higher so the button and the dates box clear the dithered fade at the bottom */
+  html.style-pixel .kt3-top .hero { --lift: 3.5cqw; }
+  html.style-pixel .xm-hero-copy { padding-top: calc(24% - var(--cut) - var(--lift)); }
+  /* the button was placed as a % of the old (full art) height: now in cqw, the art is 54.63cqw tall */
+  html.style-pixel .xm-cta {
+    --ch: 4.1cqw;
+    top: calc(0.76 * 54.63cqw - var(--cut) - var(--lift) - var(--ch) / 2);
+    height: var(--ch);
+  }
+}
+
+/* desktop: the hero's bottom edge dissolves into the sky through an ordered (Bayer 4 x 4) dither: 12 rows of 4px
+   cells going from solid to clear, so the fade is soft but still made of hard pixels. 48px tall; the hero text and
+   button are lifted by --lift (below) so they stay clear of it. */
+@media (min-width: 981px) {
+  html.style-pixel .kt3-top .hero {
+    --c: 4px;
+    --ramp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM1 0h1v1H1zM2 0h1v1H2zM3 0h1v1H3zM0 1h1v1H0zM1 1h1v1H1zM3 1h1v1H3zM0 2h1v1H0zM1 2h1v1H1zM2 2h1v1H2zM3 2h1v1H3zM1 3h1v1H1zM3 3h1v1H3zM0 4h1v1H0zM1 4h1v1H1zM2 4h1v1H2zM1 5h1v1H1zM3 5h1v1H3zM0 6h1v1H0zM2 6h1v1H2zM3 7h1v1H3zM0 8h1v1H0zM2 8h1v1H2zM2 10h1v1H2z'/%3E%3C/svg%3E");
+    -webkit-mask:
+      linear-gradient(#000, #000) top / 100% calc(100% - 12 * var(--c)) no-repeat,
+      var(--ramp) left bottom / calc(4 * var(--c)) calc(12 * var(--c)) repeat-x;
+            mask:
+      linear-gradient(#000, #000) top / 100% calc(100% - 12 * var(--c)) no-repeat,
+      var(--ramp) left bottom / calc(4 * var(--c)) calc(12 * var(--c)) repeat-x;
+  }
+}
+
+/* phones: the pixel face is wider, so each half of a small tile's title stays whole (split in ../25thsale3/sections.js) */
+@media (max-width: 767px) {
+  html.style-pixel .sb-card:not(.sb-card--feature) .sb-tl,
+  html.style-pixel .sb-grid.is-filtered .sb-card--feature .sb-tl { white-space: nowrap; }
+}
+
+/* the countdown is in Hindi now ("7 दिन में शुरू"): the arcade face has no Devanagari, so it uses the Hindi face, a size up */
+html.style-pixel .xm-offers .xm-main__left,
+html.style-pixel .sb .sb-deal__left { font-family: var(--pk-hi-font); font-weight: 800; line-height: 1.4; }
+@media (min-width: 981px) { html.style-pixel .xm-offers .xm-main__left { font-size: 4.6cqw; } }
+@media (max-width: 980px) { html.style-pixel .xm-offers .xm-main__left { font-size: 0.8rem; } }
+@media (max-width: 767px) { html.style-pixel .sb .sb-deal__left { font-size: 0.8rem; } }
+
+/* phones: the collections heading sits straight on the sky, snow and stars; a dim night plate keeps it calm and readable */
+@media (max-width: 767px) {
+  html.style-pixel .sb-col__head {
+    padding: 14px 12px 16px; background: rgba(22, 10, 51, 0.62);
+    box-shadow: inset 0 0 0 2px rgba(143, 47, 179, 0.55);
+  }
+  html.style-pixel .sb-col__sub { color: var(--pk-cream); text-shadow: 2px 2px 0 var(--pk-ink); }
+}
+
+/* progress line under the offer boxes (tablets/desktop): a cream dialog box with a chunky segmented bar */
+html.style-pixel .xm-progress {
+  --pg-bg: var(--pk-cream); --pg-text: var(--pk-ink); --pg-accent: var(--pk-red); --pg-track: rgba(27, 11, 58, 0.18); --pg-radius: 0;
+  box-shadow: var(--px-outline), var(--px-drop);
+}
+html.style-pixel .xm-progress__msg { font-family: var(--pk-hi-font); font-weight: 800; }
+html.style-pixel .xm-progress__bar { height: calc(3 * var(--px)); border-radius: 0; box-shadow: 0 0 0 var(--px) var(--pk-ink); }
+html.style-pixel .xm-progress__fill {
+  border-radius: 0; transition: width 0.5s steps(10, end);
+  background: repeating-linear-gradient(90deg, var(--pk-red) 0 calc(4 * var(--px)), var(--pk-red-dark) 0 calc(5 * var(--px)));
+}
+html.style-pixel .xm-progress__bar i { border-radius: 0; width: calc(4 * var(--px)); height: calc(4 * var(--px)); margin: calc(-2 * var(--px)) 0 0 calc(-2 * var(--px)); background: var(--pk-cream); box-shadow: 0 0 0 var(--px) var(--pk-ink); }
+html.style-pixel .xm-progress__bar i:last-of-type { margin-left: calc(-4 * var(--px)); }
+html.style-pixel .xm-progress__bar i.is-reached { background: var(--pk-gold); }
+html.style-pixel .xm-progress__bar em { font-family: var(--pk-px-font); font-size: 0.55rem; top: calc(5 * var(--px)); opacity: 1; }
+
+/* keyboard focus: square, pixel-wide gold rings like the hero button's */
+html.style-pixel :where(a, button, [role="link"], [tabindex]:not([tabindex="-1"]), summary):focus-visible { outline: var(--px) solid var(--pk-gold); outline-offset: calc(2 * var(--px)); }
+html.style-pixel .xm-offers :where(a, button):focus-visible { outline-color: var(--pk-red); }
+html.style-pixel .header-search:focus-within,
+html.style-pixel .newsletter-form:focus-within { outline: var(--px) solid var(--pk-gold); outline-offset: 2px; }

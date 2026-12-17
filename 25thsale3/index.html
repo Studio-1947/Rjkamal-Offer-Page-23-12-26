@@ -9,6 +9,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>किताबों वाले सांता | Christmas Book Sale</title>
+<meta name="description" content="24 दिसंबर से 4 जनवरी तक किताबों पर 40% तक की छूट, ₹499 से ऊपर मुफ़्त डिलीवरी। राजकमल प्रकाशन समूह की क्रिसमस सेल।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rajkamal Prakashan Samuh">
+<meta property="og:title" content="किताबों वाले सांता | किताबों पर 40% तक की छूट">
+<meta property="og:description" content="24 दिसंबर से 4 जनवरी तक किताबों पर 40% तक की छूट, ₹499 से ऊपर मुफ़्त डिलीवरी। राजकमल प्रकाशन समूह की क्रिसमस सेल।">
+<meta property="og:url" content="https://rkp-offerpage.vercel.app/25thsale3/">
+<meta property="og:image" content="https://rkp-offerpage.vercel.app/25thsale3/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem("rk-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script>
   /* This sale has two designs, each on its own page (set by data-xmas-style on <html>):
@@ -34,7 +45,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kt/styles.css?v=b27"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=82"><link rel="stylesheet" href="sections.css?v=5"><link rel="stylesheet" href="phone.css?v=1">
+<link rel="stylesheet" href="../kt/styles.css?v=b28"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=84"><link rel="stylesheet" href="sections.css?v=6"><link rel="stylesheet" href="phone.css?v=1">
 <style>
   /* variant 3, desktop: the sleigh video fills the whole hero; the text sits only where the animation never goes.
      hero-sleigh.mp4 is re-rendered from book-sleigh-source/render.py with the scene lowered and 0.84x smaller:
@@ -133,12 +144,12 @@
 
     <nav class="header-nav-main">
       <ul>
-        <li><a href="#">All Books <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
-        <li><a href="#">Authors <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
-        <li><a href="#">E-Books <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
-        <li><a href="#">Publications <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
-        <li><a href="#">Catalogue <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
-        <li><a href="#">Events <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></a></li>
+        <li><a href="#">All Books</a></li>
+        <li><a href="#">Authors</a></li>
+        <li><a href="#">E-Books</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Catalogue</a></li>
+        <li><a href="#">Events</a></li>
       </ul>
     </nav>
 
@@ -184,10 +195,14 @@
       /* phones get the tall 810x1440 cut of the same animation, everything else the wide 1440x810 one; only the chosen file loads */
       (function () {
         var v = document.getElementById("heroImg"), mq = window.matchMedia("(max-width: 767px)");
+        /* first frame as a still while the video loads; with "reduce motion" on, only the still shows and the video never downloads */
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (still) { v.removeAttribute("autoplay"); v.preload = "none"; }
         function pick() {
           var phone = mq.matches, src = phone ? "assets/hero-sleigh-mobile.mp4?v=1" : "assets/hero-sleigh.mp4?v=3";
-          if (v.getAttribute("src") === src) return;
+          v.poster = phone ? "assets/hero-sleigh-mobile.jpg?v=1" : "assets/hero-sleigh.jpg?v=1";
           v.setAttribute("width", phone ? 810 : 1440); v.setAttribute("height", phone ? 1440 : 810);
+          if (still || v.getAttribute("src") === src) return;
           v.src = src;
           var p = v.play && v.play(); if (p && p.catch) p.catch(function () {});
         }
@@ -487,7 +502,7 @@
 
     <p class="footer-copy footer-copy--end">© 2026 राजकमल प्रकाशन प्राइवेट लिमिटेड.</p>
 
-  <button class="scroll-top" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i>→</i></button>
+  <button class="scroll-top" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3.5M3.5 8 8 3.5 12.5 8"/></svg></button>
 </footer>
 
 <script>
@@ -591,9 +606,9 @@
     var leftEl = document.getElementById("saleLeft");
     if (leftEl) {
       var txt;
-      if (today < start) { var n = Math.round((start - today) / DAY); txt = n === 1 ? "Starts tomorrow" : "Starts in " + n + " days"; }
-      else if (today <= end) { var d = Math.round((end - today) / DAY); txt = d === 0 ? "Last day" : d + (d === 1 ? " day left" : " days left"); }
-      else txt = "Offer ended";
+      if (today < start) { var n = Math.round((start - today) / DAY); txt = n === 1 ? "कल से शुरू" : n + " दिन में शुरू"; }
+      else if (today <= end) { var d = Math.round((end - today) / DAY); txt = d === 0 ? "आज आख़िरी दिन" : d + " दिन बाकी"; }
+      else txt = "ऑफ़र समाप्त";
       leftEl.textContent = txt;
     }
     /* 40% counts up when the card scrolls into view */
@@ -636,7 +651,23 @@
     window.addEventListener("resize", onScroll);
   })();
 </script>
+<script>
+  /* hero button "किताबें देखें": land on the very top of the "साथ जुड़ें, साथ पढ़ें" section, clear of the sticky header */
+  (function () {
+    var mq = window.matchMedia("(max-width: 767px)"), cta = document.querySelector(".kt3-top .xm-cta");
+    if (!cta) return;
+    cta.addEventListener("click", function (e) {
+      var el = document.getElementById("cardGrid"); if (!el) return;
+      e.preventDefault();
+      var h = document.querySelector(".site-header"), off = 0;
+      if (h && !mq.matches && /sticky|fixed/.test(getComputedStyle(h).position)) off = h.getBoundingClientRect().height; /* phones hide the header on scroll */
+      var y = el.getBoundingClientRect().top + window.pageYOffset - off;
+      var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+    });
+  })();
+</script>
 <script src="../books/books-data.js?v=2"></script>
-<script src="sections.js?v=4"></script>
+<script src="sections.js?v=6"></script>
 </body>
 </html>

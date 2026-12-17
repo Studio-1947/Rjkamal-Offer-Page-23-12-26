@@ -26,6 +26,23 @@
     { title: "नए साल की नई किताबें",   cat: "नई किताबें (पेपरबैक / हार्डकवर)",    off: 30 },
     { title: "क्रिसमस ट्री के नीचे",     cat: "बाकी सभी किताबें",                 off: 20 }
   ];
+  /* phones: every small tile's title is set on exactly two lines, split at a natural break ("|"),
+     so short and long names match (sections.css: .sb-tl) */
+  var SPLIT = {
+    "सांता की पसंद": "सांता की|पसंद",
+    "छुपे हुए तोहफ़े": "छुपे हुए|तोहफ़े",
+    "रचनावली की पोटली": "रचनावली की|पोटली",
+    "अलाव की कहानियाँ": "अलाव की|कहानियाँ",
+    "सर्द रातों की कविताएँ": "सर्द रातों की|कविताएँ",
+    "क्रिसमस गिफ़्ट सेट": "क्रिसमस|गिफ़्ट सेट",
+    "सांता का बड़ा थैला": "सांता का|बड़ा थैला",
+    "नए साल की नई किताबें": "नए साल की|नई किताबें",
+    "क्रिसमस ट्री के नीचे": "क्रिसमस ट्री|के नीचे"
+  };
+  function titleHtml(t) {
+    var s = SPLIT[t];
+    return s ? s.split("|").map(function (l) { return '<span class="sb-tl">' + esc(l) + "</span>"; }).join(" ") : esc(t);
+  }
   /* focal point of each storybook picture [x%, y%] (from ../kt/card-focus.js, "Set 2 + Set 3 artwork"):
      phones crop the tiles to portrait, centred on these */
   var FOCAL = [[46, 55], [55, 45], [46, 48], [50, 50], [56, 68], [72, 55], [50, 45], [60, 46], [55, 44]];
@@ -34,7 +51,7 @@
   /* catalogue each tile opens, by position (as in ../kt/cards-link.js) */
   var SLUGS = ["khud-se-judein", "mitti-se-judein", "vicharon-se-judein", "bhasha-se-judein", "sawalon-se-dudein",
     "yatraon-se-judein", "virasat-se-judein", "nai-kalam-se-judein", "geeton-se-judein"];
-  var m = location.pathname.match(/\/(kt\d?|hp|mobile)\/?(?:index\.html)?$/);
+  var m = location.pathname.match(/\/(25thsale\d?|kt\d?|hp|mobile)\/?(?:index\.html)?$/);
   var FROM = m ? m[1] : "kt";
   function url(i, title) {
     return "https://rkpoffers.vercel.app/books/?c=" + SLUGS[i % SLUGS.length] + "&t=" + encodeURIComponent(title) + "&from=" + FROM;
@@ -56,7 +73,7 @@
           ' style="--fx:' + FOCAL[i][0] + "%;--fy:" + FOCAL[i][1] + '%"></span>' +
         '<span class="sb-card__tag">' + c.off + "% OFF</span>" +
         '<div class="sb-card__body">' +
-          '<h3 class="sb-card__title">' + esc(c.title) + "</h3>" +
+          '<h3 class="sb-card__title">' + titleHtml(c.title) + "</h3>" +
           '<span class="sb-card__cat">' + esc(c.cat) + "</span>" +
           '<span class="sb-card__cta">किताबें देखें <i aria-hidden="true">→</i></span>' +
         "</div>";
@@ -176,4 +193,19 @@
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     document.querySelectorAll(".sb-reveal").forEach(function (el) { io.observe(el); });
   }
+
+  /* ---------- links to a hidden section ----------
+     On phones the other designs hide their own card grid (#cardGrid) and show these sections instead,
+     so the hero button "किताबें देखें" (href="#cardGrid") would do nothing: send it to the collections here. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    var target = document.getElementById(a.getAttribute("href").slice(1));
+    if (!target || target.offsetParent !== null) return;         /* missing, or visible: leave it alone */
+    var alt = document.getElementById("sbCollections");
+    if (!alt || alt.offsetParent === null) return;
+    e.preventDefault();
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    alt.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
 })();
