@@ -42,7 +42,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kt/styles.css?v=b28"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=82"><link rel="stylesheet" href="pixel.css?v=20"><link rel="stylesheet" href="../25thsale3/sections.css?v=6"><link rel="stylesheet" href="../25thsale3/phone.css?v=1"><link rel="stylesheet" href="../25thsale3/phone-designs.css?v=2">
+<link rel="stylesheet" href="../kt/styles.css?v=b28"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=84"><link rel="stylesheet" href="pixel.css?v=23"><link rel="stylesheet" href="../25thsale3/sections.css?v=6"><link rel="stylesheet" href="../25thsale3/phone.css?v=1"><link rel="stylesheet" href="../25thsale3/phone-designs.css?v=2">
 </head>
 <body>
 <!-- pixel sky: dithered sunset bands, with clouds and twinkling stars added by sky.js -->
@@ -122,9 +122,7 @@
   <div class="hero">
     <picture>
       <source media="(max-width: 980px)" type="image/webp" srcset="assets/hero/pixel-mobile.webp?v=6" width="940" height="900">
-      <source media="(max-width: 980px)" srcset="assets/hero/pixel-mobile.png?v=6" width="940" height="900">
-      <source type="image/webp" srcset="assets/hero/pixel-desktop.webp?v=6" width="1697" height="927">
-      <img class="hero-img" id="heroImg" src="assets/hero/pixel-desktop.png?v=6" width="1697" height="927" alt="किताबों वाले सांता, 24 दिसंबर से 4 जनवरी, किताबों पर 40% तक की छूट, ₹499 से ऊपर मुफ़्त डिलीवरी">
+      <img class="hero-img" id="heroImg" src="assets/hero/pixel-desktop.webp?v=6" fetchpriority="high" width="1697" height="927" alt="किताबों वाले सांता, 24 दिसंबर से 4 जनवरी, किताबों पर 40% तक की छूट, ₹499 से ऊपर मुफ़्त डिलीवरी">
     </picture>
     <!-- phones: brand lockup at the top left of the hero (emblem, then wordmark), as on the master design (/25thsale3/) -->
     <a class="v3-brand" href="https://rkpoffers.vercel.app/home/" aria-label="Rajkamal Prakashan Samuh — home">
@@ -136,7 +134,7 @@
       <p class="xm-hero-copy__offer">किताबों पर <b>40%</b> तक की छूट</p>
       <p class="xm-hero-copy__dates">24 दिसंबर से 4 जनवरी</p>
     </div>
-    <a class="xm-cta" href="#cardGrid">किताबें देखें <span class="xm-cta__arrow" aria-hidden="true">›</span></a>
+    <a class="xm-cta" href="#sathJudein">किताबें देखें <span class="xm-cta__arrow" aria-hidden="true">›</span></a>
   </div>
 </section>
 
@@ -283,7 +281,7 @@
 </div>
 
 <!-- divider between the offers and the 9 sections: a line of snowflakes -->
-<div class="xm-divider">
+<div class="xm-divider" id="sathJudein">
   <span class="xm-divider__line" aria-hidden="true"></span>
   <svg class="xm-flake xm-flake--sm" viewBox="0 0 9 9" aria-hidden="true"><use href="#pxFlake"/></svg>
   <svg class="xm-flake" viewBox="0 0 9 9" aria-hidden="true"><use href="#pxFlake"/></svg>
@@ -542,8 +540,8 @@
 </script>
 <script src="../kt/letters.js?v=6"></script>
 <script src="../kt/glow.js?v=4"></script>
-<script src="sky.js?v=2"></script>
-<script src="snow.js?v=1"></script>
+<script src="sky.js?v=3"></script>
+<script src="snow.js?v=2"></script>
 <script src="px-type.js?v=3"></script>
 <script>
   (function () {
@@ -645,7 +643,18 @@
       var t = document.querySelector(".mobile-tabbar");
       if (t && t.offsetHeight) document.documentElement.style.setProperty("--tabbar-h", t.offsetHeight + "px");
     }
-    function link() { if (cta) cta.setAttribute("href", mq.matches ? "#sbCollections" : "#cardGrid"); }
+    function target() { return document.getElementById(mq.matches ? "sbCollections" : "sathJudein"); }
+    function link() { if (cta) cta.setAttribute("href", "#" + (mq.matches ? "sbCollections" : "sathJudein")); }
+    /* land on the very top of the "साथ जुड़ें, साथ पढ़ें" section, clear of the sticky header */
+    if (cta) cta.addEventListener("click", function (e) {
+      var el = target(); if (!el) return;
+      e.preventDefault();
+      var h = document.querySelector(".site-header"), off = 0;
+      if (h && !mq.matches && /sticky|fixed/.test(getComputedStyle(h).position)) off = h.getBoundingClientRect().height; /* phones hide the header on scroll */
+      var y = el.getBoundingClientRect().top + window.pageYOffset - off;
+      var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+    });
     link(); tabbar();
     if (mq.addEventListener) mq.addEventListener("change", link); else mq.addListener(link);
     window.addEventListener("load", tabbar); window.addEventListener("resize", tabbar);
@@ -669,6 +678,15 @@
       t.appendChild(n); notes.push(n);
       n.querySelector("button").addEventListener("click", function () { avail(); });
     });
+    /* one progress line under the boxes: how far the picks are from the next tier (₹X और जोड़ें) */
+    var strip = document.createElement("div");
+    strip.className = "xm-progress";
+    strip.innerHTML = '<p class="xm-progress__msg" aria-live="polite"></p>' +
+      '<div class="xm-progress__bar" aria-hidden="true"><span class="xm-progress__fill"></span>' +
+      LIMITS.map(function (l) { return '<i style="left:' + (l / LIMITS[LIMITS.length - 1] * 100) + '%"><em>' + fmt(l) + "</em></i>"; }).join("") + "</div>";
+    var offers = tiers[0].parentNode;
+    offers.parentNode.insertBefore(strip, offers.nextSibling);
+    var stripMsg = strip.querySelector(".xm-progress__msg"), stripFill = strip.querySelector(".xm-progress__fill"), stripTicks = strip.querySelectorAll("i");
     function picked() {
       var S = window.RKStore; if (!S) return [];
       var seen = {}, out = [];
@@ -684,11 +702,20 @@
       var ids = picked(), total = ids.reduce(function (a, id) { return a + prices[id]; }, 0);
       var best = -1; LIMITS.forEach(function (l, i) { if (total >= l) best = i; });
       var count = ids.length + (ids.length === 1 ? " book" : " books");
+      var TOP = LIMITS[LIMITS.length - 1], m;
+      stripFill.style.width = Math.min(100, total / TOP * 100) + "%";
+      stripTicks.forEach(function (t, i) { t.classList.toggle("is-reached", total >= LIMITS[i]); });
+      if (!ids.length) m = "<b>" + fmt(LIMITS[0]) + "</b> की किताबें चुनें और पाएँ <b>" + PCT[0] + "% अतिरिक्त छूट</b>";
+      else if (best === LIMITS.length - 1) m = "<b>" + PCT[best] + "% अतिरिक्त छूट</b> मिल गई — सबसे बड़ा ऑफ़र";
+      else if (best >= 0) m = "<b>" + PCT[best] + "% अतिरिक्त छूट</b> मिल गई · <b>" + fmt(LIMITS[best + 1] - total) + " और जोड़ें</b>, पाएँ " + PCT[best + 1] + "%";
+      else m = "आपकी चुनी किताबें <b>" + fmt(total) + "</b> की हैं · <b>" + fmt(LIMITS[0] - total) + " और जोड़ें</b>, पाएँ " + PCT[0] + "% अतिरिक्त छूट";
+      if (stripMsg.innerHTML !== m) stripMsg.innerHTML = m;
+      strip.classList.toggle("is-max", best === LIMITS.length - 1);
       tiers.forEach(function (t, i) {
         var n = notes[i], msg = n.querySelector(".offer-note__msg"), btn = n.querySelector("button");
         t.classList.toggle("is-unlocked", i === best);
         if (!ids.length) { n.hidden = true; return; }
-        n.hidden = false;
+        n.hidden = i !== best;   /* the progress line says how much more; a box keeps its note only once it is reached */
         n.classList.toggle("is-on", i === best);
         if (i === best) {
           msg.innerHTML = "You have already added <b>" + count + " worth " + fmt(total) + "</b> — you can avail this special <b>Extra " + PCT[i] + "% off</b> offer" + (total * PCT[i] / 100 >= 1 ? " and save about " + fmt(total * PCT[i] / 100) : "") + ".";

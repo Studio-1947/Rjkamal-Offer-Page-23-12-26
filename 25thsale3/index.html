@@ -45,7 +45,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kt/styles.css?v=b28"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=82"><link rel="stylesheet" href="sections.css?v=6"><link rel="stylesheet" href="phone.css?v=1">
+<link rel="stylesheet" href="../kt/styles.css?v=b28"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=84"><link rel="stylesheet" href="sections.css?v=6"><link rel="stylesheet" href="phone.css?v=1">
 <style>
   /* variant 3, desktop: the sleigh video fills the whole hero; the text sits only where the animation never goes.
      hero-sleigh.mp4 is re-rendered from book-sleigh-source/render.py with the scene lowered and 0.84x smaller:
@@ -649,6 +649,22 @@
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+  })();
+</script>
+<script>
+  /* hero button "किताबें देखें": land on the very top of the "साथ जुड़ें, साथ पढ़ें" section, clear of the sticky header */
+  (function () {
+    var mq = window.matchMedia("(max-width: 767px)"), cta = document.querySelector(".kt3-top .xm-cta");
+    if (!cta) return;
+    cta.addEventListener("click", function (e) {
+      var el = document.getElementById("cardGrid"); if (!el) return;
+      e.preventDefault();
+      var h = document.querySelector(".site-header"), off = 0;
+      if (h && !mq.matches && /sticky|fixed/.test(getComputedStyle(h).position)) off = h.getBoundingClientRect().height; /* phones hide the header on scroll */
+      var y = el.getBoundingClientRect().top + window.pageYOffset - off;
+      var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+    });
   })();
 </script>
 <script src="../books/books-data.js?v=2"></script>

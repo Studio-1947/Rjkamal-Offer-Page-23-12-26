@@ -9,7 +9,7 @@
   var CLOUDS = [[30, 11], [22, 8], [40, 13]];  /* sprite sizes in art pixels (assets/px/cloud-N.png) */
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
-  var nClouds = phone ? 5 : 8;
+  var nClouds = phone ? 3 : 5;
   for (var i = 0; i < nClouds; i++) {
     var k = i % CLOUDS.length, scale = P * (i % 3 === 0 ? 2 : 1);
     var img = document.createElement("img");
@@ -26,7 +26,7 @@
   }
 
   /* stars only in the dark upper part of the sky */
-  var nStars = phone ? 14 : 26;
+  var nStars = phone ? 8 : 16;
   for (var j = 0; j < nStars; j++) {
     var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     var size = P * (j % 4 === 0 ? 5 : 3);
@@ -36,7 +36,7 @@
     s.setAttribute("height", size);
     s.style.left = rnd(1, 98).toFixed(1) + "%";
     s.style.top = rnd(1, 50).toFixed(1) + "%";
-    s.style.animationDuration = rnd(1.6, 3.4).toFixed(2) + "s";
+    s.style.animationDuration = rnd(2.8, 5).toFixed(2) + "s";   /* slow blink: less flicker behind text */
     s.style.animationDelay = (-rnd(0, 3)).toFixed(2) + "s";
     var u = document.createElementNS("http://www.w3.org/2000/svg", "use");
     u.setAttribute("href", "#pxSpark");

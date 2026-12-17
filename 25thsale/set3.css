@@ -1204,3 +1204,42 @@ html.style-storybook .site-header { --xm-pill-bg: rgba(8, 18, 42, 0.94); --xm-pi
 }
 
 
+
+/* =====================================================================
+   Progress line under the offer boxes (tablets/desktop; phones use the ladder in /25thsale3/sections):
+   how far the visitor's picks are from the next tier — "₹X और जोड़ें". Built by the page's offer script.
+   ===================================================================== */
+.xm-progress {
+  --pg-bg: rgba(255, 255, 255, 0.08); --pg-text: #fff; --pg-accent: #FFE174; --pg-track: rgba(255, 255, 255, 0.2); --pg-radius: 14px;
+  display: flex; align-items: center; gap: 24px; padding: 14px 22px 24px; border-radius: var(--pg-radius);
+  background: var(--pg-bg); color: var(--pg-text);
+}
+.xm-progress__msg { flex: 1 1 auto; margin: 0; font-size: 0.98rem; line-height: 1.5; }
+.xm-progress__msg b { color: var(--pg-accent); font-weight: 700; }
+.xm-progress__bar { position: relative; flex: 0 0 42%; height: 8px; border-radius: 999px; background: var(--pg-track); }
+.xm-progress__fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--pg-accent); transition: width 0.5s ease; }
+.xm-progress__bar i { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--pg-track); box-shadow: 0 0 0 3px var(--pg-bg); }
+.xm-progress__bar i:last-of-type { margin-left: -14px; }
+.xm-progress__bar i.is-reached { background: var(--pg-accent); }
+.xm-progress__bar em { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 0.72rem; white-space: nowrap; opacity: 0.8; }
+@media (min-width: 981px) { .kt3-top .xm-progress { grid-column: 1 / -1; grid-row: 3; margin-top: -10px; } }
+@media (min-width: 768px) and (max-width: 980px) { .kt3-top .xm-progress { margin: 4px 16px 8px; flex-wrap: wrap; } .xm-progress__bar { flex-basis: 100%; } }
+@media (max-width: 767px) { .xm-progress { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .xm-progress__fill { transition: none; } }
+html.style-zine .xm-progress { --pg-bg: #f3e6c8; --pg-text: #2a0308; --pg-accent: #b3121f; --pg-track: rgba(42, 3, 8, 0.18); --pg-radius: 6px; box-shadow: 6px 6px 0 rgba(20, 2, 5, 0.55); }
+html.style-storybook .xm-progress { --pg-bg: rgba(10, 22, 48, 0.65); --pg-text: #fff; --pg-accent: #ffd27a; --pg-track: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 210, 122, 0.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* =====================================================================
+   Keyboard focus: one clear ring for every link and button that has no focus style of its own
+   (navbar, footer, social icons, scroll-to-top, tab bar, offer notes). :where() keeps it weakest,
+   so the designs' own focus rules (hero button, cards, chips, pixel slots) still win.
+   ===================================================================== */
+html[class*="style-"] :where(a, button, [role="link"], [tabindex]:not([tabindex="-1"]), summary):focus-visible {
+  outline: 3px solid #ffd54a; outline-offset: 3px;
+}
+/* the search and newsletter fields hide their own outline: ring the whole field instead */
+html[class*="style-"] .header-search:focus-within,
+html[class*="style-"] .newsletter-form:focus-within { outline: 3px solid #ffd54a; outline-offset: 2px; }
+/* on the zine's cream paper boxes gold is too light: use the zine red */
+html.style-zine .xm-offers :where(a, button):focus-visible,
+html.style-zine .xm-progress :where(a, button):focus-visible { outline-color: #b3121f; }
