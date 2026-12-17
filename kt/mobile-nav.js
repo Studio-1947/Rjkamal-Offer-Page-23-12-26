@@ -382,6 +382,15 @@
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    /* the bar steps out of the way once the footer scrolls into view (its links, offices and newsletter need the
+       whole screen), and comes back as soon as the footer leaves */
+    var footer = document.querySelector(".site-footer");
+    if (footer && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle("is-at-footer", entries[0].isIntersecting);
+      }, { rootMargin: "0px 0px -40px 0px" }).observe(footer);
+    }
   })();
 
   /* ---- burger button (far right) ---- */
