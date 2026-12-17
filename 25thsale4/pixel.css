@@ -317,7 +317,7 @@ html.style-pixel .card-art::after { display: none; }
 html.style-pixel .card-art img,
 html.style-pixel .book-card:hover .card-art img,
 html.style-pixel .book-card.is-active .card-art img {
-  border-radius: 0; image-rendering: pixelated; transform: none; filter: none;
+  border-radius: 0; image-rendering: auto; transform: none; filter: none;   /* high-res art, shown smaller: smooth scaling */
 }
 html.style-pixel .book-card:hover .card-art img { filter: brightness(1.08) saturate(1.1); }
 html.style-pixel .card-body {

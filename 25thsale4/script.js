@@ -1,11 +1,11 @@
-/* Design 4 (pixel): the same 9 collections as the zine page (/25thsale/script.js), with the zine card art
-   redrawn as pixel art (assets/cards/pixel-1.png ... pixel-9.png) and pixel trees and sparkles. */
-const cardImg = (n) => `assets/cards/pixel-${n}.png?v=1`;
+/* Design 4 (pixel): the same 9 collections as the zine page (/25thsale/script.js), with pixel art card pictures
+   (assets/cards/card-1.webp ... card-9.webp) and pixel trees and sparkles. */
+const cardImg = (n) => `assets/cards/card-${n}.webp?v=1`;   /* 960x720 copies of the pixel art in assets/cards/0N-*.png */
 
 const cards = [
   { title: "सांता की पसंद",          cat: "रॉयल्टी पुस्तकें",                 off: "35% OFF", img: cardImg(1) },
-  { title: "छुपे हुए तोहफ़े",         cat: "चुनिंदा अनमोल किताबें",            off: "35% OFF", img: cardImg(2) },
-  { title: "रचनावली की पोटली",      cat: "रचनावली",                          off: "35% OFF", img: cardImg(3) },
+  { title: "छुपे हुए तोहफ़े",         cat: "चुनिंदा अनमोल किताबें",            off: "35% OFF", img: cardImg(3) },   /* gift box with the magnifying glass */
+  { title: "रचनावली की पोटली",      cat: "रचनावली",                          off: "35% OFF", img: cardImg(2) },   /* book bundle */
   { title: "अलाव की कहानियाँ",       cat: "प्रतिनिधि कहानियाँ (पेपरबैक)",       off: "25% OFF", img: cardImg(4) },
   { title: "सर्द रातों की कविताएँ",   cat: "प्रतिनिधि कवितायन (पेपरबैक)",       off: "25% OFF", img: cardImg(5) },
   { title: "क्रिसमस गिफ़्ट सेट",       cat: "गिफ़्टिंग सेट और किताबें",            off: "30% OFF", img: cardImg(6) },
@@ -27,7 +27,7 @@ cards.forEach((c, i) => {
   card.className = "book-card";
   card.innerHTML = `
     <div class="card-art">
-      <img src="${c.img}" alt="${c.title}" width="128" height="96" loading="lazy">
+      <img src="${c.img}" alt="${c.title}" width="960" height="720" loading="lazy">
       ${spark("tl", sparkleSizes[i % 3])}
       ${spark("tr", sparkleSizes[(i + 1) % 3])}
     </div>
