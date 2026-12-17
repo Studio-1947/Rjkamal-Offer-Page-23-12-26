@@ -3,7 +3,7 @@
   var SLUGS = ["khud-se-judein", "mitti-se-judein", "vicharon-se-judein", "bhasha-se-judein", "sawalon-se-dudein",
     "yatraon-se-judein", "virasat-se-judein", "nai-kalam-se-judein", "geeton-se-judein",
     "geeton-se-judein", "yatraon-se-judein", "khud-se-judein"]; // Set 3's extra cards
-  var m = location.pathname.match(/\/(kt\d?|hp|mobile)\/?(?:index\.html)?$/);
+  var m = location.pathname.match(/\/(25thsale\d?|kt\d?|hp|mobile)\/?(?:index\.html)?$/);
   var page = m ? m[1] : "kt";
   function wire() {
     var cards = document.querySelectorAll("#cardGrid .book-card");

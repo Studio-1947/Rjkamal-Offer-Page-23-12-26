@@ -51,7 +51,7 @@
   /* catalogue each tile opens, by position (as in ../kt/cards-link.js) */
   var SLUGS = ["khud-se-judein", "mitti-se-judein", "vicharon-se-judein", "bhasha-se-judein", "sawalon-se-dudein",
     "yatraon-se-judein", "virasat-se-judein", "nai-kalam-se-judein", "geeton-se-judein"];
-  var m = location.pathname.match(/\/(kt\d?|hp|mobile)\/?(?:index\.html)?$/);
+  var m = location.pathname.match(/\/(25thsale\d?|kt\d?|hp|mobile)\/?(?:index\.html)?$/);
   var FROM = m ? m[1] : "kt";
   function url(i, title) {
     return "https://rkpoffers.vercel.app/books/?c=" + SLUGS[i % SLUGS.length] + "&t=" + encodeURIComponent(title) + "&from=" + FROM;
@@ -193,4 +193,19 @@
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     document.querySelectorAll(".sb-reveal").forEach(function (el) { io.observe(el); });
   }
+
+  /* ---------- links to a hidden section ----------
+     On phones the other designs hide their own card grid (#cardGrid) and show these sections instead,
+     so the hero button "किताबें देखें" (href="#cardGrid") would do nothing: send it to the collections here. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    var target = document.getElementById(a.getAttribute("href").slice(1));
+    if (!target || target.offsetParent !== null) return;         /* missing, or visible: leave it alone */
+    var alt = document.getElementById("sbCollections");
+    if (!alt || alt.offsetParent === null) return;
+    e.preventDefault();
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    alt.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
 })();
