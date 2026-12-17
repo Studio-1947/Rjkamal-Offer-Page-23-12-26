@@ -40,25 +40,3 @@ cards.forEach((c, i) => {
   `;
   grid.appendChild(card);
 });
-
-/* phones: the shared sections (../25thsale3/sections.js) build the tiles. Every small tile's title is set on
-   exactly two lines, split at a natural break, so short and long names match (pixel.css: .px-tl). */
-document.addEventListener("DOMContentLoaded", () => {
-  const SPLIT = {
-    "सांता की पसंद": "सांता की|पसंद",
-    "छुपे हुए तोहफ़े": "छुपे हुए|तोहफ़े",
-    "रचनावली की पोटली": "रचनावली की|पोटली",
-    "अलाव की कहानियाँ": "अलाव की|कहानियाँ",
-    "सर्द रातों की कविताएँ": "सर्द रातों की|कविताएँ",
-    "क्रिसमस गिफ़्ट सेट": "क्रिसमस|गिफ़्ट सेट",
-    "सांता का बड़ा थैला": "सांता का|बड़ा थैला",
-    "नए साल की नई किताबें": "नए साल की|नई किताबें",
-    "क्रिसमस ट्री के नीचे": "क्रिसमस ट्री|के नीचे",
-  };
-  document.querySelectorAll("#sbGrid .sb-card__title").forEach((h) => {
-    const s = SPLIT[h.textContent.trim()];
-    if (!s) return;
-    const [a, b] = s.split("|");
-    h.innerHTML = `<span class="px-tl">${a}</span> <span class="px-tl">${b}</span>`;
-  });
-});

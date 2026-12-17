@@ -552,10 +552,8 @@ html.style-pixel .xm-hero-copy__title .px-type__art { animation: pxTitleBob 1.6s
   }
 }
 
-/* phones: small tile titles always on two lines (split in script.js), each line kept whole */
+/* phones: the pixel face is wider, so each half of a small tile's title stays whole (split in ../25thsale3/sections.js) */
 @media (max-width: 767px) {
-  html.style-pixel .sb-card:not(.sb-card--feature) .sb-card__title,
-  html.style-pixel .sb-grid.is-filtered .sb-card--feature .sb-card__title { font-size: 1rem; line-height: 1.25; }
-  html.style-pixel .sb-card:not(.sb-card--feature) .px-tl,
-  html.style-pixel .sb-grid.is-filtered .sb-card--feature .px-tl { display: block; white-space: nowrap; }
+  html.style-pixel .sb-card:not(.sb-card--feature) .sb-tl,
+  html.style-pixel .sb-grid.is-filtered .sb-card--feature .sb-tl { white-space: nowrap; }
 }

@@ -279,7 +279,9 @@
     position: absolute; inset: auto 0 0 0; padding: 12px;
     display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; align-items: end;
   }
-  .sb-card__title, .sb-grid.is-filtered .sb-card--feature .sb-card__title { grid-column: 1; font-size: 1.1rem; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
+  .sb-card__title, .sb-grid.is-filtered .sb-card--feature .sb-card__title { grid-column: 1; font-size: 1rem; line-height: 1.25; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
+  /* small tiles: the title's two halves (sections.js) each on their own line, so every name takes two lines */
+  .sb-card:not(.sb-card--feature) .sb-tl, .sb-grid.is-filtered .sb-card--feature .sb-tl { display: block; }
   .sb-card__cat, .sb-grid.is-filtered .sb-card--feature .sb-card__cat {
     grid-column: 1; font-size: 0.72rem;
     display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;

@@ -26,6 +26,23 @@
     { title: "नए साल की नई किताबें",   cat: "नई किताबें (पेपरबैक / हार्डकवर)",    off: 30 },
     { title: "क्रिसमस ट्री के नीचे",     cat: "बाकी सभी किताबें",                 off: 20 }
   ];
+  /* phones: every small tile's title is set on exactly two lines, split at a natural break ("|"),
+     so short and long names match (sections.css: .sb-tl) */
+  var SPLIT = {
+    "सांता की पसंद": "सांता की|पसंद",
+    "छुपे हुए तोहफ़े": "छुपे हुए|तोहफ़े",
+    "रचनावली की पोटली": "रचनावली की|पोटली",
+    "अलाव की कहानियाँ": "अलाव की|कहानियाँ",
+    "सर्द रातों की कविताएँ": "सर्द रातों की|कविताएँ",
+    "क्रिसमस गिफ़्ट सेट": "क्रिसमस|गिफ़्ट सेट",
+    "सांता का बड़ा थैला": "सांता का|बड़ा थैला",
+    "नए साल की नई किताबें": "नए साल की|नई किताबें",
+    "क्रिसमस ट्री के नीचे": "क्रिसमस ट्री|के नीचे"
+  };
+  function titleHtml(t) {
+    var s = SPLIT[t];
+    return s ? s.split("|").map(function (l) { return '<span class="sb-tl">' + esc(l) + "</span>"; }).join(" ") : esc(t);
+  }
   /* focal point of each storybook picture [x%, y%] (from ../kt/card-focus.js, "Set 2 + Set 3 artwork"):
      phones crop the tiles to portrait, centred on these */
   var FOCAL = [[46, 55], [55, 45], [46, 48], [50, 50], [56, 68], [72, 55], [50, 45], [60, 46], [55, 44]];
@@ -56,7 +73,7 @@
           ' style="--fx:' + FOCAL[i][0] + "%;--fy:" + FOCAL[i][1] + '%"></span>' +
         '<span class="sb-card__tag">' + c.off + "% OFF</span>" +
         '<div class="sb-card__body">' +
-          '<h3 class="sb-card__title">' + esc(c.title) + "</h3>" +
+          '<h3 class="sb-card__title">' + titleHtml(c.title) + "</h3>" +
           '<span class="sb-card__cat">' + esc(c.cat) + "</span>" +
           '<span class="sb-card__cta">किताबें देखें <i aria-hidden="true">→</i></span>' +
         "</div>";
