@@ -510,3 +510,52 @@ html.style-pixel .xm-hero-copy__title .px-type__art { animation: pxTitleBob 1.6s
 @media (prefers-reduced-motion: reduce) {
   html.style-pixel .xm-hero-copy__title .px-type__art { animation: none; }
 }
+
+/* =====================================================================
+   Desktop first view: the hero fills the window under the navbar, exactly as on a first load in the approved
+   screenshot. The picture's dithered top edge (the top ~10% of the art) is cut off, so it opens on the roof beams
+   and lamps, and the window's bottom edge cuts across the sleigh. The art is 1697 x 927 (height = 54.63% of width);
+   the top cut is 10.2% of that height = 5.57cqw. The title, offer and button move up by the same 5.57cqw, so they
+   stay on the same spots of the scene. On very tall windows the hero stops at the end of the art (49vw).
+   ===================================================================== */
+@media (min-width: 981px) {
+  html.style-pixel .kt3-top .hero {
+    --cut: 5.57cqw;
+    height: min(calc(100svh - var(--xm-head-h, 76px) - 2 * var(--px)), 49vw);
+  }
+  html.style-pixel .kt3-top .hero > picture,
+  html.style-pixel .kt3-top .hero > .glow-frame { margin-top: calc(-1 * var(--cut)); }
+  /* --lift: everything moves 3.5cqw higher so the button and the dates box clear the dithered fade at the bottom */
+  html.style-pixel .kt3-top .hero { --lift: 3.5cqw; }
+  html.style-pixel .xm-hero-copy { padding-top: calc(24% - var(--cut) - var(--lift)); }
+  /* the button was placed as a % of the old (full art) height: now in cqw, the art is 54.63cqw tall */
+  html.style-pixel .xm-cta {
+    --ch: 4.1cqw;
+    top: calc(0.76 * 54.63cqw - var(--cut) - var(--lift) - var(--ch) / 2);
+    height: var(--ch);
+  }
+}
+
+/* desktop: the hero's bottom edge dissolves into the sky through an ordered (Bayer 4 x 4) dither: 12 rows of 4px
+   cells going from solid to clear, so the fade is soft but still made of hard pixels. 48px tall; the hero text and
+   button are lifted by --lift (below) so they stay clear of it. */
+@media (min-width: 981px) {
+  html.style-pixel .kt3-top .hero {
+    --c: 4px;
+    --ramp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM1 0h1v1H1zM2 0h1v1H2zM3 0h1v1H3zM0 1h1v1H0zM1 1h1v1H1zM3 1h1v1H3zM0 2h1v1H0zM1 2h1v1H1zM2 2h1v1H2zM3 2h1v1H3zM1 3h1v1H1zM3 3h1v1H3zM0 4h1v1H0zM1 4h1v1H1zM2 4h1v1H2zM1 5h1v1H1zM3 5h1v1H3zM0 6h1v1H0zM2 6h1v1H2zM3 7h1v1H3zM0 8h1v1H0zM2 8h1v1H2zM2 10h1v1H2z'/%3E%3C/svg%3E");
+    -webkit-mask:
+      linear-gradient(#000, #000) top / 100% calc(100% - 12 * var(--c)) no-repeat,
+      var(--ramp) left bottom / calc(4 * var(--c)) calc(12 * var(--c)) repeat-x;
+            mask:
+      linear-gradient(#000, #000) top / 100% calc(100% - 12 * var(--c)) no-repeat,
+      var(--ramp) left bottom / calc(4 * var(--c)) calc(12 * var(--c)) repeat-x;
+  }
+}
+
+/* phones: small tile titles always on two lines (split in script.js), each line kept whole */
+@media (max-width: 767px) {
+  html.style-pixel .sb-card:not(.sb-card--feature) .sb-card__title,
+  html.style-pixel .sb-grid.is-filtered .sb-card--feature .sb-card__title { font-size: 1rem; line-height: 1.25; }
+  html.style-pixel .sb-card:not(.sb-card--feature) .px-tl,
+  html.style-pixel .sb-grid.is-filtered .sb-card--feature .px-tl { display: block; white-space: nowrap; }
+}
