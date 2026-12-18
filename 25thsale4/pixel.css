@@ -4,6 +4,12 @@
    cream "dialog boxes" with a dark pixel outline and notched corners, and buttons that press down.
    Loaded after ../25thsale/set3.css; only html.style-pixel rules here, so the other designs are untouched.
    ===================================================================== */
+/* ₹ and a narrower comma drawn on Press Start 2P's own 8x8 grid (the arcade face has no ₹, and its comma takes a full
+   cell): listed before it in --pk-px-font and limited to those two characters, so every amount reads as one line */
+@font-face {
+  font-family: "PS2P Rupee"; src: url("assets/fonts/px-rupee.woff2?v=1") format("woff2");
+  unicode-range: U+20B9, U+002C; font-display: block;
+}
 html.style-pixel {
   --px: 4px;                       /* one art pixel on screen */
   --pk-ink: #1b0b3a;                  /* outlines and dark text */
@@ -18,7 +24,7 @@ html.style-pixel {
   --pk-green: #2f9e5b;
   --pk-green-dark: #1d6b3c;
   --pk-shade: rgba(27, 11, 58, 0.55);
-  --pk-px-font: 'Press Start 2P', 'Noto Sans Devanagari', system-ui, sans-serif;   /* arcade face: every digit is unmistakable (₹ falls back) */
+  --pk-px-font: 'PS2P Rupee', 'Press Start 2P', 'Noto Sans Devanagari', system-ui, sans-serif;   /* arcade face: every digit is unmistakable; ₹ and , from PS2P Rupee */
   --pk-hi-font: 'Noto Sans Devanagari', 'Google Sans Flex', sans-serif;
   /* pixel outline with notched corners (four offset shadows) and a hard drop shadow */
   --px-outline: 0 calc(-1 * var(--px)) 0 0 var(--pk-ink), 0 var(--px) 0 0 var(--pk-ink),
@@ -408,14 +414,8 @@ html.style-pixel .xm-tier .offer-note__btn { line-height: 1.5; }
   html.style-pixel .badge { font-size: 0.62rem; }
 }
 
-/* amounts (₹2,000+): the arcade face has no ₹, so the fallback ₹ is enlarged to the digits' height and sits on
-   their baseline; the comma (a full-width cell in a monospaced pixel face) is pulled in so the number reads as one */
+/* amounts (₹2,000+): kept on one line; ₹ and the comma come from PS2P Rupee (top of this file) */
 html.style-pixel .xm-tier__amount { display: flex; align-items: baseline; white-space: nowrap; }
-html.style-pixel .xm-tier__amount .px-rs {
-  font-family: var(--pk-hi-font); font-weight: 800; font-size: 1.3em; line-height: 0.8; margin-right: 0.12em;
-  transform: translateY(0.04em);
-}
-html.style-pixel .xm-tier__amount .px-comma { margin: 0 -0.3em 0 -0.15em; }
 
 /* =====================================================================
    Offers, desktop: a game "level select" instead of four equal cream squares.
