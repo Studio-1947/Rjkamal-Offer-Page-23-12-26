@@ -698,10 +698,10 @@ html.style-storybook .xm-hero-copy__dates { margin: 1cqw 0 0; font-size: 1.7cqw;
 html.style-storybook .xm-cta {
   --cx: 13.5%; --cy: 76%; --cw: 18%; --ch: 10%;
   font-size: 1.9cqw; color: #3a1a05; border-radius: 999px;
-  background: linear-gradient(180deg, #ffe08a, #f2b441);
-  box-shadow: 0 6px 18px rgba(242, 180, 65, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: #f5c044;   /* flat: one solid colour, no gradient, glow or lift */
+  box-shadow: none;
 }
-html.style-storybook .xm-cta:hover { transform: translateY(-2px); }
+html.style-storybook .xm-cta:hover, html.style-storybook .xm-cta:focus-visible { filter: none; background: #ffcf5c; }
 html.style-storybook .kt3-top .hero { box-shadow: 0 14px 36px rgba(4, 10, 26, 0.55); border: 1px solid rgba(255, 210, 122, 0.3); }
 
 /* phones: square banner on top, then the text and button on a night-blue panel below it */
@@ -1198,10 +1198,42 @@ html.style-storybook .site-header { --xm-pill-bg: rgba(8, 18, 42, 0.94); --xm-pi
     background: linear-gradient(to bottom, rgba(8, 18, 42, 0.85), rgba(8, 18, 42, 0));
     pointer-events: none;
   }
-  /* text block: keep it on the original scene, clear of the navbar area */
+  /* text block: keep it on the original scene, clear of the navbar area (Design 3, which has no roof lettering) */
   html.style-storybook .xm-hero-copy { padding-top: calc(var(--xm-head-h, 76px) + 2%); padding-bottom: 16%; }
   html.style-storybook .xm-cta { --cy: 69%; --ch: 6.9%; }
+  /* Design 2 only (its hero holds the .xm-arc SVG): title + offer drawn along the arched roof of the bookshop
+     (in the picture's own pixels); the h1 and the offer stay in the page for screen readers, hidden only visually.
+     Dates + button: centred under the sleigh, on the snow at the bottom of the picture. */
+  html.style-storybook .hero:has(.xm-arc) .xm-hero-copy { inset: 0; width: auto; padding: 0; background: none; display: block; pointer-events: none; }
+  html.style-storybook .hero:has(.xm-arc) .xm-hero-copy__title,
+  html.style-storybook .hero:has(.xm-arc) .xm-hero-copy__offer {
+    position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  html.style-storybook .hero:has(.xm-arc) .xm-hero-copy__dates {
+    position: absolute; left: 50%; top: 87%; transform: translate(-50%, -50%); margin: 0; white-space: nowrap;
+    font-size: 1.6cqw; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(4, 10, 26, 0.8), 0 0 14px rgba(4, 10, 26, 0.7);
+  }
+  html.style-storybook .hero:has(.xm-arc) .xm-cta { --cx: 50%; --cy: 93.6%; --cw: 16%; --ch: 6.4%; font-size: 1.75cqw; }
+  html.style-storybook .xm-arc { display: block; }
 }
+/* 981 to 1279px: the navbar takes a larger share of the shorter picture, so the roof lettering moves down a little to clear it */
+@media (min-width: 981px) and (max-width: 1279px) {
+  html.style-storybook .xm-arc { transform: translateY(1.6%); }
+}
+
+/* the arched roof lettering (Design 2, desktop only) */
+.xm-arc { display: none; position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.xm-arc__title {
+  font-family: 'Yatra One', 'Noto Sans Devanagari', serif; font-size: 54px; fill: #ffd27a;
+  stroke: #8f1a14; stroke-width: 7px; stroke-linejoin: round; paint-order: stroke fill;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+.xm-arc__ribbon {
+  fill: none; stroke: #c8261f; stroke-width: 42px; stroke-linecap: round;
+  filter: drop-shadow(0 4px 8px rgba(80, 8, 6, 0.55));
+}
+.xm-arc__offer { font-family: 'Noto Sans Devanagari', system-ui, sans-serif; font-size: 24px; font-weight: 700; fill: #fff; }
+.xm-arc__pct { font-size: 29px; font-weight: 800; fill: #ffd27a; }
 
 
 

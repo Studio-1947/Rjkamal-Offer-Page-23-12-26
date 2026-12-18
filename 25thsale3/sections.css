@@ -37,6 +37,9 @@
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 .sb-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+/* storybook (designs 2 and 3): flat button, one solid colour, no gradient, glow or lift */
+html.style-storybook .sb-btn { background: #f5c044; box-shadow: none; }
+html.style-storybook .sb-btn:hover { transform: none; filter: none; background: #ffcf5c; }
 .sb-btn:focus-visible, .sb-chip:focus-visible, .sb-card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .sb-btn[hidden] { display: none; }
 
@@ -80,14 +83,15 @@
 .sb-ladder__hint b { color: var(--sb-gold); font-weight: 600; }
 .sb-ladder__head .sb-btn { padding: 10px 20px; font-size: 0.92rem; }
 
-.sb-progress { position: relative; padding-bottom: 22px; }
+.sb-progress { position: relative; padding-top: 6px; padding-bottom: 26px; }
 .sb-progress__bar { position: relative; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
 .sb-progress__fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--sb-red), var(--sb-gold-deep) 60%, var(--sb-gold)); transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.sb-progress__tick { position: absolute; top: -4px; left: var(--at); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sb-progress__tick { position: absolute; top: -10px; left: var(--at); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .sb-progress__tick:last-child { transform: translateX(-100%); align-items: flex-end; }
-.sb-progress__tick i { width: 16px; height: 16px; border-radius: 50%; background: var(--sb-navy); border: 2px solid var(--sb-line); transition: background 0.3s, border-color 0.3s; }
+/* each milestone is a red gift box with a yellow ribbon; dimmed until the visitor's picks reach it */
+.sb-progress__tick i { display: block; width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 8.2C9.6 3.4 5.2 3.6 6.2 6.6c.5 1.4 3.2 1.6 5.8 1.6zM12 8.2c2.4-4.8 6.8-4.6 5.8-1.6-.5 1.4-3.2 1.6-5.8 1.6z' fill='%23ffd24a' stroke='%23b07a10' stroke-width='.8' stroke-linejoin='round'/%3E%3Crect x='4' y='12.5' width='16' height='9.5' rx='1.2' fill='%23c41f18'/%3E%3Crect x='2.5' y='8.2' width='19' height='4.8' rx='1.2' fill='%23e8342a'/%3E%3Crect x='10.4' y='8.2' width='3.2' height='13.8' fill='%23ffd24a'/%3E%3Crect x='4' y='13' width='16' height='1.2' fill='%23000' opacity='.18'/%3E%3Ccircle cx='12' cy='8.2' r='1.5' fill='%23f2b441' stroke='%23b07a10' stroke-width='.6'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)) saturate(0.75) brightness(0.85); transition: filter 0.3s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .sb-progress__tick span { font-size: 0.75rem; font-weight: 600; color: var(--sb-muted); white-space: nowrap; }
-.sb-progress__tick.is-reached i { background: var(--sb-gold); border-color: var(--sb-gold); }
+.sb-progress__tick.is-reached i { filter: drop-shadow(0 0 6px rgba(255, 210, 74, 0.75)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); transform: scale(1.12); }
 .sb-progress__tick.is-reached span { color: var(--sb-gold); }
 
 .sb-tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1; }
@@ -97,8 +101,8 @@
   transition: border-color 0.3s, background 0.3s, transform 0.3s;
 }
 .sb-tier__head { display: flex; align-items: center; gap: 10px; }
-.sb-tier__icon { width: 26px; height: auto; flex: none; }
-.sb-tier__amount { font-size: 1.7rem; font-weight: 600; line-height: 1; color: var(--sb-gold); }
+.sb-tier__icon { width: 30px; height: auto; flex: none; }
+.sb-tier__amount { font-size: 2.2rem; font-weight: 600; line-height: 1; color: var(--sb-gold); }
 .sb-tier__amount span { font-weight: 400; }
 .sb-tier__pill { align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: #fff; background: var(--sb-red); }
 .sb-tier__perks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -247,7 +251,7 @@
   .sb-tiers::-webkit-scrollbar { display: none; }
   .sb-tier { flex: 0 0 78%; scroll-snap-align: start; gap: 10px; padding: 16px 14px 14px; }
   .sb-tier.is-unlocked { transform: none; }
-  .sb-tier__amount { font-size: 1.5rem; }
+  .sb-tier__amount { font-size: 1.85rem; }
 
   /* 2. collections heading, then filter chips that stick to the top while you browse */
   .sb-collections { margin-top: 44px; scroll-margin-top: 0; }

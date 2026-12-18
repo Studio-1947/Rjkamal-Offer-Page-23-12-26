@@ -45,7 +45,16 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kt/styles.css?v=b28"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=84"><link rel="stylesheet" href="../25thsale3/sections.css?v=6"><link rel="stylesheet" href="../25thsale3/phone.css?v=1"><link rel="stylesheet" href="../25thsale3/phone-designs.css?v=2">
+<link rel="stylesheet" href="../kt/styles.css?v=b28"><link rel="stylesheet" href="../kt2/set2.css?v=4"><link rel="stylesheet" href="../25thsale/set3.css?v=87"><link rel="stylesheet" href="../25thsale3/sections.css?v=10"><link rel="stylesheet" href="../25thsale3/phone.css?v=1"><link rel="stylesheet" href="../25thsale3/phone-designs.css?v=2">
+<style>
+  /* tablets/desktop: the master's offer ladder (/25thsale3/) replaces this design's own offer boxes;
+     the collections stay as this design's divider + cards below */
+  @media (min-width: 768px) {
+    .sb { display: block; }
+    .sb .sb-collections, .sb .sb-end { display: none; }
+    .kt3-top .xm-offers, .kt3-top .xm-progress { display: none !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -142,6 +151,18 @@
       <p class="xm-hero-copy__offer">किताबों पर <b>40%</b> तक की छूट</p>
       <p class="xm-hero-copy__dates">24 दिसंबर से 4 जनवरी</p>
     </div>
+    <!-- desktop (981px and up): the title and the offer drawn along the arched roof of the bookshop in the picture.
+         The coordinates are the picture's own pixels (1554 x 969); the arcs share the roof's centre (800, 936).
+         Screen readers read the h1 and the offer above, which are hidden only visually on desktop. -->
+    <svg class="xm-arc" viewBox="0 0 1554 969" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="xmArcTitle" d="M 380 260 A 796 796 0 0 1 1220 260"/>
+        <path id="xmArcOffer" d="M 420 305.7 A 736 736 0 0 1 1180 305.7"/>
+      </defs>
+      <path class="xm-arc__ribbon" id="xmArcRibbon" d="M 420 289.4 A 750 750 0 0 1 1180 289.4"/>
+      <text class="xm-arc__title"><textPath href="#xmArcTitle" startOffset="50%" text-anchor="middle">किताबों वाले सांता</textPath></text>
+      <text class="xm-arc__offer" id="xmArcOfferText"><textPath href="#xmArcOffer" startOffset="50%" text-anchor="middle">किताबों पर <tspan class="xm-arc__pct">40%</tspan> तक की छूट</textPath></text>
+    </svg>
     <a class="xm-cta" href="#sathJudein">किताबें देखें <span class="xm-cta__arrow" aria-hidden="true">›</span></a>
   </div>
 </section>
@@ -216,7 +237,7 @@
         <p class="sb-deal__sub">तक की छूट</p>
         <p class="sb-deal__dates">24 दिसंबर से 4 जनवरी</p>
         <p class="sb-deal__left"><i aria-hidden="true"></i><b id="sbSaleLeft">&nbsp;</b></p>
-        <a class="sb-btn" href="#sbCollections">किताबें देखें <span aria-hidden="true">›</span></a>
+        <a class="sb-btn" href="#sbCollections" onclick="if(!document.getElementById('sbCollections').offsetParent){this.href='#sathJudein'}else{this.href='#sbCollections'}">किताबें देखें <span aria-hidden="true">›</span></a>
       </div>
       <div class="sb-panel sb-ladder sb-reveal" style="--d:0.08s">
         <div class="sb-ladder__head">
@@ -642,6 +663,22 @@
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+  })();
+</script>
+<script>
+  /* desktop roof lettering: trim the red ribbon to the offer text (centred, with a little room at each end).
+     Measured once the fonts have loaded, since the text's length depends on them. */
+  (function () {
+    var rib = document.getElementById("xmArcRibbon"), txt = document.getElementById("xmArcOfferText");
+    if (!rib || !txt || !rib.getTotalLength) return;
+    function fit() {
+      var len = txt.getComputedTextLength(); if (!len) return;   /* 0 while the SVG is hidden (below 981px) */
+      var L = rib.getTotalLength(), band = Math.min(L, len + 16), side = (L - band) / 2;
+      rib.style.strokeDasharray = band + " " + L; rib.style.strokeDashoffset = String(-side);   /* one dash, moved to the middle */
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener("load", fit);
+    window.matchMedia("(min-width: 981px)").addEventListener("change", fit);
   })();
 </script>
 <script src="../kt/active-card.js?v=1"></script>
