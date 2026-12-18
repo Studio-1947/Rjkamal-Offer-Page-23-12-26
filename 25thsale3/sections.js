@@ -1,5 +1,5 @@
 /* Variant 3: the sections below the hero.
-   - builds the 9 collection tiles (same groups, names, discounts and artwork as ../25thsale/script.js),
+   - builds the collection tiles (9 real ones + 3 placeholders for now) (same groups, names, discounts and artwork as ../25thsale/script.js),
      each a real link to its book catalogue (same URLs as ../kt/cards-link.js);
    - discount filter chips over the grid;
    - the offer ladder reacts to what the visitor has already picked (cart + wishlist), like the old offer tiers:
@@ -24,7 +24,11 @@
     { title: "तोहफ़े के लिए किताबें",       cat: "गिफ़्टिंग सेट और किताबें",            off: 30 },
     { title: "सांता के उपहार",       cat: "सुपर सेविंग बॉक्स सेट",             off: 30 },
     { title: "नए साल के लिए किताबें",   cat: "नई किताबें (पेपरबैक / हार्डकवर)",    off: 30 },
-    { title: "क्रिसमस ट्री के नीचे",     cat: "बाकी सभी किताबें",                 off: 20 }
+    { title: "क्रिसमस ट्री के नीचे",     cat: "बाकी सभी किताबें",                 off: 20 },
+    /* placeholders until the real collections are ready: no artwork, no link, no discount (so no filter chip matches them) */
+    { title: "संग्रह का नाम", cat: "श्रेणी का नाम", off: null, ph: true },
+    { title: "संग्रह का नाम", cat: "श्रेणी का नाम", off: null, ph: true },
+    { title: "संग्रह का नाम", cat: "श्रेणी का नाम", off: null, ph: true }
   ];
   /* phones: every small tile's title is set on exactly two lines, split at a natural break ("|"),
      so short and long names match (sections.css: .sb-tl) */
@@ -37,7 +41,8 @@
     "तोहफ़े के लिए किताबें": "तोहफ़े के लिए|किताबें",
     "सांता के उपहार": "सांता के|उपहार",
     "नए साल के लिए किताबें": "नए साल के लिए|किताबें",
-    "क्रिसमस ट्री के नीचे": "क्रिसमस ट्री|के नीचे"
+    "क्रिसमस ट्री के नीचे": "क्रिसमस ट्री|के नीचे",
+    "संग्रह का नाम": "संग्रह का|नाम"
   };
   function titleHtml(t) {
     var s = SPLIT[t];
@@ -63,15 +68,19 @@
   if (grid) {
     var shown = grid.offsetParent !== null;  /* hidden (other designs on tablets/desktop): every picture waits, lazily */
     CARDS.forEach(function (c, i) {
-      var a = document.createElement("a");
-      a.className = "sb-card sb-reveal" + (i === 0 ? " sb-card--feature" : "");
-      a.href = url(i, c.title);
-      a.setAttribute("data-off", c.off);
+      var a = document.createElement(c.ph ? "div" : "a");
+      /* every tile the same size (12 tiles = full rows of 4, 3 or 2); the big "feature" tile (sections.css: .sb-card--feature) is not used */
+      a.className = "sb-card sb-reveal" + (c.ph ? " sb-card--ph" : "");
+      if (!c.ph) a.href = url(i, c.title);
+      a.setAttribute("data-off", c.off == null ? "" : c.off);
       a.style.setProperty("--d", (i % 4) * 0.06 + "s");
+      var f = FOCAL[i] || [50, 50];
       a.innerHTML =
-        '<span class="sb-card__media"><img src="' + art(i + 1) + '" alt="" width="900" height="675"' + (i > 1 || !shown ? ' loading="lazy"' : "") +
-          ' style="--fx:' + FOCAL[i][0] + "%;--fy:" + FOCAL[i][1] + '%"></span>' +
-        '<span class="sb-card__tag">' + c.off + "% OFF</span>" +
+        (c.ph
+          ? '<span class="sb-card__media sb-card__media--ph" aria-hidden="true"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M24 3v42M5.8 13.5l36.4 21M5.8 34.5l36.4-21"/><path d="M24 3l-5 5M24 3l5 5M24 45l-5-5M24 45l5-5"/><circle cx="24" cy="24" r="3.2"/></g></svg></span>'
+          : '<span class="sb-card__media"><img src="' + art(i + 1) + '" alt="" width="900" height="675"' + (i > 1 || !shown ? ' loading="lazy"' : "") +
+            ' style="--fx:' + f[0] + "%;--fy:" + f[1] + '%"></span>') +
+        '<span class="sb-card__tag">' + (c.off == null ? "XX" : c.off) + "% OFF</span>" +
         '<div class="sb-card__body">' +
           '<h3 class="sb-card__title">' + titleHtml(c.title) + "</h3>" +
           '<span class="sb-card__cat">' + esc(c.cat) + "</span>" +
@@ -89,7 +98,7 @@
   var chips = document.getElementById("sbChips");
   if (chips && grid) {
     var offs = CARDS.map(function (c) { return c.off; })
-      .filter(function (v, i, a) { return a.indexOf(v) === i; })
+      .filter(function (v, i, a) { return v != null && a.indexOf(v) === i; })
       .sort(function (a, b) { return b - a; });
     var opts = [{ v: "all", label: "सभी संग्रह" }].concat(offs.map(function (v) { return { v: String(v), label: v + "% OFF" }; }));
     opts.forEach(function (o) {

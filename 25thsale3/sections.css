@@ -169,6 +169,30 @@ html.style-storybook .sb-btn:hover { transform: none; filter: none; background: 
 .sb-card--feature { grid-column: span 2; grid-row: span 2; }
 .sb-card--feature .sb-card__media { aspect-ratio: auto; flex: 1 1 auto; min-height: 260px; }
 .sb-card--feature .sb-card__media::after { height: 60%; }
+/* placeholder tiles (sections.js, until the real collections are ready): a plain panel with a snowflake instead of artwork */
+.sb-card__media--ph { display: grid; place-items: center; color: var(--sb-line); background: linear-gradient(160deg, var(--sb-navy), rgb(var(--sb-deep))); }
+.sb-card__media--ph svg { width: 26%; height: auto; opacity: 0.7; }
+.sb-card--ph { cursor: default; border-style: dashed; }
+.sb-card--ph .sb-card__tag { background: rgba(255, 255, 255, 0.16); box-shadow: none; }
+/* tablets/desktop: the bottom shade is a fade on the picture itself (over the deep colour behind it), not a layer on top.
+   A layer on top left the picture's last pixel row unshaded while the card lifted and the picture zoomed on hover,
+   which showed as a bright line between the picture and the title. Same look: 85% deep colour at the bottom. */
+@media (min-width: 768px) {
+  .sb-card__media { background: rgb(var(--sb-deep)); }
+  .sb-card__media::after { display: none; }
+  .sb-card__media img {
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, rgba(0, 0, 0, 0.15));
+            mask-image: linear-gradient(180deg, #000 60%, rgba(0, 0, 0, 0.15));
+  }
+  .sb-card--feature .sb-card__media img {
+    -webkit-mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.15));
+            mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.15));
+  }
+  .sb-grid.is-filtered .sb-card--feature .sb-card__media img {
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, rgba(0, 0, 0, 0.15));
+            mask-image: linear-gradient(180deg, #000 60%, rgba(0, 0, 0, 0.15));
+  }
+}
 .sb-card--feature .sb-card__body { position: absolute; inset: auto 0 0 0; padding: 22px 24px 24px; }
 .sb-card--feature .sb-card__title { font-size: clamp(1.8rem, 3vw, 2.4rem); text-shadow: 0 2px 0 #8f1a14, 0 4px 16px rgba(0, 0, 0, 0.5); }
 .sb-card--feature .sb-card__cat { font-size: 1rem; }
